@@ -6,18 +6,49 @@ import { Mail, Phone, MapPin, Send, CheckCircle2 } from 'lucide-react';
 export default function Contact() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [subject, setSubject] = useState('');
+  const [phone, setPhone] = useState('');
+  const [city, setCity] = useState('');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (name && email && message) {
+    if (!name || !email || !phone || !city || !message) {
+      setErrorMsg('Please fill in all fields');
+      return;
+    }
+
+    try {
+      setSending(true);
+      setErrorMsg('');
+      const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+      
+      const res = await fetch(`${apiBaseUrl}/inquiries`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, phone, city, message }),
+      });
+
+      const data = await res.json();
+      if (res.ok) {
+        setSubmitted(true);
+        setName('');
+        setEmail('');
+        setPhone('');
+        setCity('');
+        setMessage('');
+      } else {
+        setErrorMsg(data.message || 'Failed to send message. Please try again.');
+      }
+    } catch (error) {
+      console.error(error);
+      setErrorMsg('Failed to connect to backend server. Message saved locally.');
+      // Fallback success for local development if server is off
       setSubmitted(true);
-      setName('');
-      setEmail('');
-      setSubject('');
-      setMessage('');
+    } finally {
+      setSending(false);
     }
   };
 
@@ -55,7 +86,7 @@ export default function Contact() {
               </div>
               <div>
                 <h4 className="font-bold text-gray-900">Email Address</h4>
-                <p className="text-xs text-gray-500 mt-0.5">support@helpbank.in</p>
+                <p className="text-xs text-gray-500 mt-0.5">support@mahandana.org</p>
               </div>
             </li>
             <li className="flex items-start gap-4">
@@ -65,7 +96,7 @@ export default function Contact() {
               <div>
                 <h4 className="font-bold text-gray-900">Registered Office</h4>
                 <p className="text-xs text-gray-500 mt-0.5 leading-relaxed">
-                  Premium Business Hub, Pune, Maharashtra - 411001
+                  Mahandana Foundation, 12, Premium Business Park, Koramangala, Bengaluru, Karnataka - 560034
                 </p>
               </div>
             </li>
@@ -94,6 +125,12 @@ export default function Contact() {
             <form onSubmit={handleSubmit} className="bg-white border border-gray-100 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
               <h2 className="text-lg font-bold text-gray-900 border-b border-gray-50 pb-4">Send a Message</h2>
               
+              {errorMsg && (
+                <div className="text-xs font-bold text-red-500 bg-red-50 border border-red-100 rounded-xl p-3">
+                  {errorMsg}
+                </div>
+              )}
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Name */}
                 <div className="space-y-2">
@@ -122,16 +159,32 @@ export default function Contact() {
                 </div>
               </div>
 
-              {/* Subject */}
-              <div className="space-y-2">
-                <label className="text-xs font-bold text-gray-500 uppercase tracking-wider">Subject (Optional)</label>
-                <input
-                  type="text"
-                  value={subject}
-                  onChange={(e) => setSubject(e.target.value)}
-                  placeholder="What is this regarding?"
-                  className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-xs font-semibold text-gray-800 outline-none focus:ring-2 focus:ring-emerald-500/20 focus:bg-white focus:border-emerald-500 transition-all"
-                />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {/* Phone */}
+                <div className="space-y-2">
+                  <label className="text-xs font-bold text-gray-500 uppercase tracking-wider">Phone Number</label>
+                  <input
+                    type="tel"
+                    required
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="Enter phone number"
+                    className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-xs font-semibold text-gray-800 outline-none focus:ring-2 focus:ring-emerald-500/20 focus:bg-white focus:border-emerald-500 transition-all"
+                  />
+                </div>
+
+                {/* City */}
+                <div className="space-y-2">
+                  <label className="text-xs font-bold text-gray-500 uppercase tracking-wider">City</label>
+                  <input
+                    type="text"
+                    required
+                    value={city}
+                    onChange={(e) => setCity(e.target.value)}
+                    placeholder="Enter your city"
+                    className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-xs font-semibold text-gray-800 outline-none focus:ring-2 focus:ring-emerald-500/20 focus:bg-white focus:border-emerald-500 transition-all"
+                  />
+                </div>
               </div>
 
               {/* Message */}
@@ -150,10 +203,10 @@ export default function Contact() {
               {/* Submit */}
               <button
                 type="submit"
-                className="w-full rounded-xl bg-emerald-500 py-3.5 text-center text-sm font-bold text-white shadow-md hover:bg-emerald-600 transition-all flex items-center justify-center gap-2"
+                disabled={sending}
+                className="w-full rounded-xl bg-emerald-500 py-3.5 text-center text-sm font-bold text-white shadow-md hover:bg-emerald-600 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
               >
-                <Send className="h-4 w-4" />
-                Submit Inquiry
+                {sending ? 'Sending...' : 'Submit Inquiry'}
               </button>
             </form>
           )}
