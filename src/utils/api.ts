@@ -1,0 +1,130 @@
+export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+
+export interface Campaign {
+  _id: string;
+  name: string;
+  slug: string;
+  description: string;
+  story: string;
+  category: 'Medical' | 'Education' | 'Emergency' | 'Child Care' | 'Animal Care' | 'Disaster Relief';
+  targetAmount: number;
+  raisedAmount: number;
+  progress: number;
+  images: string[];
+  documents: { name: string; url: string }[];
+  status: 'draft' | 'active' | 'archived';
+  featured: boolean;
+  startDate: string;
+  endDate?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface Donation {
+  _id: string;
+  campaignId: string;
+  donorName: string;
+  email: string;
+  phone: string;
+  amount: number;
+  paymentId?: string;
+  orderId: string;
+  status: 'pending' | 'success' | 'failed';
+  anonymous: boolean;
+  createdAt: string;
+}
+
+export interface DonationOrderResponse {
+  donationId: string;
+  orderId: string;
+  amount: number;
+  currency: string;
+  isMock: boolean;
+  keyId: string;
+}
+
+// Fetch campaigns with optional query parameters
+export const fetchCampaigns = async (params?: {
+  category?: string;
+  search?: string;
+  featured?: boolean;
+  status?: string;
+}): Promise<Campaign[]> => {
+  const query = new URLSearchParams();
+  if (params?.category) query.append('category', params.category);
+  if (params?.search) query.append('search', params.search);
+  if (params?.featured) query.append('featured', String(params.featured));
+  if (params?.status) query.append('status', params.status);
+
+  const res = await fetch(`${API_BASE_URL}/campaigns?${query.toString()}`, {
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error('Failed to fetch campaigns');
+  return res.json();
+};
+
+// Fetch campaign details by slug
+export const fetchCampaignBySlug = async (
+  slug: string
+): Promise<{ campaign: Campaign; recentDonors: Donation[] }> => {
+  const res = await fetch(`${API_BASE_URL}/campaigns/slug/${slug}`, {
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error(`Failed to fetch campaign for slug: ${slug}`);
+  return res.json();
+};
+
+// Create a payment order in Razorpay (or simulator)
+export const createDonationOrder = async (data: {
+  campaignId: string;
+  donorName: string;
+  email: string;
+  phone: string;
+  amount: number;
+  anonymous: boolean;
+}): Promise<DonationOrderResponse> => {
+  const res = await fetch(`${API_BASE_URL}/donations/create-order`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.message || 'Failed to create donation order');
+  }
+  return res.json();
+};
+
+// Verify payment signature
+export const verifyDonation = async (data: {
+  donationId: string;
+  razorpayPaymentId: string;
+  razorpayOrderId: string;
+  razorpaySignature?: string;
+}): Promise<{ success: boolean; donation: Donation }> => {
+  const res = await fetch(`${API_BASE_URL}/donations/verify`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.message || 'Failed to verify donation');
+  }
+  return res.json();
+};
+
+// Fetch CMS configurations by key
+export const fetchCMSContent = async (key: string): Promise<any> => {
+  try {
+    const res = await fetch(`${API_BASE_URL}/cms/${key}`, {
+      cache: 'no-store',
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    return data.value;
+  } catch (error) {
+    console.error(`Error fetching CMS key ${key}:`, error);
+    return null;
+  }
+};
