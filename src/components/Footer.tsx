@@ -122,6 +122,7 @@ const Footer = () => {
                 <li><Link href="/shipping-policy" className="hover:text-emerald-600 transition-colors">Shipping</Link></li>
                 <li><Link href="/grievance-policy" className="hover:text-emerald-600 transition-colors">Grievance</Link></li>
                 <li><Link href="/child-protection-policy" className="hover:text-emerald-600 transition-colors">Child Safety</Link></li>
+                <li className="col-span-2"><Link href="/legal" className="hover:text-emerald-600 transition-colors">Legal & Regulatory Documents</Link></li>
                 <li className="col-span-2"><Link href="/transparency-policy" className="hover:text-emerald-600 transition-colors">Transparency Disclosure</Link></li>
               </div>
             </ul>
