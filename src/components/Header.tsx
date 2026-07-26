@@ -15,6 +15,7 @@ const Header = () => {
     { name: 'How It Works', href: '/how-it-works' },
     { name: 'Success Stories', href: '/success-stories' },
     { name: 'CSR Partners', href: '/csr' },
+    { name: 'Legal Documents', href: '/legal' },
     { name: 'Contact', href: '/contact' },
     { name: 'FAQ', href: '/faq' },
   ];
