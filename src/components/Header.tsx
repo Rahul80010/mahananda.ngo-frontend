@@ -34,9 +34,7 @@ const Header = () => {
           {/* Logo */}
           <div className="flex items-center">
             <Link href="/" className="flex items-center gap-2 group">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500 text-white shadow-md shadow-emerald-500/20 group-hover:scale-105 transition-transform duration-200">
-                <Heart className="h-5 w-5 fill-current" />
-              </div>
+              <img src="/logo.png" alt="HelpBank Logo" className="h-10 w-auto object-contain rounded-lg group-hover:scale-105 transition-transform duration-200" />
               <span className="text-xl font-bold text-gray-900 tracking-tight">
                 Help<span className="text-emerald-500">Bank</span>
               </span>

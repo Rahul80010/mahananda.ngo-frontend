@@ -71,9 +71,7 @@ const Footer = () => {
           {/* Column 1: Info */}
           <div className="space-y-6">
             <Link href="/" className="flex items-center gap-2 group">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500 text-white shadow-md shadow-emerald-500/20 group-hover:scale-105 transition-transform duration-200">
-                <Heart className="h-4.5 w-4.5 fill-current" />
-              </div>
+              <img src="/logo.png" alt="HelpBank Logo" className="h-9 w-auto object-contain rounded-lg group-hover:scale-105 transition-transform duration-200" />
               <span className="text-lg font-bold text-gray-900 tracking-tight">
                 Help<span className="text-emerald-500">Bank</span>
               </span>
