@@ -33,7 +33,7 @@ const MOCK_CAMPAIGNS: Campaign[] = [
     targetAmount: 1000000,
     raisedAmount: 680000,
     progress: 68,
-    images: ['https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=800&auto=format&fit=crop&q=60'],
+    images: ['https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=800&auto=format&fit=crop&q=60'],
     documents: [
       { name: 'medical_report_aarav.pdf', url: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf' },
       { name: 'hospital_admission_receipt.pdf', url: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf' }
@@ -54,7 +54,7 @@ const MOCK_CAMPAIGNS: Campaign[] = [
     targetAmount: 500000,
     raisedAmount: 220000,
     progress: 44,
-    images: ['https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&auto=format&fit=crop&q=60'],
+    images: ['https://images.unsplash.com/photo-1588072432836-e10032774350?w=800&auto=format&fit=crop&q=60'],
     documents: [],
     status: 'active',
     featured: false,

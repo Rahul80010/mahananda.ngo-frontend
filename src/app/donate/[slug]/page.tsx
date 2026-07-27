@@ -20,7 +20,7 @@ const MOCK_CAMPAIGNS: Campaign[] = [
     targetAmount: 1000000,
     raisedAmount: 680000,
     progress: 68,
-    images: ['https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=800&auto=format&fit=crop&q=60'],
+    images: ['https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=800&auto=format&fit=crop&q=60'],
     documents: [],
     status: 'active',
     featured: true,
@@ -160,7 +160,7 @@ const loadScript = (src: string): Promise<boolean> => {
         currency: 'INR',
         name: 'HelpBank Foundation',
         description: `Donation for ${campaign?.name}`,
-        image: 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=100&auto=format&fit=crop&q=80',
+        image: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=100&auto=format&fit=crop&q=80',
         order_id: order.orderId,
         handler: async (response: any) => {
           try {

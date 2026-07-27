@@ -21,7 +21,7 @@ const MOCK_CAMPAIGNS: Campaign[] = [
     targetAmount: 1000000,
     raisedAmount: 680000,
     progress: 68,
-    images: ['https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=800&auto=format&fit=crop&q=60'],
+    images: ['https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=800&auto=format&fit=crop&q=60'],
     documents: [{ name: 'medical_report.pdf', url: '#' }],
     status: 'active',
     featured: true,
@@ -39,7 +39,7 @@ const MOCK_CAMPAIGNS: Campaign[] = [
     targetAmount: 500000,
     raisedAmount: 220000,
     progress: 44,
-    images: ['https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&auto=format&fit=crop&q=60'],
+    images: ['https://images.unsplash.com/photo-1588072432836-e10032774350?w=800&auto=format&fit=crop&q=60'],
     documents: [],
     status: 'active',
     featured: false,
@@ -113,14 +113,14 @@ export default function Home() {
       name: "Dr. Ananya Rao",
       role: "Medical Volunteer",
       quote: "HelpBank has revolutionized how we secure funding for urgent surgeries. The speed of document validation and payment routing is unmatched.",
-      avatar: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=150&auto=format&fit=crop&q=80"
+      avatar: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=150&auto=format&fit=crop&q=80"
     },
     {
       id: "2",
       name: "Rohan Mehta",
       role: "Education Donor",
       quote: "Contributing to child education is straightforward on HelpBank. I get clear updates and a digital receipt immediately. It's incredibly transparent.",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80"
+      avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&auto=format&fit=crop&q=80"
     }
   ]);
 
@@ -214,7 +214,7 @@ export default function Home() {
               <div className="aspect-[4/3] w-full rounded-3xl bg-gray-100 shadow-xl overflow-hidden border border-gray-100">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=800&auto=format&fit=crop&q=80"
+                  src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?w=800&auto=format&fit=crop&q=80"
                   alt="NGO fundraising campaign"
                   className="h-full w-full object-cover"
                 />
