@@ -52,13 +52,13 @@ const LEGAL_DOCUMENTS: LegalDoc[] = [
     title: '12A Certificate',
     subtitle: 'Tax exemption registration',
     previewUrl: 'https://mahanandafoundation.in/wp-content/uploads/2026/04/12-a-Mahananda-1.pdf.png',
-    docUrl: 'https://mahanandafoundation.in/wp-content/uploads/2026/04/12-a-Mahananda-1.pdf',
+    docUrl: 'https://mahanandafoundation.in/wp-content/uploads/2026/04/12-a-Mahananda-1.pdf.png',
   },
   {
     title: 'Niti Aayog Unique ID',
     subtitle: 'NGO Darpan registration proof',
     previewUrl: 'https://mahanandafoundation.in/wp-content/uploads/2026/04/mahanada-Niti-Aayog-1.pdf.png',
-    docUrl: 'https://mahanandafoundation.in/wp-content/uploads/2026/04/mahanada-Niti-Aayog-1.pdf',
+    docUrl: 'https://mahanandafoundation.in/wp-content/uploads/2026/04/mahanada-Niti-Aayog-1.pdf.png',
   }
 ];
 
