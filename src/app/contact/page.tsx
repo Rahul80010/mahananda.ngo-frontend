@@ -96,7 +96,7 @@ export default function Contact() {
               <div>
                 <h4 className="font-bold text-gray-900">Registered Office</h4>
                 <p className="text-xs text-gray-500 mt-0.5 leading-relaxed">
-                  Mahandana Foundation, 12, Premium Business Park, Koramangala, Bengaluru, Karnataka - 560034
+                  Mahandana Social Welfare Foundation, Survey no - 130 /3 Dehugaon, Pune - 412109
                 </p>
               </div>
             </li>

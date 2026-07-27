@@ -31,7 +31,7 @@ export default function GrievancePolicy() {
         <div className="bg-gray-50 border border-gray-100 rounded-2xl p-5 text-xs space-y-1">
           <p><strong>Name:</strong> Ms. Nupur Sen (Compliance & Audit Lead)</p>
           <p><strong>Email:</strong> grievance@mahandana.org</p>
-          <p><strong>Office Address:</strong> Mahandana Foundation, 12, Premium Business Park, Koramangala, Bengaluru, Karnataka - 560034</p>
+          <p><strong>Office Address:</strong> Mahandana Social Welfare Foundation, Survey no - 130 /3 Dehugaon, Pune - 412109</p>
         </div>
       </div>
 

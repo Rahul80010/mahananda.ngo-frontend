@@ -136,8 +136,8 @@ const Footer = () => {
                 <MapPin className="h-5 w-5 text-emerald-500 shrink-0 mt-0.5" />
                 <span className="text-gray-600 leading-relaxed">
                   Mahandana Social Welfare Foundation,<br />
-                  12, Premium Business Park, Koramangala,<br />
-                  Bengaluru, Karnataka - 560034
+                  Survey no - 130 /3 Dehugaon,<br />
+                  Pune - 412109
                 </span>
               </li>
               <li className="flex items-start gap-3">
