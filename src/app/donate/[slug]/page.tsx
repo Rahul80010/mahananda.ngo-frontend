@@ -372,7 +372,7 @@ const loadScript = (src: string): Promise<boolean> => {
                 <div className="absolute left-0 right-0 top-0 bottom-0 pointer-events-none rounded-2xl border-2 border-emerald-500/30 animate-pulse" />
               </div>
 
-              <p className="text-[10px] text-gray-500 font-bold">UPI ID: pay@mahandana</p>
+              <p className="text-[10px] text-gray-500 font-bold">UPI ID: pay@helpbank</p>
             </div>
           )}
 

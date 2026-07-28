@@ -30,7 +30,7 @@ export default function GrievancePolicy() {
         </p>
         <div className="bg-gray-50 border border-gray-100 rounded-2xl p-5 text-xs space-y-1">
           <p><strong>Name:</strong> Ms. Nupur Sen (Compliance & Audit Lead)</p>
-          <p><strong>Email:</strong> grievance@mahandana.org</p>
+          <p><strong>Email:</strong> support@helpbank.in</p>
           <p><strong>Office Address:</strong> Mahandana Social Welfare Foundation, Survey no - 130 /3 Dehugaon, Pune - 412109</p>
         </div>
       </div>
@@ -45,7 +45,7 @@ export default function GrievancePolicy() {
       <div className="space-y-4">
         <h3 className="font-bold text-gray-900">4. Escapes & Escalations</h3>
         <p>
-          If you are not satisfied with the response provided by our Grievance Officer, you may escalate the issue directly to the Board of Trustees by writing to **board@mahandana.org**, citing your original grievance ticket code.
+          If you are not satisfied with the response provided by our Grievance Officer, you may escalate the issue directly to the Board of Trustees by writing to **support@helpbank.in**, citing your original grievance ticket code.
         </p>
       </div>
 

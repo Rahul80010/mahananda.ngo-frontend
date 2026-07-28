@@ -45,7 +45,7 @@ export default function ChildProtectionPolicy() {
       <div className="space-y-4">
         <h3 className="font-bold text-gray-900">4. Reporting Violations</h3>
         <p>
-          If you observe any volunteer, trustee, or partner breaching child safety rules or exploiting resources, please email our Child Safeguarding Lead at **safeguarding@mahandana.org** immediately. All complaints are treated with absolute confidentiality.
+          If you observe any volunteer, trustee, or partner breaching child safety rules or exploiting resources, please email our Child Safeguarding Lead at **support@helpbank.in** immediately. All complaints are treated with absolute confidentiality.
         </p>
       </div>
 

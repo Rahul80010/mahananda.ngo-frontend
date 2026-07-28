@@ -33,7 +33,7 @@ export default function RefundPolicy() {
       <div className="space-y-4">
         <h3 className="font-bold text-gray-900">3. How to Request a Refund</h3>
         <p>
-          To request a refund, please email our finance desk at **finance@mahandana.org** with the following details:
+          To request a refund, please email our finance desk at **support@helpbank.in** with the following details:
         </p>
         <ul className="list-disc list-inside space-y-1.5 pl-4 text-xs">
           <li>Donor Full Name & Registered Email</li>

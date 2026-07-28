@@ -144,7 +144,7 @@ const Footer = () => {
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="h-4.5 w-4.5 text-emerald-500 shrink-0" />
-                <span className="text-gray-600">support@mahandana.org</span>
+                <span className="text-gray-600">support@helpbank.in</span>
               </li>
             </ul>
           </div>

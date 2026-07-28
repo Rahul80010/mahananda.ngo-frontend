@@ -86,7 +86,7 @@ export default function Contact() {
               </div>
               <div>
                 <h4 className="font-bold text-gray-900">Email Address</h4>
-                <p className="text-xs text-gray-500 mt-0.5">support@mahandana.org</p>
+                <p className="text-xs text-gray-500 mt-0.5">support@helpbank.in</p>
               </div>
             </li>
             <li className="flex items-start gap-4">

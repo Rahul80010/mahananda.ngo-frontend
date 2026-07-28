@@ -26,7 +26,7 @@ export default function CancellationPolicy() {
         </p>
         <ul className="list-disc list-inside space-y-1.5 pl-4 text-xs">
           <li>Log in to your Razorpay/payment wallet dashboard to cancel directly.</li>
-          <li>Or email us at **support@mahandana.org** with your subscription details at least **3 business days** before the next scheduled payment date.</li>
+          <li>Or email us at **support@helpbank.in** with your subscription details at least **3 business days** before the next scheduled payment date.</li>
         </ul>
       </div>
 

@@ -47,7 +47,7 @@ export default function Privacy() {
           <section className="space-y-3">
             <h3 className="text-sm sm:text-base font-bold text-gray-900">4. Contact Information</h3>
             <p>
-              For any questions regarding your data privacy, account logs, or request for data deletion, please reach out to us at privacy@helpbank.in.
+              For any questions regarding your data privacy, account logs, or request for data deletion, please reach out to us at support@helpbank.in.
             </p>
           </section>
         </div>
