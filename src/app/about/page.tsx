@@ -1,125 +1,261 @@
-import React from 'react';
-import Link from 'next/link';
-import { Target, Eye, ShieldCheck, HeartHandshake, ArrowRight } from 'lucide-react';
+'use client';
 
-export default function About() {
-  const stats = [
-    { label: 'Verified Campaigns', value: '1,200+' },
-    { label: 'Total Funds Raised', value: '₹12 Cr+' },
-    { label: 'Happy Donors', value: '45,000+' },
-    { label: 'Direct Beneficiaries', value: '8,500+' },
+import React from 'react';
+import { 
+  ShieldCheck, 
+  Target, 
+  Eye, 
+  HeartHandshake, 
+  Sparkles, 
+  CheckCircle2, 
+  Mail, 
+  Phone, 
+  MapPin, 
+  Building2 
+} from 'lucide-react';
+
+export default function AboutPage() {
+  const supportCategories = [
+    { emoji: '🍚', title: 'Food & Basic Needs', desc: 'Immediate ration kits, hunger relief drives, and nutrition support for destitute families.' },
+    { emoji: '🏥', title: 'Health & Medical Support', desc: 'Emergency surgeries, critical illness treatments, medicines, and hospital care funds.' },
+    { emoji: '📚', title: 'Education', desc: 'Tuition fees, school uniforms, books, stationery, and higher education scholarships.' },
+    { emoji: '👩', title: 'Women Empowerment', desc: 'Skill development, vocational training, self-help groups, and micro-enterprise setups.' },
+    { emoji: '🌾', title: 'Farmers & Rural Development', desc: 'Solar pumps, seeds, agricultural toolkits, irrigation assistance, and soil welfare.' },
+    { emoji: '🚀', title: 'Startups & Entrepreneurs', desc: 'Seed funding assistance, micro-grants, mentorship, and toolkit support for innovators.' },
+    { emoji: '🏪', title: 'Business & Shop Restructuring', desc: 'Revival aid for small vendors, kirana stores, and artisans overcoming financial crises.' },
+    { emoji: '💍', title: 'Matrimonial & Family Support', desc: 'Community wedding assistance and dignified matrimonial support for low-income families.' },
+    { emoji: '👨‍👩‍👧', title: 'Family Restructuring', desc: 'Comprehensive rehabilitation, livelihood stabilization, and emergency household relief.' },
+    { emoji: '👴', title: 'Senior Citizen Support', desc: 'Geriatric healthcare, elderly care home essentials, daily living aids, and companionship.' },
+    { emoji: '🏫', title: 'School & College Activities', desc: 'Digital classrooms, science laboratories, sports kits, and campus infrastructure.' },
+    { emoji: '🛕', title: 'Religious & Community Activities', desc: 'Community hall restorations, cultural gatherings, pilgrimage aid, and festival harmony.' },
+    { emoji: '🤝', title: 'Social Welfare Programmes', desc: 'Grassroot outreach campaigns, legal assistance, disability aid, and civic welfare.' },
+    { emoji: '🐾', title: 'Animal Care', desc: 'Rescue missions, veterinary treatment, vaccination drives, and shelter for street animals.' },
+    { emoji: '🌱', title: 'Environment & Social Activities', desc: 'Tree plantation drives, clean water initiatives, waste management, and renewable energy.' },
+    { emoji: '🧒', title: 'Child Welfare & Child Protection', desc: 'Orphan care, child safety safeguards, malnutrition prevention, and shelter homes.' },
+    { emoji: '🦠', title: 'COVID-19 Business & Livelihood Restructuring', desc: 'Post-pandemic economic revival, business recapitalization, and livelihood recovery.' },
+    { emoji: '🗳️', title: 'Election & Public Campaign Activities', desc: 'Voter awareness camps, democratic education, youth civic leadership, and public reforms.' },
+    { emoji: '👩‍🦰', title: 'Women Social Activities', desc: 'Menstrual hygiene drives, health screenings, mental wellness camps, and self-defense.' },
+    { emoji: '🎪', title: 'Social & Community Events', desc: 'Cultural fairs, community sports tournaments, youth assemblies, and harmony festivals.' },
+  ];
+
+  const beneficiaryList = [
+    'Underprivileged individuals and families facing sudden medical emergencies or critical healthcare crises.',
+    'Meritorious students from economically weaker sections seeking school, college, or competitive exam support.',
+    'Women homemakers and aspiring micro-entrepreneurs striving for financial independence and self-reliance.',
+    'Small and marginal farmers requiring sustainable agricultural resources, seeds, or irrigation infrastructure.',
+    'Local shop owners, street vendors, and traditional artisans whose livelihoods have been disrupted.',
+    'Senior citizens, destitute elders, and abandoned individuals requiring compassionate care and medical access.',
+    'Animal caretakers, rescuers, and volunteers working tirelessly for stray and injured animal welfare.',
+    'Grassroots community organizers and social volunteers spearheading localized welfare and civic development drives.'
   ];
 
   return (
-    <div className="w-full pb-20">
-      {/* Intro Banner */}
-      <section className="bg-emerald-500/5 py-16 sm:py-24 border-b border-emerald-500/10">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <h1 className="text-3xl sm:text-5xl font-black text-gray-900 tracking-tight">Our Mission & Impact</h1>
-          <p className="text-sm sm:text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            HelpBank was founded with a single goal: to make emergency crowdfunding transparent, immediate, and secure. We connect individuals in need with kind supporters across the globe.
+    <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8 space-y-8 bg-white border border-gray-100 rounded-3xl my-10 shadow-sm leading-relaxed text-sm text-gray-600">
+      
+      {/* 1. Hero Banner */}
+      <div className="text-center space-y-3 border-b border-gray-100 pb-8">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-emerald-50 text-emerald-600 border border-emerald-100">
+          <ShieldCheck className="h-3.5 w-3.5" />
+          Empowering Grassroot Change
+        </span>
+        <h1 className="text-2xl font-black text-gray-900 tracking-tight sm:text-3xl">
+          Welcome to HelpBank.in
+        </h1>
+        <p className="text-sm text-gray-500 max-w-xl mx-auto italic">
+          &ldquo;Connecting compassionate hearts with individuals and communities striving to overcome adversity.&rdquo;
+        </p>
+      </div>
+
+      {/* 2. Intro Paragraph */}
+      <div className="space-y-4">
+        <h3 className="font-bold text-gray-900 text-base">About HelpBank.in</h3>
+        <p>
+          <strong className="text-gray-800">HelpBank.in</strong> is a transformative digital crowdfunding and community enablement initiative operating as a dedicated programme of the <strong className="text-gray-800">Mahananda Social Welfare Foundation</strong>. We bridge the gap between people facing critical life hardships and generous donors who want to create tangible, verifiable social impact.
+        </p>
+        <p>
+          Whether responding to an unexpected medical crisis, empowering a marginal farmer, supporting a girl child&apos;s higher education, or reviving a neighborhood family store, HelpBank.in provides an open, trusted, and empathetic platform where every request is honored with dignity.
+        </p>
+      </div>
+
+      {/* 3. Our Mission */}
+      <div className="space-y-4">
+        <div className="flex items-center gap-2">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100">
+            <Target className="h-4 w-4" />
+          </div>
+          <h3 className="font-bold text-gray-900 text-base">Our Mission</h3>
+        </div>
+        <p>
+          Our mission is to build an inclusive, reliable, and transparent digital ecosystem that democratizes access to emergency aid and developmental capital. We aim to ensure that no individual or family suffers in silence due to financial distress, and that grassroots social causes receive the verified resources they need to thrive.
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div className="flex items-start gap-2 bg-gray-50 border border-gray-100 rounded-xl p-3 text-xs">
+            <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+            <span><strong>100% Verified Needs:</strong> Multi-tiered documentation and field verification before campaign publishing.</span>
+          </div>
+          <div className="flex items-start gap-2 bg-gray-50 border border-gray-100 rounded-xl p-3 text-xs">
+            <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+            <span><strong>Zero Commission Deductions:</strong> Maximum funds channeled directly to the verified beneficiary cause.</span>
+          </div>
+        </div>
+      </div>
+
+      {/* 4. What Does HelpBank.in Support? */}
+      <div className="space-y-5">
+        <div className="space-y-1">
+          <h3 className="font-bold text-gray-900 text-base">What Does HelpBank.in Support?</h3>
+          <p className="text-xs text-gray-500">
+            We provide structured fundraising assistance across a comprehensive spectrum of 20 humanitarian and community development categories:
           </p>
         </div>
-      </section>
 
-      {/* Stats Counter Section */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 bg-white border border-gray-100 rounded-3xl p-8 shadow-sm">
-          {stats.map((stat) => (
-            <div key={stat.label} className="text-center space-y-1">
-              <p className="text-2xl sm:text-4xl font-black text-emerald-500">{stat.value}</p>
-              <p className="text-xs font-bold text-gray-400 uppercase tracking-wider">{stat.label}</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {supportCategories.map((item, index) => (
+            <div 
+              key={index} 
+              className="bg-gray-50/70 border border-gray-100 rounded-2xl p-3.5 space-y-1 hover:border-emerald-200 hover:bg-emerald-50/20 transition-all"
+            >
+              <div className="flex items-center gap-2">
+                <span className="text-lg leading-none">{item.emoji}</span>
+                <h4 className="font-bold text-xs text-gray-900">{item.title}</h4>
+              </div>
+              <p className="text-[11px] text-gray-500 leading-snug pl-7">
+                {item.desc}
+              </p>
             </div>
           ))}
         </div>
-      </section>
+      </div>
 
-      {/* Mission / Vision Cards */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-          {/* Card 1: Mission */}
-          <div className="bg-white border border-gray-100 rounded-3xl p-8 shadow-sm space-y-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-500">
-              <Target className="h-6 w-6" />
-            </div>
-            <h3 className="text-lg font-bold text-gray-900">Our Mission</h3>
-            <p className="text-sm text-gray-500 leading-relaxed">
-              To provide an intuitive, verified, and transparent crowdfunding ecosystem that helps people secure urgent funds for medical treatments, disaster relief, animal care, and education, ensuring every rupee goes directly to the intended cause.
-            </p>
+      {/* 5. Our Purpose */}
+      <div className="space-y-4">
+        <div className="flex items-center gap-2">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100">
+            <Sparkles className="h-4 w-4" />
           </div>
-
-          {/* Card 2: Vision */}
-          <div className="bg-white border border-gray-100 rounded-3xl p-8 shadow-sm space-y-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-500">
-              <Eye className="h-6 w-6" />
-            </div>
-            <h3 className="text-lg font-bold text-gray-900">Our Vision</h3>
-            <p className="text-sm text-gray-500 leading-relaxed">
-              To create a world where financial limitations never stand in the way of life-saving medical care, basic children&apos;s education, or emergency animal treatment, built on absolute community trust.
-            </p>
-          </div>
+          <h3 className="font-bold text-gray-900 text-base">Our Purpose</h3>
         </div>
-      </section>
-
-      {/* Core Values Section */}
-      <section className="bg-gray-50 py-20 border-y border-gray-100 mt-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center space-y-3 mb-16">
-            <h2 className="text-2xl sm:text-3xl font-black text-gray-900">Our Core Operating Values</h2>
-            <p className="text-sm text-gray-500">How we maintain the integrity and transparency of our donation gateway.</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-            {/* Value 1 */}
-            <div className="text-center space-y-4">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-emerald-500 shadow-md">
-                <ShieldCheck className="h-7 w-7" />
-              </div>
-              <h3 className="text-base font-bold text-gray-900">100% Verification</h3>
-              <p className="text-xs text-gray-500 leading-relaxed max-w-xs mx-auto">
-                No campaign is published without a rigorous check of hospital certificates, ID cards, and medical boards to prevent fraud.
-              </p>
-            </div>
-
-            {/* Value 2 */}
-            <div className="text-center space-y-4">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-emerald-500 shadow-md">
-                <HeartHandshake className="h-7 w-7" />
-              </div>
-              <h3 className="text-base font-bold text-gray-900">Community Support</h3>
-              <p className="text-xs text-gray-500 leading-relaxed max-w-xs mx-auto">
-                We work alongside hospital coordinators, schools, and rescue shelters directly to understand exact needs on the ground.
-              </p>
-            </div>
-
-            {/* Value 3 */}
-            <div className="text-center space-y-4">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-emerald-500 shadow-md">
-                <Target className="h-7 w-7" />
-              </div>
-              <h3 className="text-base font-bold text-gray-900">Zero Administrative Cuts</h3>
-              <p className="text-xs text-gray-500 leading-relaxed max-w-xs mx-auto">
-                Apart from minor third-party processing fees from payment gateways, 100% of the funds go straight to the campaign beneficiary.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Final CTA */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 text-center space-y-6">
-        <h2 className="text-2xl sm:text-3xl font-black text-gray-900">Be the Change Today</h2>
-        <p className="text-sm text-gray-500 max-w-lg mx-auto">
-          Your contribution of ₹500 or ₹1000 can sponsor a child&apos;s terminal exam fees or buy medicine for a stray rescue puppy.
+        
+        <p className="font-semibold text-gray-800">
+          HelpBank.in is not only about raising money. It is about raising hope.
         </p>
-        <Link
-          href="/campaigns"
-          className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-emerald-600 transition-all hover:-translate-y-0.5"
-        >
-          View Campaigns
-          <ArrowRight className="h-4 w-4" />
-        </Link>
-      </section>
+        
+        <p>
+          We believe that genuine social change does not always require massive fortunes; it flourishes when ordinary citizens come together in solidarity. Even modest contributions, when combined, create monumental ripples of change:
+        </p>
+
+        <ul className="list-disc list-inside space-y-1.5 pl-4 text-xs">
+          <li><strong>₹500</strong> can sponsor an entire set of academic textbooks or provide a week&apos;s nutrition for an elderly citizen.</li>
+          <li><strong>₹1,500</strong> can fund critical diagnostic health tests and life-saving prescription medicines.</li>
+          <li><strong>₹5,000</strong> can equip a struggling local artisan or vendor with the essential tools needed to restart their trade.</li>
+          <li><strong>₹15,000+</strong> can cover urgent hospital emergency admission deposits or micro-irrigation gear for small farmers.</li>
+        </ul>
+      </div>
+
+      {/* 6. Our Philosophy */}
+      <div className="space-y-3">
+        <h3 className="font-bold text-gray-900 text-base">Our Philosophy</h3>
+        <div className="bg-emerald-50/50 border border-emerald-100 rounded-2xl p-5 text-center text-sm font-bold text-emerald-700">
+          &ldquo;We cannot change anybody&apos;s luck, but we can try to change their bad time.&rdquo;
+        </div>
+        <p className="text-xs text-gray-500">
+          Hardship does not define an individual&apos;s destiny. Difficult phases are temporary hurdles, and with timely financial and moral backing, any determined individual or family can rebuild their life with self-respect and courage.
+        </p>
+      </div>
+
+      {/* 7. Who Can Benefit? */}
+      <div className="space-y-4">
+        <div className="flex items-center gap-2">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100">
+            <HeartHandshake className="h-4 w-4" />
+          </div>
+          <h3 className="font-bold text-gray-900 text-base">Who Can Benefit?</h3>
+        </div>
+        <p>
+          Any genuine applicant requiring legitimate humanitarian, developmental, educational, or medical support can seek assistance through HelpBank.in. Beneficiaries include:
+        </p>
+        <ul className="list-disc list-inside space-y-1.5 pl-4 text-xs">
+          {beneficiaryList.map((item, idx) => (
+            <li key={idx}>{item}</li>
+          ))}
+        </ul>
+      </div>
+
+      {/* 8. Our Vision */}
+      <div className="space-y-4">
+        <div className="flex items-center gap-2">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100">
+            <Eye className="h-4 w-4" />
+          </div>
+          <h3 className="font-bold text-gray-900 text-base">Our Vision</h3>
+        </div>
+        <p>
+          Our vision is to build a society where asking for help is not a reason for shame, and helping someone is a reason for pride. We envision a community centered on mutual aid, where asking for assistance during an emergency is met with prompt empathy rather than judgment or red tape.
+        </p>
+      </div>
+
+      {/* 9. Our Commitment */}
+      <div className="space-y-4">
+        <h3 className="font-bold text-gray-900 text-base">Our Commitment to Transparency</h3>
+        <p>
+          Trust is the bedrock of everything we do. HelpBank.in ensures that every campaign undergoes meticulous identity and situational verification. We provide clear, verifiable updates on fund deployment so donors can witness the real-world impact of their generosity first-hand.
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-center">
+          <div className="bg-gray-50 border border-gray-100 rounded-xl p-3">
+            <p className="text-base font-black text-emerald-600">100%</p>
+            <p className="text-[10px] font-bold uppercase text-gray-400">Direct Allocation</p>
+          </div>
+          <div className="bg-gray-50 border border-gray-100 rounded-xl p-3">
+            <p className="text-base font-black text-emerald-600">Zero</p>
+            <p className="text-[10px] font-bold uppercase text-gray-400">Platform Cuts</p>
+          </div>
+          <div className="bg-gray-50 border border-gray-100 rounded-xl p-3">
+            <p className="text-base font-black text-emerald-600">Verified</p>
+            <p className="text-[10px] font-bold uppercase text-gray-400">Beneficiary Due Diligence</p>
+          </div>
+        </div>
+      </div>
+
+      {/* 10. The HelpBank.in Promise */}
+      <div className="space-y-3">
+        <h3 className="font-bold text-gray-900 text-base">The HelpBank.in Promise</h3>
+        <div className="bg-emerald-50/50 border border-emerald-100 rounded-2xl p-5 text-center text-sm font-bold text-emerald-700">
+          &ldquo;One Help. One Hope. One Smile. One Better Tomorrow.&rdquo;
+        </div>
+        <p className="text-xs text-gray-500 text-center">
+          Every contribution, large or small, carries the potential to save a life, restore a family&apos;s livelihood, and brighten our shared collective future.
+        </p>
+      </div>
+
+      <hr className="border-gray-100" />
+
+      {/* Contact Information */}
+      <div className="bg-gray-50 border border-gray-100 rounded-2xl p-5 text-xs space-y-2">
+        <div className="flex items-center gap-1.5 font-bold text-gray-900 pb-1 border-b border-gray-200/60">
+          <Building2 className="h-4 w-4 text-emerald-600" />
+          <span>Contact & Foundation Information</span>
+        </div>
+        <div className="space-y-1 text-gray-600 pt-1">
+          <p className="flex items-center gap-2">
+            <Mail className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+            <span>Email: <strong>support@helpbank.in</strong></span>
+          </p>
+          <p className="flex items-center gap-2">
+            <Phone className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+            <span>Helpline: <strong>+91 98237 16001</strong></span>
+          </p>
+          <p className="flex items-start gap-2">
+            <MapPin className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
+            <span>Registered Office: Premium Business Hub, Pune, Maharashtra - 411001</span>
+          </p>
+        </div>
+      </div>
+
+      {/* 11. Footer Tagline */}
+      <div className="text-center pt-2 border-t border-gray-100 text-xs font-semibold text-gray-400">
+        HelpBank.in — A Programme of Mahananda Social Welfare Foundation
+      </div>
+
     </div>
   );
 }
