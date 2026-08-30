@@ -155,25 +155,26 @@ const Footer = () => {
           <div className="space-y-2">
             <h5 className="font-bold text-gray-900 uppercase tracking-wider">Registration Details</h5>
             <p className="text-gray-500">
-              <strong>NGO Trust Reg No:</strong> MND-SWF-2026/8947<br />
-              <strong>PAN Number:</strong> AAATM2689M<br />
+              <strong>CIN:</strong> U85300PN2019NPL185736<br />
+              <strong>PAN Number:</strong> AAMCM8436B<br />
               <strong>Tax Exemption:</strong> 80G & 12A Compliant
             </p>
           </div>
           <div className="space-y-2">
             <h5 className="font-bold text-gray-900 uppercase tracking-wider">Direct Bank Transfer</h5>
             <p className="text-gray-500">
-              <strong>Bank:</strong> State Bank of India<br />
-              <strong>Account:</strong> 40928492049<br />
-              <strong>IFSC Code:</strong> SBIN0001234
+              <strong>Account Name:</strong> Mahananda Social Welfare Foundation<br />
+              <strong>Account No:</strong> 251005395413<br />
+              <strong>Bank:</strong> Suryoday Small Finance Bank<br />
+              <strong>Branch:</strong> Sadashiv Peth, Pune<br />
+              <strong>IFSC Code:</strong> SURY0000017
             </p>
           </div>
           <div className="space-y-2">
-            <h5 className="font-bold text-gray-900 uppercase tracking-wider">Foundation Trustees</h5>
+            <h5 className="font-bold text-gray-900 uppercase tracking-wider">Foundation Office</h5>
             <p className="text-gray-500">
-              <strong>Founder Director:</strong> Mr. Rajesh Kumar Nayak<br />
-              <strong>Trustee Director:</strong> Mrs. Sunita Devi Nayak<br />
-              <strong>Trust Office:</strong> Bengaluru Corporate Office
+              <strong>Organization:</strong> Mahananda Social Welfare Foundation<br />
+              <strong>Office:</strong> Premium Business Hub, Pune, Maharashtra - 411001
             </p>
           </div>
         </div>
