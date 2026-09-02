@@ -92,6 +92,8 @@ function DonateFormContent() {
   // Commission & Support states
   const [commissionRates, setCommissionRates] = useState<Record<string, number>>(DEFAULT_COMMISSION_RATES);
   const [supportHelpbank, setSupportHelpbank] = useState<number>(0);
+  const [isCustomSupport, setIsCustomSupport] = useState<boolean>(false);
+  const [customSupportAmount, setCustomSupportAmount] = useState<string>('');
   const [showCommissionTooltip, setShowCommissionTooltip] = useState(false);
 
   // Checkout states
@@ -565,7 +567,7 @@ function DonateFormContent() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-4 gap-2">
+                <div className="grid grid-cols-5 gap-2">
                   {[
                     { value: 0, label: 'No, thanks' },
                     { value: 49, label: '₹49' },
@@ -575,9 +577,13 @@ function DonateFormContent() {
                     <button
                       key={opt.value}
                       type="button"
-                      onClick={() => setSupportHelpbank(opt.value)}
+                      onClick={() => {
+                        setIsCustomSupport(false);
+                        setCustomSupportAmount('');
+                        setSupportHelpbank(opt.value);
+                      }}
                       className={`py-2.5 rounded-xl text-[11px] font-bold border transition-all text-center ${
-                        supportHelpbank === opt.value
+                        !isCustomSupport && supportHelpbank === opt.value
                           ? 'bg-emerald-500 text-white border-emerald-500 shadow-sm'
                           : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'
                       }`}
@@ -585,8 +591,44 @@ function DonateFormContent() {
                       {opt.label}
                     </button>
                   ))}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsCustomSupport(true);
+                      const parsed = parseInt(customSupportAmount) || 0;
+                      setSupportHelpbank(parsed);
+                    }}
+                    className={`py-2.5 rounded-xl text-[11px] font-bold border transition-all text-center ${
+                      isCustomSupport
+                        ? 'bg-emerald-500 text-white border-emerald-500 shadow-sm'
+                        : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'
+                    }`}
+                  >
+                    Custom
+                  </button>
                 </div>
-                {supportHelpbank === 0 && (
+
+                {isCustomSupport && (
+                  <div className="relative flex items-center bg-white border border-emerald-300 rounded-xl px-3 py-2 mt-2 focus-within:ring-2 focus-within:ring-emerald-500/20 shadow-sm animate-in fade-in duration-150">
+                    <span className="text-xs font-bold text-gray-400 mr-2">₹</span>
+                    <input
+                      type="number"
+                      min="1"
+                      value={customSupportAmount}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setCustomSupportAmount(val);
+                        const parsed = parseInt(val) || 0;
+                        setSupportHelpbank(parsed);
+                      }}
+                      placeholder="Enter custom support amount"
+                      className="w-full bg-transparent text-xs font-bold text-gray-800 outline-none"
+                      autoFocus
+                    />
+                  </div>
+                )}
+
+                {!isCustomSupport && supportHelpbank === 0 && (
                   <p className="text-[9px] text-gray-400">You can skip this. It&apos;s completely voluntary.</p>
                 )}
               </div>
