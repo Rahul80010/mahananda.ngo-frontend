@@ -31,6 +31,12 @@ export interface Donation {
   orderId: string;
   status: 'pending' | 'success' | 'failed';
   anonymous: boolean;
+  causeType?: string;
+  commissionRate?: number;
+  commissionAmount?: number;
+  beneficiaryAmount?: number;
+  supportHelpbankAmount?: number;
+  totalPayableAmount?: number;
   createdAt: string;
 }
 
@@ -41,6 +47,11 @@ export interface DonationOrderResponse {
   currency: string;
   isMock: boolean;
   keyId: string;
+  totalPayableAmount: number;
+  commissionRate: number;
+  commissionAmount: number;
+  beneficiaryAmount: number;
+  supportHelpbankAmount: number;
 }
 
 // Fetch campaigns with optional query parameters
@@ -82,6 +93,8 @@ export const createDonationOrder = async (data: {
   phone: string;
   amount: number;
   anonymous: boolean;
+  causeType: string;
+  supportHelpbankAmount: number;
 }): Promise<DonationOrderResponse> => {
   const res = await fetch(`${API_BASE_URL}/donations/create-order`, {
     method: 'POST',
@@ -112,6 +125,18 @@ export const verifyDonation = async (data: {
     throw new Error(errorData.message || 'Failed to verify donation');
   }
   return res.json();
+};
+
+// Fetch commission rates
+export const fetchCommissionRates = async (): Promise<Record<string, number>> => {
+  try {
+    const res = await fetch(`${API_BASE_URL}/commission-rates`, { cache: 'no-store' });
+    if (!res.ok) return {};
+    return res.json();
+  } catch (error) {
+    console.error('Error fetching commission rates:', error);
+    return {};
+  }
 };
 
 // Fetch CMS configurations by key

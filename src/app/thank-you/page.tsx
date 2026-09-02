@@ -29,6 +29,26 @@ function ThankYouContent() {
   const paymentId = searchParams.get('paymentId') || 'N/A';
   const anonymous = searchParams.get('anonymous') === 'true';
 
+  const commissionRate = searchParams.get('commissionRate');
+  const commissionAmount = searchParams.get('commissionAmount');
+  const beneficiaryAmount = searchParams.get('beneficiaryAmount');
+  const supportHelpbankAmount = searchParams.get('supportHelpbankAmount');
+  const totalPayableAmount = searchParams.get('totalPayableAmount');
+
+  const hasBreakdown =
+    commissionRate !== null ||
+    commissionAmount !== null ||
+    beneficiaryAmount !== null ||
+    supportHelpbankAmount !== null ||
+    totalPayableAmount !== null;
+
+  const parsedAmount = parseFloat(amount) || 0;
+  const parsedCommissionRate = commissionRate ? parseFloat(commissionRate) : 0;
+  const parsedCommissionAmount = commissionAmount ? parseFloat(commissionAmount) : 0;
+  const parsedBeneficiaryAmount = beneficiaryAmount ? parseFloat(beneficiaryAmount) : parsedAmount - parsedCommissionAmount;
+  const parsedSupportAmount = supportHelpbankAmount ? parseFloat(supportHelpbankAmount) : 0;
+  const parsedTotalPaid = totalPayableAmount ? parseFloat(totalPayableAmount) : parsedAmount + parsedSupportAmount;
+
   useEffect(() => {
     // Trigger celebration confetti
     const duration = 3 * 1000;
@@ -64,7 +84,7 @@ function ThankYouContent() {
     }
   };
 
-  const shareText = `I just contributed ₹${parseFloat(amount).toLocaleString('en-IN')} to "${campaignName}" on HelpBank. Please support this noble cause!`;
+  const shareText = `I just contributed ₹${parsedTotalPaid.toLocaleString('en-IN')} to "${campaignName}" on HelpBank. Please support this noble cause!`;
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6 lg:px-8 flex-grow flex flex-col justify-center print:py-0 print:my-0">
@@ -79,7 +99,7 @@ function ThankYouContent() {
         <div className="space-y-3">
           <h1 className="text-3xl font-black text-gray-900 tracking-tight">Thank You for Your Support!</h1>
           <p className="text-sm text-gray-500 max-w-md mx-auto leading-relaxed">
-            Dear {anonymous ? 'Anonymous Donor' : donorName}, your donation of <span className="font-bold text-emerald-600">₹{parseFloat(amount).toLocaleString('en-IN')}</span> has been received successfully.
+            Dear {anonymous ? 'Anonymous Donor' : donorName}, your donation of <span className="font-bold text-emerald-600">₹{parsedTotalPaid.toLocaleString('en-IN')}</span> has been received successfully.
           </p>
         </div>
 
@@ -113,10 +133,37 @@ function ThankYouContent() {
               <span className="text-gray-400">Date & Time:</span>
               <span className="text-gray-600">{new Date().toLocaleString()}</span>
             </div>
-            <div className="flex justify-between border-t border-gray-200/60 pt-2.5 text-sm">
-              <span className="font-bold text-gray-900">Total Contributed:</span>
-              <span className="font-black text-emerald-600">₹{parseFloat(amount).toLocaleString('en-IN')}</span>
-            </div>
+            {hasBreakdown ? (
+              <>
+                <div className="border-t border-gray-100 pt-2.5 space-y-2">
+                  <div className="flex justify-between">
+                    <span className="text-gray-400">Donation Amount:</span>
+                    <span className="font-semibold text-gray-800">₹{parsedAmount.toLocaleString('en-IN')}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-400">Platform Commission ({parsedCommissionRate}%):</span>
+                    <span className="font-semibold text-gray-800">₹{parsedCommissionAmount.toLocaleString('en-IN')}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-400">Campaign Allocation:</span>
+                    <span className="font-semibold text-gray-800">₹{parsedBeneficiaryAmount.toLocaleString('en-IN')}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-400">Support HelpBank:</span>
+                    <span className="font-semibold text-gray-800">₹{parsedSupportAmount.toLocaleString('en-IN')}</span>
+                  </div>
+                </div>
+                <div className="flex justify-between border-t border-gray-200/60 pt-2.5 text-sm">
+                  <span className="font-bold text-gray-900">Total Paid:</span>
+                  <span className="font-black text-emerald-600">₹{parsedTotalPaid.toLocaleString('en-IN')}</span>
+                </div>
+              </>
+            ) : (
+              <div className="flex justify-between border-t border-gray-200/60 pt-2.5 text-sm">
+                <span className="font-bold text-gray-900">Total Contributed:</span>
+                <span className="font-black text-emerald-600">₹{parsedAmount.toLocaleString('en-IN')}</span>
+              </div>
+            )}
           </div>
         </div>
 

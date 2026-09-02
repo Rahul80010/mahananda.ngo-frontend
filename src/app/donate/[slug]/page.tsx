@@ -5,9 +5,9 @@ import { useParams, useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { 
   ArrowLeft, Heart, Shield, Lock, CreditCard, 
-  CheckCircle2, XCircle, AlertTriangle
+  CheckCircle2, XCircle, AlertTriangle, Info
 } from 'lucide-react';
-import { fetchCampaignBySlug, createDonationOrder, verifyDonation, Campaign } from '../../../utils/api';
+import { fetchCampaignBySlug, createDonationOrder, verifyDonation, fetchCommissionRates, Campaign } from '../../../utils/api';
 
 const MOCK_CAMPAIGNS: Campaign[] = [
   {
@@ -30,6 +30,34 @@ const MOCK_CAMPAIGNS: Campaign[] = [
   }
 ];
 
+// Default commission rates (fallback)
+const DEFAULT_COMMISSION_RATES: Record<string, number> = {
+  "Medical / Healthcare Support": 3,
+  "Education / Student Support": 3,
+  "Women & Family Support": 3,
+  "Farmer Support": 3,
+  "Animal / Veterinary Support": 3,
+  "Environment / Social Projects": 3,
+  "NGO / Social Organization": 3,
+  "Business / Startup Support": 5,
+  "Personal / Family Help": 3,
+  "General Donation": 3,
+};
+
+// Sponsorship cause options
+const CAUSE_OPTIONS = [
+  { value: "General Donation", label: "General Donation (Direct Welfare Allocation)", emoji: "❤️" },
+  { value: "Medical / Healthcare Support", label: "Medical / Healthcare Support", emoji: "🏥" },
+  { value: "Education / Student Support", label: "Education / Student Support", emoji: "🎓" },
+  { value: "Women & Family Support", label: "Women & Family Support", emoji: "👩" },
+  { value: "Farmer Support", label: "Farmer Support", emoji: "👨‍🌾" },
+  { value: "Animal / Veterinary Support", label: "Animal / Veterinary Support", emoji: "🐄" },
+  { value: "Environment / Social Projects", label: "Environment / Social Projects", emoji: "🌱" },
+  { value: "NGO / Social Organization", label: "NGO / Social Organization", emoji: "🤝" },
+  { value: "Business / Startup Support", label: "Business / Startup Support", emoji: "🚀" },
+  { value: "Personal / Family Help", label: "Personal / Family Help", emoji: "👨‍👩‍👧" },
+];
+
 // Helper: Dynamically load a script in the browser
 const loadScript = (src: string): Promise<boolean> => {
   return new Promise((resolve) => {
@@ -39,7 +67,9 @@ const loadScript = (src: string): Promise<boolean> => {
     script.onerror = () => resolve(false);
     document.body.appendChild(script);
   });
-};function DonateFormContent() {
+};
+
+function DonateFormContent() {
   const { slug } = useParams();
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -59,6 +89,11 @@ const loadScript = (src: string): Promise<boolean> => {
   const [sponsorshipCategory, setSponsorshipCategory] = useState('General Donation');
   const [paymentMethod, setPaymentMethod] = useState<'gateway' | 'qr'>('gateway');
 
+  // Commission & Support states
+  const [commissionRates, setCommissionRates] = useState<Record<string, number>>(DEFAULT_COMMISSION_RATES);
+  const [supportHelpbank, setSupportHelpbank] = useState<number>(0);
+  const [showCommissionTooltip, setShowCommissionTooltip] = useState(false);
+
   // Checkout states
   const [processing, setProcessing] = useState(false);
   const [showMockModal, setShowMockModal] = useState(false);
@@ -71,6 +106,17 @@ const loadScript = (src: string): Promise<boolean> => {
       setAmount(amountParam);
     }
   }, [searchParams]);
+
+  useEffect(() => {
+    // Fetch commission rates from backend
+    const loadRates = async () => {
+      const rates = await fetchCommissionRates();
+      if (Object.keys(rates).length > 0) {
+        setCommissionRates({ ...DEFAULT_COMMISSION_RATES, ...rates });
+      }
+    };
+    loadRates();
+  }, []);
 
   useEffect(() => {
     if (!slug) return;
@@ -95,6 +141,13 @@ const loadScript = (src: string): Promise<boolean> => {
     loadCampaign();
   }, [slug]);
 
+  // Dynamic calculations
+  const donationAmount = parseFloat(amount) || 0;
+  const currentRate = commissionRates[sponsorshipCategory] ?? 3;
+  const commissionAmount = Math.round((donationAmount * currentRate) / 100);
+  const beneficiaryAmount = donationAmount - commissionAmount;
+  const totalPayable = donationAmount + supportHelpbank;
+
   const handlePaymentSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -103,8 +156,7 @@ const loadScript = (src: string): Promise<boolean> => {
       return;
     }
 
-    const finalAmount = parseFloat(amount);
-    if (isNaN(finalAmount) || finalAmount <= 0) {
+    if (isNaN(donationAmount) || donationAmount <= 0) {
       alert('Please enter a valid donation amount');
       return;
     }
@@ -116,7 +168,12 @@ const loadScript = (src: string): Promise<boolean> => {
         setMockOrderDetails({
           donationId: 'qr_' + Math.random().toString(36).substring(2, 10),
           orderId: 'order_qr_' + Math.random().toString(36).substring(2, 10),
-          isMock: true
+          isMock: true,
+          totalPayableAmount: totalPayable,
+          commissionRate: currentRate,
+          commissionAmount,
+          beneficiaryAmount,
+          supportHelpbankAmount: supportHelpbank,
         });
         setShowMockModal(true);
         setProcessing(false);
@@ -127,14 +184,16 @@ const loadScript = (src: string): Promise<boolean> => {
     try {
       setProcessing(true);
 
-      // 1. Create order on backend
+      // 1. Create order on backend (server calculates commission as source of truth)
       const order = await createDonationOrder({
         campaignId: campaign?._id || 'mock-1',
         donorName,
         email,
         phone,
-        amount: finalAmount,
+        amount: donationAmount,
         anonymous,
+        causeType: sponsorshipCategory,
+        supportHelpbankAmount: supportHelpbank,
       });
 
       // 2. Determine if we are running in simulated mock mode
@@ -154,9 +213,12 @@ const loadScript = (src: string): Promise<boolean> => {
         return;
       }
 
+      // Use server-calculated totalPayableAmount for gateway
+      const gatewayAmount = order.totalPayableAmount;
+
       const options = {
         key: order.keyId,
-        amount: order.amount * 100, // paise
+        amount: gatewayAmount * 100, // paise
         currency: 'INR',
         name: 'HelpBank Foundation',
         description: `Donation for ${campaign?.name}`,
@@ -173,7 +235,7 @@ const loadScript = (src: string): Promise<boolean> => {
             });
 
             if (result.success) {
-              router.push(`/thank-you?amount=${finalAmount}&donorName=${encodeURIComponent(donorName)}&campaignName=${encodeURIComponent(campaign?.name || '')}&orderId=${order.orderId}&paymentId=${response.razorpay_payment_id}&anonymous=${anonymous}`);
+              router.push(`/thank-you?amount=${donationAmount}&donorName=${encodeURIComponent(donorName)}&campaignName=${encodeURIComponent(campaign?.name || '')}&orderId=${order.orderId}&paymentId=${response.razorpay_payment_id}&anonymous=${anonymous}&commissionRate=${order.commissionRate}&commissionAmount=${order.commissionAmount}&beneficiaryAmount=${order.beneficiaryAmount}&supportHelpbankAmount=${order.supportHelpbankAmount}&totalPayableAmount=${order.totalPayableAmount}`);
             } else {
               router.push('/payment-failed');
             }
@@ -227,7 +289,13 @@ const loadScript = (src: string): Promise<boolean> => {
       });
 
       if (result.success) {
-        router.push(`/thank-you?amount=${parseFloat(amount) || 0}&donorName=${encodeURIComponent(donorName)}&campaignName=${encodeURIComponent(campaign?.name || '')}&orderId=${mockOrderDetails.orderId}&paymentId=${mockPaymentId}&anonymous=${anonymous}`);
+        const serverCommRate = mockOrderDetails.commissionRate ?? currentRate;
+        const serverCommAmt = mockOrderDetails.commissionAmount ?? commissionAmount;
+        const serverBenAmt = mockOrderDetails.beneficiaryAmount ?? beneficiaryAmount;
+        const serverSupportAmt = mockOrderDetails.supportHelpbankAmount ?? supportHelpbank;
+        const serverTotalAmt = mockOrderDetails.totalPayableAmount ?? totalPayable;
+
+        router.push(`/thank-you?amount=${donationAmount}&donorName=${encodeURIComponent(donorName)}&campaignName=${encodeURIComponent(campaign?.name || '')}&orderId=${mockOrderDetails.orderId}&paymentId=${mockPaymentId}&anonymous=${anonymous}&commissionRate=${serverCommRate}&commissionAmount=${serverCommAmt}&beneficiaryAmount=${serverBenAmt}&supportHelpbankAmount=${serverSupportAmt}&totalPayableAmount=${serverTotalAmt}`);
       } else {
         router.push('/payment-failed');
       }
@@ -308,11 +376,9 @@ const loadScript = (src: string): Promise<boolean> => {
               onChange={(e) => setSponsorshipCategory(e.target.value)}
               className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-xs font-bold text-gray-600 outline-none cursor-pointer focus:ring-2 focus:ring-emerald-500/20 focus:bg-white focus:border-emerald-500 transition-all"
             >
-              <option value="General Donation">General Donation (Direct Welfare Allocation)</option>
-              <option value="Sponsor a Family">Sponsor a Family (Roofing & Sanitation)</option>
-              <option value="Support a Startup">Support a Startup (Seed Grants & Mentorship)</option>
-              <option value="Farmer Assistance">Farmer Assistance (Solar pumps & Bio-manure)</option>
-              <option value="Senior Citizen Care">Senior Citizen Care (Groceries & Diagnostic medicines)</option>
+              {CAUSE_OPTIONS.map(opt => (
+                <option key={opt.value} value={opt.value}>{opt.emoji} {opt.label}</option>
+              ))}
             </select>
           </div>
 
@@ -405,7 +471,7 @@ const loadScript = (src: string): Promise<boolean> => {
             />
           </div>
 
-          {/* Email input */}
+          {/* Email & Phone input */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-2">
               <label className="text-xs font-bold text-gray-500 uppercase tracking-wider">Email Address</label>
@@ -419,7 +485,6 @@ const loadScript = (src: string): Promise<boolean> => {
               />
             </div>
 
-            {/* Phone input */}
             <div className="space-y-2">
               <label className="text-xs font-bold text-gray-500 uppercase tracking-wider">Phone Number</label>
               <input
@@ -447,6 +512,95 @@ const loadScript = (src: string): Promise<boolean> => {
             </label>
           </div>
 
+          {/* ═══════════════════════════════════════════════
+              DONATION SUMMARY SECTION
+              ═══════════════════════════════════════════════ */}
+          {donationAmount > 0 && (
+            <div className="border border-gray-100 rounded-2xl bg-gray-50/50 p-5 space-y-4">
+              <h3 className="text-xs font-bold text-gray-900 uppercase tracking-wider">Donation Summary</h3>
+              
+              {/* Amount breakdown */}
+              <div className="space-y-2.5 text-xs">
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-500">Donation Amount</span>
+                  <span className="font-bold text-gray-800">₹{donationAmount.toLocaleString('en-IN')}</span>
+                </div>
+
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-500 flex items-center gap-1">
+                    HelpBank Platform Commission ({currentRate}%)
+                    <span className="relative">
+                      <button
+                        type="button"
+                        onClick={() => setShowCommissionTooltip(!showCommissionTooltip)}
+                        className="text-gray-400 hover:text-emerald-500 transition-colors"
+                      >
+                        <Info className="h-3 w-3" />
+                      </button>
+                      {showCommissionTooltip && (
+                        <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-56 bg-gray-900 text-white text-[10px] rounded-lg p-2.5 leading-relaxed shadow-lg z-10">
+                          A small percentage of each donation supports HelpBank&apos;s platform operations, payment infrastructure, security and service maintenance.
+                          <span className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-gray-900"></span>
+                        </span>
+                      )}
+                    </span>
+                  </span>
+                  <span className="font-semibold text-gray-600">₹{commissionAmount.toLocaleString('en-IN')}</span>
+                </div>
+
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-500">Campaign / Beneficiary Allocation</span>
+                  <span className="font-bold text-emerald-600">₹{beneficiaryAmount.toLocaleString('en-IN')}</span>
+                </div>
+              </div>
+
+              {/* Support HelpBank */}
+              <div className="border-t border-gray-200/60 pt-4 space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h4 className="text-[11px] font-bold text-gray-800">Support HelpBank</h4>
+                    <p className="text-[10px] text-gray-400 leading-relaxed mt-0.5">
+                      HelpBank is free to use. You can voluntarily contribute to help us maintain and improve the platform. <span className="text-gray-500 font-semibold">(Optional)</span>
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-4 gap-2">
+                  {[
+                    { value: 0, label: 'No, thanks' },
+                    { value: 49, label: '₹49' },
+                    { value: 79, label: '₹79' },
+                    { value: 99, label: '₹99' },
+                  ].map((opt) => (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() => setSupportHelpbank(opt.value)}
+                      className={`py-2.5 rounded-xl text-[11px] font-bold border transition-all text-center ${
+                        supportHelpbank === opt.value
+                          ? 'bg-emerald-500 text-white border-emerald-500 shadow-sm'
+                          : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+                {supportHelpbank === 0 && (
+                  <p className="text-[9px] text-gray-400">You can skip this. It&apos;s completely voluntary.</p>
+                )}
+              </div>
+
+              {/* Total Payable */}
+              <div className="border-t border-gray-200/60 pt-3">
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-bold text-gray-900">Total Payable</span>
+                  <span className="text-lg font-black text-emerald-600">₹{totalPayable.toLocaleString('en-IN')}</span>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* Submit */}
           <button
             type="submit"
@@ -461,7 +615,7 @@ const loadScript = (src: string): Promise<boolean> => {
             ) : (
               <>
                 <CreditCard className="h-4 w-4" />
-                {paymentMethod === 'qr' ? 'Verify QR Payment Simulation' : 'Proceed to Payment Gateway'}
+                {paymentMethod === 'qr' ? 'Verify QR Payment Simulation' : `Proceed to Payment Gateway${totalPayable > 0 ? ` — ₹${totalPayable.toLocaleString('en-IN')}` : ''}`}
               </>
             )}
           </button>
@@ -473,7 +627,7 @@ const loadScript = (src: string): Promise<boolean> => {
               Tax Benefit Information (Section 80G)
             </p>
             <p>
-              Mahandana Social Welfare Foundation is registered under Section 12A and 80G of the Income Tax Act, 1961. All your contributions are eligible for a **50% Tax Exemption**. The donation receipt and 80G certificate will be sent directly to your registered email address `{email || '...'}` on verification.
+              Mahananda Social Welfare Foundation is registered under Section 12A and 80G of the Income Tax Act, 1961. All your contributions are eligible for a **50% Tax Exemption**. The donation receipt and 80G certificate will be sent directly to your registered email address `{email || '...'}` on verification.
             </p>
           </div>
         </form>
@@ -537,7 +691,21 @@ const loadScript = (src: string): Promise<boolean> => {
               </div>
               <div className="flex justify-between">
                 <span className="text-gray-400">Donation Amount:</span>
-                <span className="font-bold text-emerald-600">₹{amount}</span>
+                <span className="font-semibold text-gray-800">₹{donationAmount.toLocaleString('en-IN')}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-gray-400">Platform Commission ({mockOrderDetails?.commissionRate ?? currentRate}%):</span>
+                <span className="text-gray-600">₹{(mockOrderDetails?.commissionAmount ?? commissionAmount).toLocaleString('en-IN')}</span>
+              </div>
+              {(mockOrderDetails?.supportHelpbankAmount ?? supportHelpbank) > 0 && (
+                <div className="flex justify-between">
+                  <span className="text-gray-400">Support HelpBank:</span>
+                  <span className="text-gray-600">₹{(mockOrderDetails?.supportHelpbankAmount ?? supportHelpbank).toLocaleString('en-IN')}</span>
+                </div>
+              )}
+              <div className="flex justify-between border-t border-gray-100 pt-2">
+                <span className="font-bold text-gray-900">Total Payable:</span>
+                <span className="font-bold text-emerald-600">₹{(mockOrderDetails?.totalPayableAmount ?? totalPayable).toLocaleString('en-IN')}</span>
               </div>
             </div>
 
