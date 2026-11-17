@@ -11,6 +11,7 @@ const Header = () => {
 
   // Desktop navigation links (clean, concise labels to prevent overflow)
   const desktopNavLinks = [
+    { name: 'About Us', href: '/about' },
     { name: 'Programs', href: '/programs' },
     { name: 'How It Works', href: '/how-it-works' },
     { name: 'Success Stories', href: '/success-stories' },
@@ -23,6 +24,7 @@ const Header = () => {
   // Mobile navigation links (includes Home)
   const mobileNavLinks = [
     { name: 'Home', href: '/' },
+    { name: 'About Us', href: '/about' },
     { name: 'Programs', href: '/programs' },
     { name: 'How It Works', href: '/how-it-works' },
     { name: 'Success Stories', href: '/success-stories' },
