@@ -153,3 +153,55 @@ export const fetchCMSContent = async (key: string): Promise<any> => {
     return null;
   }
 };
+
+export interface HelpRequestPayload {
+  name: string;
+  phone: string;
+  email: string;
+  city: string;
+  category: string;
+  amountNeeded: number;
+  title: string;
+  story: string;
+  documents?: { name: string; url: string }[];
+  images?: string[];
+  beneficiaryRelation?: string;
+}
+
+// Upload document or image (Public)
+export const uploadPublicFile = async (file: File): Promise<{ url: string; originalName: string }> => {
+  const formData = new FormData();
+  formData.append('file', file);
+
+  const res = await fetch(`${API_BASE_URL}/upload-public`, {
+    method: 'POST',
+    body: formData,
+  });
+
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.message || 'File upload failed');
+  }
+
+  const data = await res.json();
+  return {
+    url: data.url,
+    originalName: data.originalName || file.name,
+  };
+};
+
+// Submit Help Request application
+export const submitHelpRequest = async (payload: HelpRequestPayload): Promise<any> => {
+  const res = await fetch(`${API_BASE_URL}/help-requests`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.message || 'Failed to submit help request');
+  }
+
+  return res.json();
+};

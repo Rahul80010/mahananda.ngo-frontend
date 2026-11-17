@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Heart, Menu, X, ArrowRight } from 'lucide-react';
+import { Heart, Menu, X, ArrowRight, HeartHandshake } from 'lucide-react';
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -59,7 +59,18 @@ const Header = () => {
           </nav>
 
           {/* Action CTA */}
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden md:flex items-center gap-3">
+            <Link
+              href="/apply-for-help"
+              className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 ${
+                isActive('/apply-for-help')
+                  ? 'bg-emerald-50 text-emerald-700 border-emerald-400 font-bold shadow-sm'
+                  : 'border-emerald-200 bg-emerald-50/70 text-emerald-700 hover:bg-emerald-100 hover:border-emerald-300'
+              }`}
+            >
+              <HeartHandshake className="h-4 w-4 text-emerald-600" />
+              Apply for Help
+            </Link>
             <Link
               href="/campaigns"
               className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-emerald-500/20 hover:bg-emerald-600 hover:shadow-lg hover:shadow-emerald-500/30 transition-all duration-200 hover:-translate-y-0.5"
@@ -103,7 +114,15 @@ const Header = () => {
                 {link.name}
               </Link>
             ))}
-            <div className="mt-4 px-3">
+            <div className="mt-4 space-y-2 px-1 pt-2 border-t border-gray-100">
+              <Link
+                href="/apply-for-help"
+                onClick={() => setIsOpen(false)}
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 py-3 text-center text-sm font-bold text-emerald-700 hover:bg-emerald-100 transition-all"
+              >
+                <HeartHandshake className="h-4 w-4" />
+                Apply for Help
+              </Link>
               <Link
                 href="/campaigns"
                 onClick={() => setIsOpen(false)}
