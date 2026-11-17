@@ -31,9 +31,37 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              try {
+                const clean = (el) => {
+                  if (el && el.removeAttribute) {
+                    el.removeAttribute('bis_skin_checked');
+                    el.removeAttribute('bis_register');
+                  }
+                };
+                const observer = new MutationObserver((mutations) => {
+                  for (const m of mutations) {
+                    if (m.type === 'attributes' && (m.attributeName === 'bis_skin_checked' || m.attributeName === 'bis_register')) {
+                      clean(m.target);
+                    }
+                  }
+                });
+                observer.observe(document.documentElement, {
+                  attributes: true,
+                  subtree: true,
+                  attributeFilter: ['bis_skin_checked', 'bis_register'],
+                });
+              } catch (e) {}
+            `,
+          }}
+        />
+      </head>
       <body suppressHydrationWarning className="min-h-full flex flex-col bg-white text-gray-900 font-sans">
         <Header />
-        <main className="flex-grow flex flex-col">{children}</main>
+        <main suppressHydrationWarning className="flex-grow flex flex-col">{children}</main>
         <Footer />
       </body>
     </html>

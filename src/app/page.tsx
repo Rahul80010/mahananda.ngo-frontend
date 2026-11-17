@@ -6,9 +6,61 @@ import { useRouter } from 'next/navigation';
 import { 
   Search, Heart, ArrowRight, Activity, BookOpen, 
   AlertTriangle, Baby, PawPrint, ShieldAlert,
-  Sparkles, ShieldCheck, Users, Calendar
+  Sparkles, ShieldCheck, Users, Calendar,
+  ChevronLeft, ChevronRight, HeartHandshake
 } from 'lucide-react';
 import { fetchCampaigns, fetchCMSContent, Campaign } from '../utils/api';
+
+const HERO_SLIDES = [
+  {
+    id: 1,
+    tag: "Emergency Healthcare Support",
+    title: "Save Precious Lives With Urgent Medical Aid",
+    subtitle: "Help families and children struggling with critical surgery and cancer treatment costs. 100% of your aid reaches verified hospitals directly.",
+    image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1600&auto=format&fit=crop&q=80",
+    primaryCtaText: "Donate to Medical Cases",
+    primaryCtaLink: "/campaigns?category=Medical",
+    secondaryCtaText: "Apply for Medical Help",
+    secondaryCtaLink: "/apply-for-help",
+    statBadge: "₹85.4 Lakhs+ Raised for Medical Care"
+  },
+  {
+    id: 2,
+    tag: "Child Education & Equal Opportunity",
+    title: "Empower Young Minds to Complete Their Education",
+    subtitle: "Help underprivileged students and orphanages afford school tuition, books, and computer labs so no child is left behind.",
+    image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1600&auto=format&fit=crop&q=80",
+    primaryCtaText: "Support Child Education",
+    primaryCtaLink: "/campaigns?category=Education",
+    secondaryCtaText: "Apply for Student Grant",
+    secondaryCtaLink: "/apply-for-help",
+    statBadge: "3,500+ Children Enrolled in Schools"
+  },
+  {
+    id: 3,
+    tag: "Emergency Relief & Humanitarian Response",
+    title: "Delivering Urgent Food, Clean Water & Shelter Kits",
+    subtitle: "Rapid ground response providing emergency ration boxes and medical relief to families displaced by floods and natural crises.",
+    image: "https://images.unsplash.com/photo-1547683905-f686c993aae5?w=1600&auto=format&fit=crop&q=80",
+    primaryCtaText: "Donate to Emergency Relief",
+    primaryCtaLink: "/campaigns?category=Disaster%20Relief",
+    secondaryCtaText: "Request Emergency Aid",
+    secondaryCtaLink: "/apply-for-help",
+    statBadge: "15,000+ Rations Distributed"
+  },
+  {
+    id: 4,
+    tag: "Animal Rescue & Veterinary Care",
+    title: "Voice for the Voiceless: Emergency Care for Strays",
+    subtitle: "Provide food, winter shelter, and urgent veterinary surgery for injured street dogs and abandoned shelter animals.",
+    image: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=1600&auto=format&fit=crop&q=80",
+    primaryCtaText: "Feed & Treat Animals",
+    primaryCtaLink: "/campaigns?category=Animal%20Care",
+    secondaryCtaText: "Apply for Animal Rescue",
+    secondaryCtaLink: "/apply-for-help",
+    statBadge: "800+ Rescues & Surgeries Completed"
+  }
+];
 
 const MOCK_CAMPAIGNS: Campaign[] = [
   {
@@ -25,9 +77,9 @@ const MOCK_CAMPAIGNS: Campaign[] = [
     documents: [{ name: 'medical_report.pdf', url: '#' }],
     status: 'active',
     featured: true,
-    startDate: new Date().toISOString(),
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
+    startDate: '2026-01-01T00:00:00.000Z',
+    createdAt: '2026-01-01T00:00:00.000Z',
+    updatedAt: '2026-01-01T00:00:00.000Z',
   },
   {
     _id: 'mock-2',
@@ -43,9 +95,9 @@ const MOCK_CAMPAIGNS: Campaign[] = [
     documents: [],
     status: 'active',
     featured: false,
-    startDate: new Date().toISOString(),
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
+    startDate: '2026-01-01T00:00:00.000Z',
+    createdAt: '2026-01-01T00:00:00.000Z',
+    updatedAt: '2026-01-01T00:00:00.000Z',
   },
   {
     _id: 'mock-3',
@@ -61,9 +113,9 @@ const MOCK_CAMPAIGNS: Campaign[] = [
     documents: [],
     status: 'active',
     featured: false,
-    startDate: new Date().toISOString(),
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
+    startDate: '2026-01-01T00:00:00.000Z',
+    createdAt: '2026-01-01T00:00:00.000Z',
+    updatedAt: '2026-01-01T00:00:00.000Z',
   },
   {
     _id: 'mock-4',
@@ -79,9 +131,9 @@ const MOCK_CAMPAIGNS: Campaign[] = [
     documents: [],
     status: 'active',
     featured: false,
-    startDate: new Date().toISOString(),
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
+    startDate: '2026-01-01T00:00:00.000Z',
+    createdAt: '2026-01-01T00:00:00.000Z',
+    updatedAt: '2026-01-01T00:00:00.000Z',
   }
 ];
 
@@ -100,6 +152,11 @@ export default function Home() {
   const [featuredCampaign, setFeaturedCampaign] = useState<Campaign | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(true);
+
+  // Hero Slider states
+  const [heroSlides, setHeroSlides] = useState(HERO_SLIDES);
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
 
   const [cmsHomepage, setCmsHomepage] = useState({
     heroTitle: "Empower Lives, Inspire Hope",
@@ -124,6 +181,15 @@ export default function Home() {
     }
   ]);
 
+  // Auto-advance slider every 5 seconds unless hovered
+  useEffect(() => {
+    if (isHovered || heroSlides.length === 0) return;
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [isHovered, heroSlides.length]);
+
   useEffect(() => {
     const loadData = async () => {
       try {
@@ -134,6 +200,11 @@ export default function Home() {
         
         const testCms = await fetchCMSContent('testimonials');
         if (testCms) setCmsTestimonials(testCms);
+
+        const slidesCms = await fetchCMSContent('hero_slides');
+        if (slidesCms && Array.isArray(slidesCms) && slidesCms.length > 0) {
+          setHeroSlides(slidesCms);
+        }
 
         // Load active campaigns
         const allCampaigns = await fetchCampaigns({ status: 'active' });
@@ -167,74 +238,149 @@ export default function Home() {
 
   return (
     <div className="flex flex-col w-full pb-20">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-emerald-50/60 via-white to-white py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-            {/* Left Info */}
-            <div className="lg:col-span-7 space-y-8 text-center lg:text-left">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-600">
-                <Sparkles className="h-3.5 w-3.5" />
-                Transparent Crowdfunding platform
-              </div>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 leading-tight tracking-tight">
-                {cmsHomepage.heroTitle.split(' ').map((word, idx) => (
-                  idx === 2 || idx === 3 ? (
-                    <span key={idx} className="text-emerald-500 block sm:inline"> {word} </span>
-                  ) : ` ${word} `
-                ))}
-              </h1>
-              <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                {cmsHomepage.heroSubtitle}
-              </p>
+      {/* ═══════════════════════════════════════════════
+          HERO CAROUSEL SLIDER (TOP OF HOME PAGE)
+          ═══════════════════════════════════════════════ */}
+      <section 
+        className="relative w-full bg-gray-950 text-white overflow-hidden"
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+      >
+        {/* Slides Track */}
+        <div className="relative h-[500px] sm:h-[560px] lg:h-[620px] w-full">
+          {heroSlides.map((slide, idx) => (
+            <div
+              key={slide.id || idx}
+              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                idx === currentSlide ? 'opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
+              }`}
+            >
+              {/* Background Image */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={slide.image}
+                alt={slide.title}
+                className="h-full w-full object-cover object-center"
+              />
+              {/* Dark Gradient Overlays for High Text Contrast */}
+              <div className="absolute inset-0 bg-gradient-to-r from-gray-950/95 via-gray-950/80 to-gray-900/40 lg:to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-gray-950/80 via-transparent to-black/30" />
 
-              {/* Search Bar */}
-              <form onSubmit={handleSearchSubmit} className="max-w-xl mx-auto lg:mx-0 flex items-center bg-white border border-gray-200 rounded-2xl p-1.5 shadow-md shadow-gray-100 focus-within:ring-2 focus-within:ring-emerald-500/20 focus-within:border-emerald-500 transition-all duration-200">
-                <div className="flex items-center flex-grow pl-3 text-gray-400">
-                  <Search className="h-5 w-5 mr-2 shrink-0" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search emergency, child care, medical..."
-                    className="w-full text-sm text-gray-800 placeholder-gray-400 outline-none"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-emerald-600 transition-all shrink-0"
-                >
-                  Search
-                </button>
-              </form>
-            </div>
+              {/* Slide Content */}
+              <div className="relative z-20 mx-auto max-w-7xl h-full px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
+                <div className="max-w-2xl space-y-6">
+                  {/* Tag badge */}
+                  <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/25 border border-emerald-400/30 px-3.5 py-1 text-xs font-bold text-emerald-300 backdrop-blur-md">
+                    <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
+                    <span>{slide.tag}</span>
+                  </div>
 
-            {/* Right Hero Image Card */}
-            <div className="lg:col-span-5 relative">
-              <div className="aspect-[4/3] w-full rounded-3xl bg-gray-100 shadow-xl overflow-hidden border border-gray-100">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?w=800&auto=format&fit=crop&q=80"
-                  alt="NGO fundraising campaign"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <div className="absolute -bottom-8 -left-8 bg-white border border-gray-100 rounded-2xl p-5 shadow-lg hidden sm:flex items-center gap-4 max-w-xs animate-bounce-slow">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-500 shrink-0">
-                  <Heart className="h-6 w-6 fill-current" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-gray-900">₹85.4 Lakhs+</h4>
-                  <p className="text-xs text-gray-500">Raised in support of critical cases this month.</p>
+                  {/* Title */}
+                  <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight drop-shadow-md">
+                    {slide.title}
+                  </h1>
+
+                  {/* Subtitle */}
+                  <p className="text-sm sm:text-base lg:text-lg text-gray-200 leading-relaxed max-w-xl drop-shadow-sm font-medium">
+                    {slide.subtitle}
+                  </p>
+
+                  {/* Action Buttons */}
+                  <div className="flex flex-wrap items-center gap-4 pt-2">
+                    <Link
+                      href={slide.primaryCtaLink}
+                      className="inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-500/30 hover:bg-emerald-600 hover:shadow-xl hover:shadow-emerald-500/40 transition-all duration-200 hover:-translate-y-0.5"
+                    >
+                      <span>{slide.primaryCtaText}</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                    <Link
+                      href={slide.secondaryCtaLink}
+                      className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md px-5 py-3.5 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5"
+                    >
+                      <HeartHandshake className="h-4 w-4 text-emerald-400" />
+                      <span>{slide.secondaryCtaText}</span>
+                    </Link>
+                  </div>
+
+                  {/* Impact Stat Badge */}
+                  <div className="pt-2">
+                    <div className="inline-flex items-center gap-2.5 rounded-xl bg-black/50 border border-white/10 px-3.5 py-2 text-xs font-semibold text-gray-200 backdrop-blur-md">
+                      <Heart className="h-4 w-4 text-emerald-400 fill-emerald-400 shrink-0" />
+                      <span>{slide.statBadge}</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+          ))}
+        </div>
+
+        {/* Previous & Next Control Arrows */}
+        <button
+          onClick={() => setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)}
+          aria-label="Previous slide"
+          className="absolute left-4 top-1/2 -translate-y-1/2 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-black/40 border border-white/20 text-white backdrop-blur-md hover:bg-emerald-500 hover:border-emerald-500 transition-all shadow-lg hover:scale-105"
+        >
+          <ChevronLeft className="h-6 w-6" />
+        </button>
+
+        <button
+          onClick={() => setCurrentSlide((prev) => (prev + 1) % heroSlides.length)}
+          aria-label="Next slide"
+          className="absolute right-4 top-1/2 -translate-y-1/2 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-black/40 border border-white/20 text-white backdrop-blur-md hover:bg-emerald-500 hover:border-emerald-500 transition-all shadow-lg hover:scale-105"
+        >
+          <ChevronRight className="h-6 w-6" />
+        </button>
+
+        {/* Slide Indicators / Dots */}
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 bg-black/40 border border-white/10 backdrop-blur-md px-4 py-2 rounded-full">
+          {heroSlides.map((_, idx) => (
+            <button
+              key={idx}
+              onClick={() => setCurrentSlide(idx)}
+              aria-label={`Go to slide ${idx + 1}`}
+              className={`h-2.5 transition-all duration-300 rounded-full ${
+                idx === currentSlide
+                  ? 'w-8 bg-emerald-400'
+                  : 'w-2.5 bg-white/50 hover:bg-white'
+              }`}
+            />
+          ))}
         </div>
       </section>
 
-      {/* Category Section */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      {/* ═══════════════════════════════════════════════
+          FLOATING QUICK SEARCH BAR (BELOW SLIDER)
+          ═══════════════════════════════════════════════ */}
+      <section className="relative z-20 -mt-7 mx-auto max-w-4xl px-4 sm:px-6 w-full">
+        <form 
+          onSubmit={handleSearchSubmit}
+          className="flex items-center bg-white border border-gray-200/80 rounded-2xl p-2 shadow-xl shadow-gray-200/50 focus-within:ring-2 focus-within:ring-emerald-500/20 focus-within:border-emerald-500 transition-all"
+        >
+          <div className="flex items-center flex-grow pl-3 text-gray-400">
+            <Search className="h-5 w-5 mr-3 shrink-0 text-emerald-500" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search emergency cases, child heart surgery, student fees, cancer care..."
+              className="w-full text-sm font-medium text-gray-800 placeholder-gray-400 outline-none"
+            />
+          </div>
+          <button
+            type="submit"
+            className="rounded-xl bg-emerald-500 px-6 py-3 text-sm font-bold text-white shadow-md hover:bg-emerald-600 transition-all shrink-0"
+          >
+            Search Campaigns
+          </button>
+        </form>
+      </section>
+
+      {/* ═══════════════════════════════════════════════
+          CATEGORY SECTION
+          ═══════════════════════════════════════════════ */}
+      <section className="mx-auto max-w-7xl px-4 pt-16 pb-12 sm:px-6 lg:px-8">
         <div className="text-center space-y-3 mb-12">
           <h2 className="text-2xl sm:text-3xl font-black text-gray-900">Browse Campaigns by Category</h2>
           <p className="text-sm sm:text-base text-gray-500">Pick a cause near to your heart and make an impact today.</p>
@@ -258,7 +404,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured Campaign Section */}
+      {/* ═══════════════════════════════════════════════
+          FEATURED CAMPAIGN SECTION
+          ═══════════════════════════════════════════════ */}
       {featuredCampaign && (
         <section className="bg-emerald-500/5 py-20 border-y border-emerald-500/10">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -318,7 +466,9 @@ export default function Home() {
         </section>
       )}
 
-      {/* Campaigns Grid Section */}
+      {/* ═══════════════════════════════════════════════
+          ACTIVE CAMPAIGNS GRID SECTION
+          ═══════════════════════════════════════════════ */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
           <div className="space-y-3">
@@ -415,7 +565,9 @@ export default function Home() {
         )}
       </section>
 
-      {/* About Platform / Trust Section */}
+      {/* ═══════════════════════════════════════════════
+          ABOUT PLATFORM / TRUST SECTION
+          ═══════════════════════════════════════════════ */}
       <section className="bg-gray-50 py-20 border-y border-gray-100">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">

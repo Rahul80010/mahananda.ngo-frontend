@@ -21,9 +21,9 @@ const MOCK_CAMPAIGNS: Campaign[] = [
     documents: [{ name: 'medical_report.pdf', url: '#' }],
     status: 'active',
     featured: true,
-    startDate: new Date().toISOString(),
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
+    startDate: '2026-01-01T00:00:00.000Z',
+    createdAt: '2026-01-01T00:00:00.000Z',
+    updatedAt: '2026-01-01T00:00:00.000Z',
   },
   {
     _id: 'mock-2',
@@ -39,9 +39,9 @@ const MOCK_CAMPAIGNS: Campaign[] = [
     documents: [],
     status: 'active',
     featured: false,
-    startDate: new Date().toISOString(),
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
+    startDate: '2026-01-01T00:00:00.000Z',
+    createdAt: '2026-01-01T00:00:00.000Z',
+    updatedAt: '2026-01-01T00:00:00.000Z',
   },
   {
     _id: 'mock-3',
@@ -57,9 +57,9 @@ const MOCK_CAMPAIGNS: Campaign[] = [
     documents: [],
     status: 'active',
     featured: false,
-    startDate: new Date().toISOString(),
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
+    startDate: '2026-01-01T00:00:00.000Z',
+    createdAt: '2026-01-01T00:00:00.000Z',
+    updatedAt: '2026-01-01T00:00:00.000Z',
   },
   {
     _id: 'mock-4',
@@ -75,9 +75,9 @@ const MOCK_CAMPAIGNS: Campaign[] = [
     documents: [],
     status: 'active',
     featured: false,
-    startDate: new Date().toISOString(),
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
+    startDate: '2026-01-01T00:00:00.000Z',
+    createdAt: '2026-01-01T00:00:00.000Z',
+    updatedAt: '2026-01-01T00:00:00.000Z',
   }
 ];
 

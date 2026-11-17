@@ -181,7 +181,7 @@ const Footer = () => {
 
         {/* Bottom Legal Copyright */}
         <div className="border-t border-gray-200 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] text-gray-400">
-          <p>© {currentYear} Mahandana Social Welfare Foundation. All rights reserved. HelpBank is a registered trademark.</p>
+          <p>© {currentYear} Mahandana Social Welfare Foundation. All rights reserved.</p>
           <p>Hope for Every Family. Opportunity for Every Dream. Dignity for Every Life.</p>
         </div>
       </div>
