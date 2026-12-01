@@ -106,6 +106,7 @@ function DonateFormContent() {
 
   // Checkout states
   const [processing, setProcessing] = useState(false);
+  const [paymentError, setPaymentError] = useState<string | null>(null);
   const [showMockModal, setShowMockModal] = useState(false);
   const [mockOrderDetails, setMockOrderDetails] = useState<any>(null);
 
@@ -173,10 +174,15 @@ function DonateFormContent() {
 
     try {
       setProcessing(true);
+      setPaymentError(null);
+
+      if (!campaign?._id || campaign._id === 'mock-1') {
+        throw new Error('Could not connect to backend campaign data. Please make sure backend is running on port 5000.');
+      }
 
       // 1. Create Cashfree order on backend (server calculates commission as source of truth)
       const order = await createDonationOrder({
-        campaignId: campaign?._id || 'mock-1',
+        campaignId: campaign._id,
         donorName,
         email,
         phone,
@@ -238,10 +244,10 @@ function DonateFormContent() {
         }
       } catch (verifyErr: any) {
         if (verifyErr?.status === 'ACTIVE') {
-          // User closed the checkout modal without completing payment
+          // User closed the checkout modal without completing payment, or Cashfree modal reported an init error
           setProcessing(false);
           if (checkoutResult?.error?.message) {
-            alert(checkoutResult.error.message);
+            setPaymentError(checkoutResult.error.message);
           }
           return;
         }
@@ -251,7 +257,7 @@ function DonateFormContent() {
 
     } catch (error: any) {
       console.error('Order creation failed:', error);
-      alert(error.message || 'Payment initiation failed. Please try again.');
+      setPaymentError(error.message || 'Payment initiation failed. Please try again.');
       setProcessing(false);
     }
   };
@@ -574,6 +580,12 @@ function DonateFormContent() {
                   <span className="text-lg font-black text-emerald-600">₹{totalPayable.toLocaleString('en-IN')}</span>
                 </div>
               </div>
+            </div>
+          )}
+
+          {paymentError && (
+            <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-semibold text-red-700">
+              {paymentError}
             </div>
           )}
 
