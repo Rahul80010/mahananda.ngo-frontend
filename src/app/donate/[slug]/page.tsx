@@ -163,12 +163,12 @@ function DonateFormContent() {
     loadCampaign();
   }, [slug]);
 
-  // Dynamic calculations
+  // Dynamic calculations: platform commission is added on top of donation amount
   const donationAmount = parseFloat(amount) || 0;
   const currentRate = commissionRates[sponsorshipCategory] ?? 3;
   const commissionAmount = Math.round((donationAmount * currentRate) / 100);
-  const beneficiaryAmount = donationAmount - commissionAmount;
-  const totalPayable = donationAmount + supportHelpbank;
+  const beneficiaryAmount = donationAmount;
+  const totalPayable = donationAmount + commissionAmount + supportHelpbank;
 
   const handlePaymentSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -498,7 +498,7 @@ function DonateFormContent() {
                       )}
                     </span>
                   </span>
-                  <span className="font-semibold text-gray-600">₹{commissionAmount.toLocaleString('en-IN')}</span>
+                  <span className="font-semibold text-gray-600">+ ₹{commissionAmount.toLocaleString('en-IN')}</span>
                 </div>
 
                 <div className="flex justify-between items-center">

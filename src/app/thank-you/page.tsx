@@ -45,9 +45,9 @@ function ThankYouContent() {
   const parsedAmount = parseFloat(amount) || 0;
   const parsedCommissionRate = commissionRate ? parseFloat(commissionRate) : 0;
   const parsedCommissionAmount = commissionAmount ? parseFloat(commissionAmount) : 0;
-  const parsedBeneficiaryAmount = beneficiaryAmount ? parseFloat(beneficiaryAmount) : parsedAmount - parsedCommissionAmount;
+  const parsedBeneficiaryAmount = beneficiaryAmount ? parseFloat(beneficiaryAmount) : parsedAmount;
   const parsedSupportAmount = supportHelpbankAmount ? parseFloat(supportHelpbankAmount) : 0;
-  const parsedTotalPaid = totalPayableAmount ? parseFloat(totalPayableAmount) : parsedAmount + parsedSupportAmount;
+  const parsedTotalPaid = totalPayableAmount ? parseFloat(totalPayableAmount) : parsedAmount + parsedCommissionAmount + parsedSupportAmount;
 
   useEffect(() => {
     // Trigger celebration confetti
