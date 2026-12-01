@@ -40,7 +40,7 @@ export default function Privacy() {
           <section className="space-y-3">
             <h3 className="text-sm sm:text-base font-bold text-gray-900">3. Payment Security</h3>
             <p>
-              We prioritize the safety of your financial data. All card details and banking requests are handled directly by Razorpay (our PCI-DSS compliant payment gateway). HelpBank does not store or process card numbers, banking credentials, or CVVs on its servers.
+              We prioritize the safety of your financial data. All card details and banking requests are handled directly by Cashfree (our PCI-DSS compliant payment gateway). HelpBank does not store or process card numbers, banking credentials, or CVVs on its servers.
             </p>
           </section>
 

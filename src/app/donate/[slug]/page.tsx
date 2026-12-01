@@ -58,11 +58,20 @@ const CAUSE_OPTIONS = [
   { value: "Personal / Family Help", label: "Personal / Family Help", emoji: "👨‍👩‍👧" },
 ];
 
-// Helper: Dynamically load a script in the browser
-const loadScript = (src: string): Promise<boolean> => {
+// Helper: Dynamically load Cashfree JS v3 SDK in the browser
+const loadCashfreeScript = (): Promise<boolean> => {
+  if (typeof window !== 'undefined' && (window as any).Cashfree) {
+    return Promise.resolve(true);
+  }
   return new Promise((resolve) => {
+    const existing = document.querySelector('script[src="https://sdk.cashfree.com/js/v3/cashfree.js"]');
+    if (existing) {
+      existing.addEventListener('load', () => resolve(true));
+      existing.addEventListener('error', () => resolve(false));
+      return;
+    }
     const script = document.createElement('script');
-    script.src = src;
+    script.src = 'https://sdk.cashfree.com/js/v3/cashfree.js';
     script.onload = () => resolve(true);
     script.onerror = () => resolve(false);
     document.body.appendChild(script);
@@ -87,7 +96,6 @@ function DonateFormContent() {
   // Expanded options
   const [donationFrequency, setDonationFrequency] = useState<'one-time' | 'monthly'>('one-time');
   const [sponsorshipCategory, setSponsorshipCategory] = useState('General Donation');
-  const [paymentMethod, setPaymentMethod] = useState<'gateway' | 'qr'>('gateway');
 
   // Commission & Support states
   const [commissionRates, setCommissionRates] = useState<Record<string, number>>(DEFAULT_COMMISSION_RATES);
@@ -163,30 +171,10 @@ function DonateFormContent() {
       return;
     }
 
-    if (paymentMethod === 'qr') {
-      // Direct QR Flow simulation
-      setProcessing(true);
-      setTimeout(() => {
-        setMockOrderDetails({
-          donationId: 'qr_' + Math.random().toString(36).substring(2, 10),
-          orderId: 'order_qr_' + Math.random().toString(36).substring(2, 10),
-          isMock: true,
-          totalPayableAmount: totalPayable,
-          commissionRate: currentRate,
-          commissionAmount,
-          beneficiaryAmount,
-          supportHelpbankAmount: supportHelpbank,
-        });
-        setShowMockModal(true);
-        setProcessing(false);
-      }, 1000);
-      return;
-    }
-
     try {
       setProcessing(true);
 
-      // 1. Create order on backend (server calculates commission as source of truth)
+      // 1. Create Cashfree order on backend (server calculates commission as source of truth)
       const order = await createDonationOrder({
         campaignId: campaign?._id || 'mock-1',
         donorName,
@@ -196,73 +184,70 @@ function DonateFormContent() {
         anonymous,
         causeType: sponsorshipCategory,
         supportHelpbankAmount: supportHelpbank,
+        returnOrigin: typeof window !== 'undefined' ? window.location.origin : undefined,
       });
 
       // 2. Determine if we are running in simulated mock mode
       if (order.isMock) {
-        // Show simulated sandbox popup
         setMockOrderDetails(order);
         setShowMockModal(true);
         setProcessing(false);
         return;
       }
 
-      // 3. Real Razorpay checkout flow
-      const scriptLoaded = await loadScript('https://checkout.razorpay.com/v1/checkout.js');
-      if (!scriptLoaded) {
-        alert('Failed to load payment gateway script. Please check your network connection.');
+      if (!order.paymentSessionId) {
+        throw new Error('Cashfree payment session could not be initialized.');
+      }
+
+      // 3. Real Cashfree v3 checkout flow
+      const scriptLoaded = await loadCashfreeScript();
+      if (!scriptLoaded || !(window as any).Cashfree) {
+        alert('Failed to load Cashfree payment gateway script. Please check your network connection.');
         setProcessing(false);
         return;
       }
 
-      // Use server-calculated totalPayableAmount for gateway
-      const gatewayAmount = order.totalPayableAmount;
+      const cashfree = (window as any).Cashfree({
+        mode: order.environment || 'production',
+      });
 
-      const options = {
-        key: order.keyId,
-        amount: gatewayAmount * 100, // paise
-        currency: 'INR',
-        name: 'HelpBank Foundation',
-        description: `Donation for ${campaign?.name}`,
-        image: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=100&auto=format&fit=crop&q=80',
-        order_id: order.orderId,
-        handler: async (response: any) => {
-          try {
-            // Verify payment on server
-            const result = await verifyDonation({
-              donationId: order.donationId,
-              razorpayPaymentId: response.razorpay_payment_id,
-              razorpayOrderId: response.razorpay_order_id,
-              razorpaySignature: response.razorpay_signature,
-            });
+      const checkoutResult = await cashfree.checkout({
+        paymentSessionId: order.paymentSessionId,
+        redirectTarget: '_modal',
+      });
 
-            if (result.success) {
-              router.push(`/thank-you?amount=${donationAmount}&donorName=${encodeURIComponent(donorName)}&campaignName=${encodeURIComponent(campaign?.name || '')}&orderId=${order.orderId}&paymentId=${response.razorpay_payment_id}&anonymous=${anonymous}&commissionRate=${order.commissionRate}&commissionAmount=${order.commissionAmount}&beneficiaryAmount=${order.beneficiaryAmount}&supportHelpbankAmount=${order.supportHelpbankAmount}&totalPayableAmount=${order.totalPayableAmount}`);
-            } else {
-              router.push('/payment-failed');
-            }
-          } catch (error) {
-            console.error('Real payment verification failed', error);
-            router.push('/payment-failed');
-          }
-        },
-        prefill: {
-          name: donorName,
-          email: email,
-          contact: phone,
-        },
-        theme: {
-          color: '#10b981', // emerald
-        },
-        modal: {
-          ondismiss: () => {
-            setProcessing(false);
-          }
+      // If Cashfree triggered a redirect to return_url, /payment-callback will verify the payment
+      if (checkoutResult?.redirect) {
+        return;
+      }
+
+      // Verify order status on backend after modal closes or payment finishes
+      try {
+        const result = await verifyDonation({
+          donationId: order.donationId,
+          orderId: order.orderId,
+        });
+
+        if (result.success) {
+          const paymentId = result.donation?.paymentId || `cf_${order.orderId}`;
+          router.push(
+            `/thank-you?amount=${donationAmount}&donorName=${encodeURIComponent(donorName)}&campaignName=${encodeURIComponent(campaign?.name || '')}&orderId=${order.orderId}&paymentId=${encodeURIComponent(paymentId)}&anonymous=${anonymous}&commissionRate=${order.commissionRate}&commissionAmount=${order.commissionAmount}&beneficiaryAmount=${order.beneficiaryAmount}&supportHelpbankAmount=${order.supportHelpbankAmount}&totalPayableAmount=${order.totalPayableAmount}`
+          );
+        } else {
+          router.push('/payment-failed');
         }
-      };
-
-      const rzp = (window as any).Razorpay(options);
-      rzp.open();
+      } catch (verifyErr: any) {
+        if (verifyErr?.status === 'ACTIVE') {
+          // User closed the checkout modal without completing payment
+          setProcessing(false);
+          if (checkoutResult?.error?.message) {
+            alert(checkoutResult.error.message);
+          }
+          return;
+        }
+        console.error('Cashfree payment verification failed:', verifyErr);
+        router.push('/payment-failed');
+      }
 
     } catch (error: any) {
       console.error('Order creation failed:', error);
@@ -286,8 +271,8 @@ function DonateFormContent() {
       const mockPaymentId = `pay_mock_${Math.random().toString(36).substring(2, 15)}`;
       const result = await verifyDonation({
         donationId: mockOrderDetails.donationId,
-        razorpayPaymentId: mockPaymentId,
-        razorpayOrderId: mockOrderDetails.orderId,
+        orderId: mockOrderDetails.orderId,
+        paymentId: mockPaymentId,
       });
 
       if (result.success) {
@@ -384,65 +369,14 @@ function DonateFormContent() {
             </select>
           </div>
 
-          {/* Payment Method selector */}
+          {/* Payment Gateway Info */}
           <div className="space-y-2">
-            <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Payment Method</label>
-            <div className="grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => setPaymentMethod('gateway')}
-                className={`py-3 rounded-xl text-xs font-bold border transition-all text-center ${
-                  paymentMethod === 'gateway'
-                    ? 'bg-gray-900 text-white border-gray-900'
-                    : 'bg-white text-gray-600 border-gray-150 hover:bg-gray-50'
-                }`}
-              >
-                Credit Card / Netbanking (Razorpay)
-              </button>
-              <button
-                type="button"
-                onClick={() => setPaymentMethod('qr')}
-                className={`py-3 rounded-xl text-xs font-bold border transition-all text-center ${
-                  paymentMethod === 'qr'
-                    ? 'bg-gray-900 text-white border-gray-900'
-                    : 'bg-white text-gray-600 border-gray-150 hover:bg-gray-50'
-                }`}
-              >
-                Scan UPI QR Code
-              </button>
+            <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Payment Gateway</label>
+            <div className="rounded-xl border border-gray-900 bg-gray-900 px-4 py-3 text-xs font-bold text-white flex items-center justify-between">
+              <span>UPI / QR / Credit &amp; Debit Cards / Netbanking</span>
+              <span className="text-emerald-400 text-[10px] uppercase tracking-wider">Cashfree Secure</span>
             </div>
           </div>
-
-          {/* If UPI QR selected, render QR Code box */}
-          {paymentMethod === 'qr' && (
-            <div className="bg-slate-50 border border-gray-150 rounded-2xl p-6 text-center space-y-4 animate-in fade-in duration-200">
-              <h4 className="text-xs font-bold text-gray-900">Scan QR Code to Pay</h4>
-              <p className="text-[10px] text-gray-400">Use any UPI app (GPay, PhonePe, Paytm, BHIM) to scan and pay.</p>
-              
-              {/* Custom SVG QR Code Mockup */}
-              <div className="relative inline-block">
-                <svg viewBox="0 0 100 100" className="h-40 w-40 mx-auto border border-gray-200 p-2 rounded-2xl bg-white">
-                  <rect x="10" y="10" width="20" height="20" fill="#065f46" />
-                  <rect x="15" y="15" width="10" height="10" fill="white" />
-                  <rect x="70" y="10" width="20" height="20" fill="#065f46" />
-                  <rect x="75" y="15" width="10" height="10" fill="white" />
-                  <rect x="10" y="70" width="20" height="20" fill="#065f46" />
-                  <rect x="15" y="75" width="10" height="10" fill="white" />
-                  <rect x="40" y="20" width="10" height="5" fill="#065f46" />
-                  <rect x="50" y="30" width="5" height="10" fill="#065f46" />
-                  <rect x="20" y="45" width="10" height="10" fill="#065f46" />
-                  <rect x="45" y="45" width="15" height="15" fill="#065f46" />
-                  <rect x="70" y="45" width="5" height="10" fill="#065f46" />
-                  <rect x="45" y="70" width="10" height="5" fill="#065f46" />
-                  <rect x="75" y="75" width="10" height="10" fill="#065f46" />
-                </svg>
-                {/* Visual scan light effect */}
-                <div className="absolute left-0 right-0 top-0 bottom-0 pointer-events-none rounded-2xl border-2 border-emerald-500/30 animate-pulse" />
-              </div>
-
-              <p className="text-[10px] text-gray-500 font-bold">UPI ID: pay@helpbank</p>
-            </div>
-          )}
 
           {/* Amount input */}
           <div className="space-y-2">
@@ -657,7 +591,7 @@ function DonateFormContent() {
             ) : (
               <>
                 <CreditCard className="h-4 w-4" />
-                {paymentMethod === 'qr' ? 'Verify QR Payment Simulation' : `Proceed to Payment Gateway${totalPayable > 0 ? ` — ₹${totalPayable.toLocaleString('en-IN')}` : ''}`}
+                {`Proceed to Cashfree Payment${totalPayable > 0 ? ` — ₹${totalPayable.toLocaleString('en-IN')}` : ''}`}
               </>
             )}
           </button>
@@ -716,9 +650,9 @@ function DonateFormContent() {
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50 text-amber-500">
                 <AlertTriangle className="h-7 w-7" />
               </div>
-              <h3 className="text-lg font-bold text-gray-900">Razorpay Payment Sandbox</h3>
+              <h3 className="text-lg font-bold text-gray-900">Cashfree Payment Sandbox</h3>
               <p className="text-xs text-gray-500">
-                The platform is running in **Mock Simulator Mode** because no production Razorpay credentials were found in `.env`.
+                The platform is running in **Mock Simulator Mode** because no Cashfree credentials were found in `.env`.
               </p>
             </div>
 

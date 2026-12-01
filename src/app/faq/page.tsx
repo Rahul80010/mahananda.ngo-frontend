@@ -16,7 +16,7 @@ export default function FAQ() {
     },
     {
       question: 'Are there any platform fees or charges?',
-      answer: 'HelpBank charges 0% platform fees. 100% of your contribution reaches the campaign beneficiary directly. However, standard bank payment gateway charges (usually around 1.5% - 2%) are deducted by our payment processor, Razorpay.'
+      answer: 'HelpBank charges 0% platform fees. 100% of your contribution reaches the campaign beneficiary directly. However, standard bank payment gateway charges (usually around 1.5% - 2%) are deducted by our payment processor, Cashfree.'
     },
     {
       question: 'Can I make a donation anonymously?',
@@ -28,7 +28,7 @@ export default function FAQ() {
     },
     {
       question: 'Is my payment secure on HelpBank?',
-      answer: 'Absolutely. We do not store any card numbers or net banking passwords. All payments are processed through Razorpay, which is fully compliant with PCI-DSS security standards and uses secure SSL encryption.'
+      answer: 'Absolutely. We do not store any card numbers or net banking passwords. All payments are processed through Cashfree, which is fully compliant with PCI-DSS security standards and uses secure SSL encryption.'
     },
     {
       question: 'Can I request a refund if I donate to the wrong campaign?',

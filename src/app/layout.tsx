@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "HelpBank - Premium Donation Crowdfunding NGO Platform",
-  description: "HelpBank connects generous donors with verified campaigns for medical emergencies, child education, animal care, and disaster relief. Secure payments powered by Razorpay.",
+  description: "HelpBank connects generous donors with verified campaigns for medical emergencies, child education, animal care, and disaster relief. Secure payments powered by Cashfree.",
   keywords: ["NGO", "Donation", "Crowdfunding", "Ketto", "Milaap", "GoFundMe", "Medical Grants", "HelpBank", "Charity"],
 };
 

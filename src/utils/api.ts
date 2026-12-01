@@ -43,10 +43,11 @@ export interface Donation {
 export interface DonationOrderResponse {
   donationId: string;
   orderId: string;
+  paymentSessionId: string | null;
+  environment: 'sandbox' | 'production';
   amount: number;
   currency: string;
   isMock: boolean;
-  keyId: string;
   totalPayableAmount: number;
   commissionRate: number;
   commissionAmount: number;
@@ -85,7 +86,7 @@ export const fetchCampaignBySlug = async (
   return res.json();
 };
 
-// Create a payment order in Razorpay (or simulator)
+// Create a payment order in Cashfree (or simulator)
 export const createDonationOrder = async (data: {
   campaignId: string;
   donorName: string;
@@ -95,6 +96,7 @@ export const createDonationOrder = async (data: {
   anonymous: boolean;
   causeType: string;
   supportHelpbankAmount: number;
+  returnOrigin?: string;
 }): Promise<DonationOrderResponse> => {
   const res = await fetch(`${API_BASE_URL}/donations/create-order`, {
     method: 'POST',
@@ -108,13 +110,12 @@ export const createDonationOrder = async (data: {
   return res.json();
 };
 
-// Verify payment signature
+// Verify Cashfree payment status on backend
 export const verifyDonation = async (data: {
-  donationId: string;
-  razorpayPaymentId: string;
-  razorpayOrderId: string;
-  razorpaySignature?: string;
-}): Promise<{ success: boolean; donation: Donation }> => {
+  donationId?: string;
+  orderId?: string;
+  paymentId?: string;
+}): Promise<{ success: boolean; donation: Donation; campaignName?: string }> => {
   const res = await fetch(`${API_BASE_URL}/donations/verify`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -122,7 +123,9 @@ export const verifyDonation = async (data: {
   });
   if (!res.ok) {
     const errorData = await res.json().catch(() => ({}));
-    throw new Error(errorData.message || 'Failed to verify donation');
+    const err = new Error(errorData.message || 'Failed to verify donation') as Error & { status?: string };
+    err.status = errorData.status;
+    throw err;
   }
   return res.json();
 };
