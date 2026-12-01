@@ -7,7 +7,7 @@ import {
   ArrowLeft, Heart, Shield, Lock, CreditCard, 
   CheckCircle2, XCircle, AlertTriangle, Info
 } from 'lucide-react';
-import { fetchCampaignBySlug, createDonationOrder, verifyDonation, fetchCommissionRates, Campaign } from '../../../utils/api';
+import { fetchCampaignBySlug, fetchCampaigns, createDonationOrder, verifyDonation, fetchCommissionRates, Campaign } from '../../../utils/api';
 
 const MOCK_CAMPAIGNS: Campaign[] = [
   {
@@ -134,13 +134,24 @@ function DonateFormContent() {
     const loadCampaign = async () => {
       try {
         setLoading(true);
-        const data = await fetchCampaignBySlug(slug as string);
-        if (data && data.campaign) {
-          setCampaign(data.campaign);
-        } else {
-          const found = MOCK_CAMPAIGNS.find(c => c.slug === slug) || MOCK_CAMPAIGNS[0];
-          setCampaign(found);
+        try {
+          const data = await fetchCampaignBySlug(slug as string);
+          if (data && data.campaign) {
+            setCampaign(data.campaign);
+            return;
+          }
+        } catch {
+          // Slug not found (e.g. /donate/general or sample link): try first active campaign from backend
         }
+
+        const activeList = await fetchCampaigns({ status: 'active' });
+        if (Array.isArray(activeList) && activeList.length > 0) {
+          setCampaign(activeList[0]);
+          return;
+        }
+
+        const found = MOCK_CAMPAIGNS.find(c => c.slug === slug) || MOCK_CAMPAIGNS[0];
+        setCampaign(found);
       } catch (error) {
         console.error('Failed to load campaign for checkout, fallback to mock.', error);
         const found = MOCK_CAMPAIGNS.find(c => c.slug === slug) || MOCK_CAMPAIGNS[0];
@@ -177,7 +188,7 @@ function DonateFormContent() {
       setPaymentError(null);
 
       if (!campaign?._id || campaign._id === 'mock-1') {
-        throw new Error('Could not connect to backend campaign data. Please make sure backend is running on port 5000.');
+        throw new Error('Unable to load live campaign details from server. Please refresh the page and try again.');
       }
 
       // 1. Create Cashfree order on backend (server calculates commission as source of truth)
