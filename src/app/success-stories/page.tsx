@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Sparkles, Trophy, Users, Heart, ArrowUpRight } from 'lucide-react';
-import Link from 'next/link';
+import { DONATE_URL } from '../../utils/constants';
 
 interface Story {
   id: string;
@@ -138,13 +138,15 @@ export default function SuccessStories() {
           Every ₹500 or ₹1000 contribution sponsored buys craft materials, organic seed packs, or diagnostic medical kits for families in need.
         </p>
         <div className="flex justify-center gap-4">
-          <Link
-            href="/donate/general"
+          <a
+            href={DONATE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-6 py-3 text-xs font-bold text-white shadow-md hover:bg-emerald-600 transition-all"
           >
             Sponsor a Family
             <ArrowUpRight className="h-4 w-4" />
-          </Link>
+          </a>
         </div>
       </section>
     </div>

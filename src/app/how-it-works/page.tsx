@@ -6,6 +6,7 @@ import {
   UserCheck, ArrowRight, HeartHandshake, CheckCircle2 
 } from 'lucide-react';
 import Link from 'next/link';
+import { DONATE_URL } from '../../utils/constants';
 
 export default function HowItWorks() {
   const steps = [
@@ -134,13 +135,15 @@ export default function HowItWorks() {
           Whether you are a donor seeking transparency, a startup seeking seed capital, or a volunteer wishing to assist, there is a place for you.
         </p>
         <div className="flex flex-col sm:flex-row justify-center gap-4">
-          <Link
-            href="/donate/general"
+          <a
+            href={DONATE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500 px-6 py-3 text-xs font-bold text-white shadow-md hover:bg-emerald-600 transition-all"
           >
             Become a Donor
             <ArrowRight className="h-4 w-4" />
-          </Link>
+          </a>
           <Link
             href="/contact"
             className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-gray-150 bg-white px-6 py-3 text-xs font-bold text-gray-700 hover:bg-gray-50 transition-all"

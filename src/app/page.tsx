@@ -10,6 +10,7 @@ import {
   ChevronLeft, ChevronRight, HeartHandshake
 } from 'lucide-react';
 import { fetchCampaigns, fetchCMSContent, Campaign } from '../utils/api';
+import { DONATE_URL } from '../utils/constants';
 
 const HERO_SLIDES = [
   {
@@ -447,12 +448,14 @@ export default function Home() {
                 </div>
 
                 <div className="flex gap-4 pt-2">
-                  <Link
-                    href={`/donate/${featuredCampaign.slug}`}
+                  <a
+                    href={DONATE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex-grow sm:flex-grow-0 inline-flex items-center justify-center rounded-xl bg-emerald-500 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-emerald-600 transition-all hover:-translate-y-0.5"
                   >
                     Donate Now
-                  </Link>
+                  </a>
                   <Link
                     href={`/campaigns/${featuredCampaign.slug}`}
                     className="flex-grow sm:flex-grow-0 inline-flex items-center justify-center rounded-xl border border-gray-200 bg-white px-6 py-3 text-sm font-semibold text-gray-700 shadow-sm hover:bg-gray-50 transition-all"
@@ -546,12 +549,14 @@ export default function Home() {
 
                 {/* Bottom Actions */}
                 <div className="px-6 pb-6 pt-0 grid grid-cols-2 gap-4">
-                  <Link
-                    href={`/donate/${camp.slug}`}
+                  <a
+                    href={DONATE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center justify-center rounded-xl bg-emerald-500 py-2.5 text-center text-xs font-bold text-white shadow-sm hover:bg-emerald-600 transition-all"
                   >
                     Donate
-                  </Link>
+                  </a>
                   <Link
                     href={`/campaigns/${camp.slug}`}
                     className="inline-flex items-center justify-center rounded-xl border border-gray-100 bg-white py-2.5 text-center text-xs font-bold text-gray-600 hover:bg-gray-50 transition-all"
