@@ -5,7 +5,6 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Search, Heart, SlidersHorizontal, ArrowLeft } from 'lucide-react';
 import { fetchCampaigns, Campaign } from '../../utils/api';
-import { DONATE_URL } from '../../utils/constants';
 
 const MOCK_CAMPAIGNS: Campaign[] = [
   {
@@ -299,14 +298,12 @@ function CampaignsListContent() {
 
               {/* Bottom Actions */}
               <div className="px-6 pb-6 pt-0 grid grid-cols-2 gap-4">
-                <a
-                  href={DONATE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href={`/donate/${camp.slug}`}
                   className="inline-flex items-center justify-center rounded-xl bg-emerald-500 py-2.5 text-center text-xs font-bold text-white shadow-sm hover:bg-emerald-600 transition-all"
                 >
                   Donate
-                </a>
+                </Link>
                 <Link
                   href={`/campaigns/${camp.slug}`}
                   className="inline-flex items-center justify-center rounded-xl border border-gray-100 bg-white py-2.5 text-center text-xs font-bold text-gray-600 hover:bg-gray-50 transition-all"

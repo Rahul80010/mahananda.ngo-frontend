@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { 
   ArrowLeft, Calendar, FileText, Share2, Heart, 
@@ -21,7 +21,6 @@ const TwitterIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 import { fetchCampaignBySlug, Campaign, Donation } from '../../../utils/api';
-import { DONATE_URL } from '../../../utils/constants';
 
 const MOCK_CAMPAIGNS: Campaign[] = [
   {
@@ -109,6 +108,7 @@ const MOCK_DONORS: Donation[] = [
 
 export default function CampaignDetails() {
   const { slug } = useParams();
+  const router = useRouter();
 
   const [campaign, setCampaign] = useState<Campaign | null>(null);
   const [recentDonors, setRecentDonors] = useState<Donation[]>([]);
@@ -170,7 +170,7 @@ export default function CampaignDetails() {
       alert('Please enter a valid donation amount');
       return;
     }
-    window.open(DONATE_URL, '_blank', 'noopener,noreferrer');
+    router.push(`/donate/${campaign?.slug}?amount=${finalAmount}`);
   };
 
   const copyToClipboard = () => {

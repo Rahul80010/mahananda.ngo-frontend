@@ -4,7 +4,6 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, ArrowRight, HeartHandshake } from 'lucide-react';
-import { DONATE_URL } from '../utils/constants';
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -92,15 +91,13 @@ const Header = () => {
               <HeartHandshake className="h-4 w-4 text-emerald-600 shrink-0" />
               <span>Apply for Help</span>
             </Link>
-            <a
-              href={DONATE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/campaigns"
               className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500 px-3.5 py-1.5 xl:px-4 xl:py-2 text-xs xl:text-sm font-semibold text-white shadow-md shadow-emerald-500/20 hover:bg-emerald-600 hover:shadow-lg hover:shadow-emerald-500/30 transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap"
             >
               <span>Donate Now</span>
               <ArrowRight className="h-4 w-4 shrink-0" />
-            </a>
+            </Link>
           </div>
 
           {/* Mobile Menu Button (visible on screens < 1024px) */}
@@ -148,16 +145,14 @@ const Header = () => {
                 <HeartHandshake className="h-4 w-4" />
                 <span>Apply for Help</span>
               </Link>
-              <a
-                href={DONATE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/campaigns"
                 onClick={() => setIsOpen(false)}
                 className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-500 py-3 text-center text-sm font-bold text-white shadow-md hover:bg-emerald-600 transition-all"
               >
                 <span>Donate Now</span>
                 <ArrowRight className="h-4 w-4" />
-              </a>
+              </Link>
             </div>
           </div>
         </div>

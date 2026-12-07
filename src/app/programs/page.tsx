@@ -7,7 +7,6 @@ import {
   Activity, GraduationCap, Briefcase, HelpingHand, Sprout, Heart 
 } from 'lucide-react';
 import Link from 'next/link';
-import { DONATE_URL } from '../../utils/constants';
 
 interface Program {
   id: string;
@@ -451,15 +450,13 @@ export default function Programs() {
               >
                 Inquire Program Details
               </Link>
-              <a
-                href={DONATE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/donate/general"
                 onClick={() => setSelectedProgram(null)}
                 className="flex-grow inline-flex items-center justify-center rounded-xl bg-emerald-500 py-3 text-center text-xs font-bold text-white shadow-md hover:bg-emerald-600 transition-all"
               >
                 Sponsor this Program
-              </a>
+              </Link>
             </div>
           </div>
         </div>
