@@ -202,7 +202,7 @@ export default function CampaignDetails() {
     return (
       <div className="flex-grow flex items-center justify-center py-40">
         <div className="text-center space-y-4">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-emerald-500 border-r-2 border-emerald-500 mx-auto"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-teal-500 border-r-2 border-teal-500 mx-auto"></div>
           <p className="text-sm text-gray-500">Loading campaign details...</p>
         </div>
       </div>
@@ -221,7 +221,7 @@ export default function CampaignDetails() {
         </p>
         <Link
           href="/campaigns"
-          className="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-600 transition-all"
+          className="inline-flex items-center justify-center rounded-xl bg-teal-500 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-600 transition-all"
         >
           View Active Campaigns
         </Link>
@@ -235,7 +235,7 @@ export default function CampaignDetails() {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       {/* Back button */}
       <div className="mb-6">
-        <Link href="/campaigns" className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-500 hover:text-emerald-500 transition-colors">
+        <Link href="/campaigns" className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-500 hover:text-teal-500 transition-colors">
           <ArrowLeft className="h-4 w-4" />
           Back to Campaigns
         </Link>
@@ -246,7 +246,7 @@ export default function CampaignDetails() {
         <div className="lg:col-span-8 space-y-10">
           {/* Main Title & Category Badge */}
           <div className="space-y-4">
-            <span className="inline-flex items-center rounded-md bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-600 border border-emerald-100">
+            <span className="inline-flex items-center rounded-md bg-teal-50 px-2.5 py-1 text-xs font-bold text-teal-600 border border-teal-100">
               {campaign.category}
             </span>
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-gray-900 leading-tight">
@@ -267,7 +267,7 @@ export default function CampaignDetails() {
           {/* Full Story Section */}
           <div className="space-y-6">
             <h3 className="text-xl font-bold text-gray-900 border-b border-gray-100 pb-3 flex items-center gap-2">
-              <Heart className="h-5 w-5 text-emerald-500 fill-emerald-500/20" />
+              <Heart className="h-5 w-5 text-teal-500 fill-teal-500/20" />
               Campaign Story
             </h3>
             <div className="text-sm leading-relaxed text-gray-600 space-y-4 whitespace-pre-wrap">
@@ -279,11 +279,11 @@ export default function CampaignDetails() {
           {campaign.documents && campaign.documents.length > 0 && (
             <div className="space-y-6">
               <h3 className="text-xl font-bold text-gray-900 border-b border-gray-100 pb-3 flex items-center gap-2">
-                <CheckCircle2 className="h-5 w-5 text-emerald-500" />
+                <CheckCircle2 className="h-5 w-5 text-teal-500" />
                 Verified Legal Documents
               </h3>
               <p className="text-xs text-gray-400">
-                These medical bills, ID credentials, or legal authorizations have been scanned and verified by the HelpBank NGO inspection board.
+                These medical bills, ID credentials, or legal authorizations have been scanned and verified by the Mahananda Foundation NGO inspection board.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {campaign.documents.map((doc, idx) => (
@@ -292,7 +292,7 @@ export default function CampaignDetails() {
                     href={doc.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center justify-between border border-gray-200 rounded-2xl p-4 bg-white hover:bg-emerald-50/20 hover:border-emerald-200 transition-all duration-200 group"
+                    className="flex items-center justify-between border border-gray-200 rounded-2xl p-4 bg-white hover:bg-teal-50/20 hover:border-teal-200 transition-all duration-200 group"
                   >
                     <div className="flex items-center gap-3">
                       <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-500 shrink-0">
@@ -303,7 +303,7 @@ export default function CampaignDetails() {
                         <p className="text-[10px] text-gray-400">PDF Document</p>
                       </div>
                     </div>
-                    <span className="text-[11px] font-bold text-emerald-600 group-hover:underline">View File</span>
+                    <span className="text-[11px] font-bold text-teal-600 group-hover:underline">View File</span>
                   </a>
                 ))}
               </div>
@@ -323,13 +323,13 @@ export default function CampaignDetails() {
                   <h2 className="text-2xl font-black text-gray-900">₹{campaign.raisedAmount.toLocaleString('en-IN')}</h2>
                   <p className="text-xs text-gray-400">raised of ₹{campaign.targetAmount.toLocaleString('en-IN')} goal</p>
                 </div>
-                <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-600 border border-emerald-100">
+                <span className="rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-teal-600 border border-teal-100">
                   {campaign.progress}%
                 </span>
               </div>
               <div className="w-full h-3 bg-gray-100 rounded-full overflow-hidden">
                 <div 
-                  className="h-full bg-emerald-500 rounded-full transition-all duration-500" 
+                  className="h-full bg-teal-500 rounded-full transition-all duration-500" 
                   style={{ width: `${campaign.progress}%` }}
                 />
               </div>
@@ -357,7 +357,7 @@ export default function CampaignDetails() {
                     onClick={() => handleAmountSelect(amount)}
                     className={`py-2 rounded-xl text-xs font-bold border transition-all duration-200 ${
                       donationAmount === amount
-                        ? 'bg-emerald-500 text-white border-emerald-500'
+                        ? 'bg-teal-500 text-white border-teal-500'
                         : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'
                     }`}
                   >
@@ -367,7 +367,7 @@ export default function CampaignDetails() {
               </div>
 
               {/* Custom Input */}
-              <div className="relative flex items-center bg-gray-50 border border-gray-100 rounded-xl px-3 py-2.5 focus-within:ring-2 focus-within:ring-emerald-500/20 focus-within:bg-white focus-within:border-emerald-500 transition-all duration-200">
+              <div className="relative flex items-center bg-gray-50 border border-gray-100 rounded-xl px-3 py-2.5 focus-within:ring-2 focus-within:ring-teal-500/20 focus-within:bg-white focus-within:border-teal-500 transition-all duration-200">
                 <span className="text-sm font-bold text-gray-400 mr-1.5">₹</span>
                 <input
                   type="number"
@@ -381,7 +381,7 @@ export default function CampaignDetails() {
               {/* Submit Button */}
               <button
                 onClick={handleProceedToDonate}
-                className="w-full rounded-xl bg-emerald-500 py-3.5 text-center text-sm font-bold text-white shadow-md shadow-emerald-500/10 hover:bg-emerald-600 hover:shadow-lg hover:shadow-emerald-500/20 transition-all duration-200"
+                className="w-full rounded-xl bg-teal-500 py-3.5 text-center text-sm font-bold text-white shadow-md shadow-teal-500/10 hover:bg-teal-600 hover:shadow-lg hover:shadow-teal-500/20 transition-all duration-200"
               >
                 Donate Now
               </button>
@@ -399,7 +399,7 @@ export default function CampaignDetails() {
                   href={getShareUrl('whatsapp')}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex h-10 items-center justify-center rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-600 transition-colors"
+                  className="flex h-10 items-center justify-center rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-600 transition-colors"
                   title="Share on WhatsApp"
                 >
                   <MessageCircle className="h-5 w-5 fill-current" />
@@ -434,7 +434,7 @@ export default function CampaignDetails() {
                   title="Copy link"
                 >
                   {copySuccess ? (
-                    <span className="text-[10px] font-bold text-emerald-600">Copied!</span>
+                    <span className="text-[10px] font-bold text-teal-600">Copied!</span>
                   ) : (
                     <Copy className="h-5 w-5" />
                   )}
@@ -456,7 +456,7 @@ export default function CampaignDetails() {
                   {recentDonors.map((don) => (
                     <div key={don._id} className="flex justify-between items-center text-xs">
                       <div className="flex items-center gap-2">
-                        <div className="h-7 w-7 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-[10px]">
+                        <div className="h-7 w-7 rounded-full bg-teal-50 text-teal-600 flex items-center justify-center font-bold text-[10px]">
                           {don.anonymous ? 'A' : don.donorName[0].toUpperCase()}
                         </div>
                         <div>

@@ -84,7 +84,7 @@ function ThankYouContent() {
     }
   };
 
-  const shareText = `I just contributed ₹${parsedTotalPaid.toLocaleString('en-IN')} to "${campaignName}" on HelpBank. Please support this noble cause!`;
+  const shareText = `I just contributed ₹${parsedTotalPaid.toLocaleString('en-IN')} to "${campaignName}" on Mahananda Foundation. Please support this noble cause!`;
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6 lg:px-8 flex-grow flex flex-col justify-center print:py-0 print:my-0">
@@ -92,14 +92,14 @@ function ThankYouContent() {
       <div className="bg-white border border-gray-100 rounded-3xl p-8 shadow-xl space-y-8 text-center print:border-none print:shadow-none print:p-0">
         
         {/* Animated Check */}
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-500 animate-bounce print:hidden">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-teal-50 text-teal-500 animate-bounce print:hidden">
           <Check className="h-8 w-8 stroke-[3]" />
         </div>
 
         <div className="space-y-3">
           <h1 className="text-3xl font-black text-gray-900 tracking-tight">Thank You for Your Support!</h1>
           <p className="text-sm text-gray-500 max-w-md mx-auto leading-relaxed">
-            Dear {anonymous ? 'Anonymous Donor' : donorName}, your donation of <span className="font-bold text-emerald-600">₹{parsedTotalPaid.toLocaleString('en-IN')}</span> has been received successfully.
+            Dear {anonymous ? 'Anonymous Donor' : donorName}, your donation of <span className="font-bold text-teal-600">₹{parsedTotalPaid.toLocaleString('en-IN')}</span> has been received successfully.
           </p>
         </div>
 
@@ -119,7 +119,7 @@ function ThankYouContent() {
             </div>
             <div className="flex justify-between">
               <span className="text-gray-400">Transaction Status:</span>
-              <span className="font-bold text-emerald-600">SUCCESSFUL</span>
+              <span className="font-bold text-teal-600">SUCCESSFUL</span>
             </div>
             <div className="flex justify-between border-t border-gray-100 pt-2.5">
               <span className="text-gray-400">Payment ID:</span>
@@ -149,19 +149,19 @@ function ThankYouContent() {
                     <span className="font-semibold text-gray-800">₹{parsedBeneficiaryAmount.toLocaleString('en-IN')}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-400">Support HelpBank:</span>
+                    <span className="text-gray-400">Support Mahananda Foundation:</span>
                     <span className="font-semibold text-gray-800">₹{parsedSupportAmount.toLocaleString('en-IN')}</span>
                   </div>
                 </div>
                 <div className="flex justify-between border-t border-gray-200/60 pt-2.5 text-sm">
                   <span className="font-bold text-gray-900">Total Paid:</span>
-                  <span className="font-black text-emerald-600">₹{parsedTotalPaid.toLocaleString('en-IN')}</span>
+                  <span className="font-black text-teal-600">₹{parsedTotalPaid.toLocaleString('en-IN')}</span>
                 </div>
               </>
             ) : (
               <div className="flex justify-between border-t border-gray-200/60 pt-2.5 text-sm">
                 <span className="font-bold text-gray-900">Total Contributed:</span>
-                <span className="font-black text-emerald-600">₹{parsedAmount.toLocaleString('en-IN')}</span>
+                <span className="font-black text-teal-600">₹{parsedAmount.toLocaleString('en-IN')}</span>
               </div>
             )}
           </div>
@@ -179,7 +179,7 @@ function ThankYouContent() {
           
           <Link
             href="/campaigns"
-            className="flex-grow inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-white shadow-md hover:bg-emerald-600 transition-all"
+            className="flex-grow inline-flex items-center justify-center gap-1.5 rounded-xl bg-teal-500 px-5 py-3 text-sm font-semibold text-white shadow-md hover:bg-teal-600 transition-all"
           >
             Browse Other Campaigns
             <ArrowRight className="h-4 w-4" />
@@ -198,7 +198,7 @@ function ThankYouContent() {
               href={`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`}
               target="_blank"
               rel="noreferrer"
-              className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-600 transition-colors"
+              className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-600 transition-colors"
             >
               <MessageCircle className="h-4.5 w-4.5 fill-current" />
             </a>
@@ -234,7 +234,7 @@ export default function ThankYou() {
   return (
     <Suspense fallback={
       <div className="text-center py-20">
-        <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-emerald-500 mx-auto"></div>
+        <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-teal-500 mx-auto"></div>
         <p className="text-sm text-gray-500 mt-4">Generating donation summary...</p>
       </div>
     }>

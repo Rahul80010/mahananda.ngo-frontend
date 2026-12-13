@@ -54,12 +54,12 @@ export default function AboutPage() {
       
       {/* 1. Hero Banner */}
       <div className="text-center space-y-3 border-b border-gray-100 pb-8">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-emerald-50 text-emerald-600 border border-emerald-100">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-teal-50 text-teal-600 border border-teal-100">
           <ShieldCheck className="h-3.5 w-3.5" />
           Empowering Grassroot Change
         </span>
         <h1 className="text-2xl font-black text-gray-900 tracking-tight sm:text-3xl">
-          Welcome to HelpBank.in
+          Welcome to Mahananda Foundation
         </h1>
         <p className="text-sm text-gray-500 max-w-xl mx-auto italic">
           &ldquo;Connecting compassionate hearts with individuals and communities striving to overcome adversity.&rdquo;
@@ -68,19 +68,19 @@ export default function AboutPage() {
 
       {/* 2. Intro Paragraph */}
       <div className="space-y-4">
-        <h3 className="font-bold text-gray-900 text-base">About HelpBank.in</h3>
+        <h3 className="font-bold text-gray-900 text-base">About Mahananda Foundation</h3>
         <p>
-          <strong className="text-gray-800">HelpBank.in</strong> is a transformative digital crowdfunding and community enablement initiative operating as a dedicated programme of the <strong className="text-gray-800">Mahananda Social Welfare Foundation</strong>. We bridge the gap between people facing critical life hardships and generous donors who want to create tangible, verifiable social impact.
+          <strong className="text-gray-800">Mahananda Foundation</strong> is a transformative digital crowdfunding and community enablement initiative operating as a dedicated programme of the <strong className="text-gray-800">Mahananda Social Welfare Foundation</strong>. We bridge the gap between people facing critical life hardships and generous donors who want to create tangible, verifiable social impact.
         </p>
         <p>
-          Whether responding to an unexpected medical crisis, empowering a marginal farmer, supporting a girl child&apos;s higher education, or reviving a neighborhood family store, HelpBank.in provides an open, trusted, and empathetic platform where every request is honored with dignity.
+          Whether responding to an unexpected medical crisis, empowering a marginal farmer, supporting a girl child&apos;s higher education, or reviving a neighborhood family store, Mahananda Foundation provides an open, trusted, and empathetic platform where every request is honored with dignity.
         </p>
       </div>
 
       {/* 3. Our Mission */}
       <div className="space-y-4">
         <div className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-teal-50 text-teal-600 border border-teal-100">
             <Target className="h-4 w-4" />
           </div>
           <h3 className="font-bold text-gray-900 text-base">Our Mission</h3>
@@ -90,20 +90,20 @@ export default function AboutPage() {
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
           <div className="flex items-start gap-2 bg-gray-50 border border-gray-100 rounded-xl p-3 text-xs">
-            <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+            <CheckCircle2 className="h-4 w-4 text-teal-600 shrink-0 mt-0.5" />
             <span><strong>100% Verified Needs:</strong> Multi-tiered documentation and field verification before campaign publishing.</span>
           </div>
           <div className="flex items-start gap-2 bg-gray-50 border border-gray-100 rounded-xl p-3 text-xs">
-            <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+            <CheckCircle2 className="h-4 w-4 text-teal-600 shrink-0 mt-0.5" />
             <span><strong>Zero Commission Deductions:</strong> Maximum funds channeled directly to the verified beneficiary cause.</span>
           </div>
         </div>
       </div>
 
-      {/* 4. What Does HelpBank.in Support? */}
+      {/* 4. What Does Mahananda Foundation Support? */}
       <div className="space-y-5">
         <div className="space-y-1">
-          <h3 className="font-bold text-gray-900 text-base">What Does HelpBank.in Support?</h3>
+          <h3 className="font-bold text-gray-900 text-base">What Does Mahananda Foundation Support?</h3>
           <p className="text-xs text-gray-500">
             We provide structured fundraising assistance across a comprehensive spectrum of 20 humanitarian and community development categories:
           </p>
@@ -113,7 +113,7 @@ export default function AboutPage() {
           {supportCategories.map((item, index) => (
             <div 
               key={index} 
-              className="bg-gray-50/70 border border-gray-100 rounded-2xl p-3.5 space-y-1 hover:border-emerald-200 hover:bg-emerald-50/20 transition-all"
+              className="bg-gray-50/70 border border-gray-100 rounded-2xl p-3.5 space-y-1 hover:border-teal-200 hover:bg-teal-50/20 transition-all"
             >
               <div className="flex items-center gap-2">
                 <span className="text-lg leading-none">{item.emoji}</span>
@@ -130,14 +130,14 @@ export default function AboutPage() {
       {/* 5. Our Purpose */}
       <div className="space-y-4">
         <div className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-teal-50 text-teal-600 border border-teal-100">
             <Sparkles className="h-4 w-4" />
           </div>
           <h3 className="font-bold text-gray-900 text-base">Our Purpose</h3>
         </div>
         
         <p className="font-semibold text-gray-800">
-          HelpBank.in is not only about raising money. It is about raising hope.
+          Mahananda Foundation is not only about raising money. It is about raising hope.
         </p>
         
         <p>
@@ -155,7 +155,7 @@ export default function AboutPage() {
       {/* 6. Our Philosophy */}
       <div className="space-y-3">
         <h3 className="font-bold text-gray-900 text-base">Our Philosophy</h3>
-        <div className="bg-emerald-50/50 border border-emerald-100 rounded-2xl p-5 text-center text-sm font-bold text-emerald-700">
+        <div className="bg-teal-50/50 border border-teal-100 rounded-2xl p-5 text-center text-sm font-bold text-teal-700">
           &ldquo;We cannot change anybody&apos;s luck, but we can try to change their bad time.&rdquo;
         </div>
         <p className="text-xs text-gray-500">
@@ -166,13 +166,13 @@ export default function AboutPage() {
       {/* 7. Who Can Benefit? */}
       <div className="space-y-4">
         <div className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-teal-50 text-teal-600 border border-teal-100">
             <HeartHandshake className="h-4 w-4" />
           </div>
           <h3 className="font-bold text-gray-900 text-base">Who Can Benefit?</h3>
         </div>
         <p>
-          Any genuine applicant requiring legitimate humanitarian, developmental, educational, or medical support can seek assistance through HelpBank.in. Beneficiaries include:
+          Any genuine applicant requiring legitimate humanitarian, developmental, educational, or medical support can seek assistance through Mahananda Foundation. Beneficiaries include:
         </p>
         <ul className="list-disc list-inside space-y-1.5 pl-4 text-xs">
           {beneficiaryList.map((item, idx) => (
@@ -184,7 +184,7 @@ export default function AboutPage() {
       {/* 8. Our Vision */}
       <div className="space-y-4">
         <div className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-teal-50 text-teal-600 border border-teal-100">
             <Eye className="h-4 w-4" />
           </div>
           <h3 className="font-bold text-gray-900 text-base">Our Vision</h3>
@@ -198,28 +198,28 @@ export default function AboutPage() {
       <div className="space-y-4">
         <h3 className="font-bold text-gray-900 text-base">Our Commitment to Transparency</h3>
         <p>
-          Trust is the bedrock of everything we do. HelpBank.in ensures that every campaign undergoes meticulous identity and situational verification. We provide clear, verifiable updates on fund deployment so donors can witness the real-world impact of their generosity first-hand.
+          Trust is the bedrock of everything we do. Mahananda Foundation ensures that every campaign undergoes meticulous identity and situational verification. We provide clear, verifiable updates on fund deployment so donors can witness the real-world impact of their generosity first-hand.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-center">
           <div className="bg-gray-50 border border-gray-100 rounded-xl p-3">
-            <p className="text-base font-black text-emerald-600">100%</p>
+            <p className="text-base font-black text-teal-600">100%</p>
             <p className="text-[10px] font-bold uppercase text-gray-400">Direct Allocation</p>
           </div>
           <div className="bg-gray-50 border border-gray-100 rounded-xl p-3">
-            <p className="text-base font-black text-emerald-600">Zero</p>
+            <p className="text-base font-black text-teal-600">Zero</p>
             <p className="text-[10px] font-bold uppercase text-gray-400">Platform Cuts</p>
           </div>
           <div className="bg-gray-50 border border-gray-100 rounded-xl p-3">
-            <p className="text-base font-black text-emerald-600">Verified</p>
+            <p className="text-base font-black text-teal-600">Verified</p>
             <p className="text-[10px] font-bold uppercase text-gray-400">Beneficiary Due Diligence</p>
           </div>
         </div>
       </div>
 
-      {/* 10. The HelpBank.in Promise */}
+      {/* 10. The Mahananda Foundation Promise */}
       <div className="space-y-3">
-        <h3 className="font-bold text-gray-900 text-base">The HelpBank.in Promise</h3>
-        <div className="bg-emerald-50/50 border border-emerald-100 rounded-2xl p-5 text-center text-sm font-bold text-emerald-700">
+        <h3 className="font-bold text-gray-900 text-base">The Mahananda Foundation Promise</h3>
+        <div className="bg-teal-50/50 border border-teal-100 rounded-2xl p-5 text-center text-sm font-bold text-teal-700">
           &ldquo;One Help. One Hope. One Smile. One Better Tomorrow.&rdquo;
         </div>
         <p className="text-xs text-gray-500 text-center">
@@ -232,20 +232,20 @@ export default function AboutPage() {
       {/* Contact Information */}
       <div className="bg-gray-50 border border-gray-100 rounded-2xl p-5 text-xs space-y-2">
         <div className="flex items-center gap-1.5 font-bold text-gray-900 pb-1 border-b border-gray-200/60">
-          <Building2 className="h-4 w-4 text-emerald-600" />
+          <Building2 className="h-4 w-4 text-teal-600" />
           <span>Contact & Foundation Information</span>
         </div>
         <div className="space-y-1 text-gray-600 pt-1">
           <p className="flex items-center gap-2">
-            <Mail className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-            <span>Email: <strong>support@helpbank.in</strong></span>
+            <Mail className="h-3.5 w-3.5 text-teal-600 shrink-0" />
+            <span>Email: <strong>support@mahanandafoundation.org</strong></span>
           </p>
           <p className="flex items-center gap-2">
-            <Phone className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+            <Phone className="h-3.5 w-3.5 text-teal-600 shrink-0" />
             <span>Helpline: <strong>+91 98237 16001</strong></span>
           </p>
           <p className="flex items-start gap-2">
-            <MapPin className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
+            <MapPin className="h-3.5 w-3.5 text-teal-600 shrink-0 mt-0.5" />
             <span>Registered Office: Premium Business Hub, Pune, Maharashtra - 411001</span>
           </p>
         </div>
@@ -253,7 +253,7 @@ export default function AboutPage() {
 
       {/* 11. Footer Tagline */}
       <div className="text-center pt-2 border-t border-gray-100 text-xs font-semibold text-gray-400">
-        HelpBank.in — A Programme of Mahananda Social Welfare Foundation
+        Mahananda Foundation — A Programme of Mahananda Social Welfare Foundation
       </div>
 
     </div>

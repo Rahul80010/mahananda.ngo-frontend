@@ -55,7 +55,7 @@ function PaymentCallbackContent() {
   return (
     <div className="flex-grow flex items-center justify-center py-40">
       <div className="text-center space-y-4">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-emerald-500 mx-auto"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-teal-500 mx-auto"></div>
         <h2 className="text-lg font-bold text-gray-900">Verifying your payment...</h2>
         <p className="text-sm text-gray-500">Please wait while we confirm your transaction with Cashfree.</p>
       </div>
@@ -68,7 +68,7 @@ export default function PaymentCallbackPage() {
     <Suspense
       fallback={
         <div className="flex-grow flex items-center justify-center py-40">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-emerald-500 mx-auto"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-teal-500 mx-auto"></div>
         </div>
       }
     >

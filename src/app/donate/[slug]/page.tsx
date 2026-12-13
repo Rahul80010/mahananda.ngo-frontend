@@ -315,7 +315,7 @@ function DonateFormContent() {
     return (
       <div className="flex-grow flex items-center justify-center py-40">
         <div className="text-center space-y-4">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-emerald-500 mx-auto"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-teal-500 mx-auto"></div>
           <p className="text-sm text-gray-500">Initializing checkout...</p>
         </div>
       </div>
@@ -328,7 +328,7 @@ function DonateFormContent() {
       <div className="mb-6">
         <button
           onClick={() => router.back()}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-500 hover:text-emerald-500 transition-colors"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-500 hover:text-teal-500 transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Campaign
@@ -339,7 +339,7 @@ function DonateFormContent() {
         {/* Left Column: Form */}
         <form onSubmit={handlePaymentSubmit} className="md:col-span-7 bg-white border border-gray-100 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
           <h2 className="text-xl font-black text-gray-900 flex items-center gap-2 border-b border-gray-50 pb-4">
-            <Heart className="h-5 w-5 text-emerald-500 fill-emerald-500/20" />
+            <Heart className="h-5 w-5 text-teal-500 fill-teal-500/20" />
             Together We Rebuild Lives
           </h2>
 
@@ -352,7 +352,7 @@ function DonateFormContent() {
                 onClick={() => setDonationFrequency('one-time')}
                 className={`py-3 rounded-xl text-xs font-bold border transition-all text-center ${
                   donationFrequency === 'one-time'
-                    ? 'bg-emerald-500 text-white border-emerald-500'
+                    ? 'bg-teal-500 text-white border-teal-500'
                     : 'bg-white text-gray-600 border-gray-150 hover:bg-gray-50'
                 }`}
               >
@@ -363,7 +363,7 @@ function DonateFormContent() {
                 onClick={() => setDonationFrequency('monthly')}
                 className={`py-3 rounded-xl text-xs font-bold border transition-all text-center ${
                   donationFrequency === 'monthly'
-                    ? 'bg-emerald-500 text-white border-emerald-500'
+                    ? 'bg-teal-500 text-white border-teal-500'
                     : 'bg-white text-gray-600 border-gray-150 hover:bg-gray-50'
                 }`}
               >
@@ -378,7 +378,7 @@ function DonateFormContent() {
             <select
               value={sponsorshipCategory}
               onChange={(e) => setSponsorshipCategory(e.target.value)}
-              className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-xs font-bold text-gray-600 outline-none cursor-pointer focus:ring-2 focus:ring-emerald-500/20 focus:bg-white focus:border-emerald-500 transition-all"
+              className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-xs font-bold text-gray-600 outline-none cursor-pointer focus:ring-2 focus:ring-teal-500/20 focus:bg-white focus:border-teal-500 transition-all"
             >
               {CAUSE_OPTIONS.map(opt => (
                 <option key={opt.value} value={opt.value}>{opt.emoji} {opt.label}</option>
@@ -391,14 +391,14 @@ function DonateFormContent() {
             <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Payment Gateway</label>
             <div className="rounded-xl border border-gray-900 bg-gray-900 px-4 py-3 text-xs font-bold text-white flex items-center justify-between">
               <span>UPI / QR / Credit &amp; Debit Cards / Netbanking</span>
-              <span className="text-emerald-400 text-[10px] uppercase tracking-wider">Cashfree Secure</span>
+              <span className="text-teal-400 text-[10px] uppercase tracking-wider">Cashfree Secure</span>
             </div>
           </div>
 
           {/* Amount input */}
           <div className="space-y-2">
             <label className="text-xs font-bold text-gray-500 uppercase tracking-wider">Donation Amount (INR)</label>
-            <div className="relative flex items-center bg-gray-50 border border-gray-100 rounded-xl px-3 py-3 focus-within:ring-2 focus-within:ring-emerald-500/20 focus-within:bg-white focus-within:border-emerald-500 transition-all duration-200">
+            <div className="relative flex items-center bg-gray-50 border border-gray-100 rounded-xl px-3 py-3 focus-within:ring-2 focus-within:ring-teal-500/20 focus-within:bg-white focus-within:border-teal-500 transition-all duration-200">
               <span className="text-base font-bold text-gray-400 mr-2">₹</span>
               <input
                 type="number"
@@ -419,7 +419,7 @@ function DonateFormContent() {
               value={donorName}
               onChange={(e) => setDonorName(e.target.value)}
               placeholder="Enter your full name"
-              className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm font-semibold text-gray-800 outline-none focus:ring-2 focus:ring-emerald-500/20 focus:bg-white focus:border-emerald-500 transition-all"
+              className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm font-semibold text-gray-800 outline-none focus:ring-2 focus:ring-teal-500/20 focus:bg-white focus:border-teal-500 transition-all"
               required
             />
           </div>
@@ -433,7 +433,7 @@ function DonateFormContent() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email address"
-                className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm font-semibold text-gray-800 outline-none focus:ring-2 focus:ring-emerald-500/20 focus:bg-white focus:border-emerald-500 transition-all"
+                className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm font-semibold text-gray-800 outline-none focus:ring-2 focus:ring-teal-500/20 focus:bg-white focus:border-teal-500 transition-all"
                 required
               />
             </div>
@@ -445,7 +445,7 @@ function DonateFormContent() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="e.g. +91 9999999999"
-                className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm font-semibold text-gray-800 outline-none focus:ring-2 focus:ring-emerald-500/20 focus:bg-white focus:border-emerald-500 transition-all"
+                className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm font-semibold text-gray-800 outline-none focus:ring-2 focus:ring-teal-500/20 focus:bg-white focus:border-teal-500 transition-all"
                 required
               />
             </div>
@@ -458,7 +458,7 @@ function DonateFormContent() {
               id="anonymous-toggle"
               checked={anonymous}
               onChange={(e) => setAnonymous(e.target.checked)}
-              className="h-4 w-4 rounded border-gray-300 text-emerald-500 focus:ring-emerald-500 cursor-pointer"
+              className="h-4 w-4 rounded border-gray-300 text-teal-500 focus:ring-teal-500 cursor-pointer"
             />
             <label htmlFor="anonymous-toggle" className="text-xs font-semibold text-gray-600 cursor-pointer select-none">
               Make my donation anonymous (hide my name from recent public contributors)
@@ -481,18 +481,18 @@ function DonateFormContent() {
 
                 <div className="flex justify-between items-center">
                   <span className="text-gray-500 flex items-center gap-1">
-                    HelpBank Platform Commission ({currentRate}%)
+                    Mahananda Foundation Platform Commission ({currentRate}%)
                     <span className="relative">
                       <button
                         type="button"
                         onClick={() => setShowCommissionTooltip(!showCommissionTooltip)}
-                        className="text-gray-400 hover:text-emerald-500 transition-colors"
+                        className="text-gray-400 hover:text-teal-500 transition-colors"
                       >
                         <Info className="h-3 w-3" />
                       </button>
                       {showCommissionTooltip && (
                         <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-56 bg-gray-900 text-white text-[10px] rounded-lg p-2.5 leading-relaxed shadow-lg z-10">
-                          A small percentage of each donation supports HelpBank&apos;s platform operations, payment infrastructure, security and service maintenance.
+                          A small percentage of each donation supports Mahananda Foundation&apos;s platform operations, payment infrastructure, security and service maintenance.
                           <span className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-gray-900"></span>
                         </span>
                       )}
@@ -503,17 +503,17 @@ function DonateFormContent() {
 
                 <div className="flex justify-between items-center">
                   <span className="text-gray-500">Campaign / Beneficiary Allocation</span>
-                  <span className="font-bold text-emerald-600">₹{beneficiaryAmount.toLocaleString('en-IN')}</span>
+                  <span className="font-bold text-teal-600">₹{beneficiaryAmount.toLocaleString('en-IN')}</span>
                 </div>
               </div>
 
-              {/* Support HelpBank */}
+              {/* Support Mahananda Foundation */}
               <div className="border-t border-gray-200/60 pt-4 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h4 className="text-[11px] font-bold text-gray-800">Support HelpBank</h4>
+                    <h4 className="text-[11px] font-bold text-gray-800">Support Mahananda Foundation</h4>
                     <p className="text-[10px] text-gray-400 leading-relaxed mt-0.5">
-                      HelpBank is free to use. You can voluntarily contribute to help us maintain and improve the platform. <span className="text-gray-500 font-semibold">(Optional)</span>
+                      Mahananda Foundation is free to use. You can voluntarily contribute to help us maintain and improve the platform. <span className="text-gray-500 font-semibold">(Optional)</span>
                     </p>
                   </div>
                 </div>
@@ -535,7 +535,7 @@ function DonateFormContent() {
                       }}
                       className={`py-2.5 rounded-xl text-[11px] font-bold border transition-all text-center ${
                         !isCustomSupport && supportHelpbank === opt.value
-                          ? 'bg-emerald-500 text-white border-emerald-500 shadow-sm'
+                          ? 'bg-teal-500 text-white border-teal-500 shadow-sm'
                           : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'
                       }`}
                     >
@@ -551,7 +551,7 @@ function DonateFormContent() {
                     }}
                     className={`py-2.5 rounded-xl text-[11px] font-bold border transition-all text-center ${
                       isCustomSupport
-                        ? 'bg-emerald-500 text-white border-emerald-500 shadow-sm'
+                        ? 'bg-teal-500 text-white border-teal-500 shadow-sm'
                         : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'
                     }`}
                   >
@@ -560,7 +560,7 @@ function DonateFormContent() {
                 </div>
 
                 {isCustomSupport && (
-                  <div className="relative flex items-center bg-white border border-emerald-300 rounded-xl px-3 py-2 mt-2 focus-within:ring-2 focus-within:ring-emerald-500/20 shadow-sm animate-in fade-in duration-150">
+                  <div className="relative flex items-center bg-white border border-teal-300 rounded-xl px-3 py-2 mt-2 focus-within:ring-2 focus-within:ring-teal-500/20 shadow-sm animate-in fade-in duration-150">
                     <span className="text-xs font-bold text-gray-400 mr-2">₹</span>
                     <input
                       type="number"
@@ -588,7 +588,7 @@ function DonateFormContent() {
               <div className="border-t border-gray-200/60 pt-3">
                 <div className="flex justify-between items-center">
                   <span className="text-sm font-bold text-gray-900">Total Payable</span>
-                  <span className="text-lg font-black text-emerald-600">₹{totalPayable.toLocaleString('en-IN')}</span>
+                  <span className="text-lg font-black text-teal-600">₹{totalPayable.toLocaleString('en-IN')}</span>
                 </div>
               </div>
             </div>
@@ -604,7 +604,7 @@ function DonateFormContent() {
           <button
             type="submit"
             disabled={processing}
-            className="w-full rounded-xl bg-emerald-500 py-3.5 text-center text-sm font-bold text-white shadow-md hover:bg-emerald-600 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full rounded-xl bg-teal-500 py-3.5 text-center text-sm font-bold text-white shadow-md hover:bg-teal-600 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {processing ? (
               <>
@@ -620,8 +620,8 @@ function DonateFormContent() {
           </button>
 
           {/* Tax exemptions notice card */}
-          <div className="border border-emerald-100 rounded-2xl bg-emerald-50/50 p-4 text-[10px] text-gray-600 leading-relaxed space-y-1">
-            <p className="font-bold text-emerald-700 flex items-center gap-1">
+          <div className="border border-teal-100 rounded-2xl bg-teal-50/50 p-4 text-[10px] text-gray-600 leading-relaxed space-y-1">
+            <p className="font-bold text-teal-700 flex items-center gap-1">
               <Shield className="h-3.5 w-3.5" />
               Tax Benefit Information (Section 80G)
             </p>
@@ -645,7 +645,7 @@ function DonateFormContent() {
             </div>
             <div>
               <h4 className="text-xs font-bold text-gray-900 line-clamp-2 leading-snug">{campaign?.name}</h4>
-              <p className="text-[10px] text-emerald-600 font-bold mt-1">{campaign?.category}</p>
+              <p className="text-[10px] text-teal-600 font-bold mt-1">{campaign?.category}</p>
             </div>
           </div>
 
@@ -654,11 +654,11 @@ function DonateFormContent() {
           {/* Secure details */}
           <div className="space-y-4 text-xs text-gray-500">
             <div className="flex items-center gap-3">
-              <Shield className="h-5 w-5 text-emerald-500 shrink-0" />
+              <Shield className="h-5 w-5 text-teal-500 shrink-0" />
               <span>Verified Beneficiary (routed directly to bank account)</span>
             </div>
             <div className="flex items-center gap-3">
-              <Lock className="h-5 w-5 text-emerald-500 shrink-0" />
+              <Lock className="h-5 w-5 text-teal-500 shrink-0" />
               <span>Encrypted Secure Payments (SSL Connection)</span>
             </div>
           </div>
@@ -698,20 +698,20 @@ function DonateFormContent() {
               </div>
               {(mockOrderDetails?.supportHelpbankAmount ?? supportHelpbank) > 0 && (
                 <div className="flex justify-between">
-                  <span className="text-gray-400">Support HelpBank:</span>
+                  <span className="text-gray-400">Support Mahananda Foundation:</span>
                   <span className="text-gray-600">₹{(mockOrderDetails?.supportHelpbankAmount ?? supportHelpbank).toLocaleString('en-IN')}</span>
                 </div>
               )}
               <div className="flex justify-between border-t border-gray-100 pt-2">
                 <span className="font-bold text-gray-900">Total Payable:</span>
-                <span className="font-bold text-emerald-600">₹{(mockOrderDetails?.totalPayableAmount ?? totalPayable).toLocaleString('en-IN')}</span>
+                <span className="font-bold text-teal-600">₹{(mockOrderDetails?.totalPayableAmount ?? totalPayable).toLocaleString('en-IN')}</span>
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <button
                 onClick={() => handleMockSimulation(true)}
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500 py-3 text-center text-xs font-bold text-white shadow-sm hover:bg-emerald-600 transition-all"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-teal-500 py-3 text-center text-xs font-bold text-white shadow-sm hover:bg-teal-600 transition-all"
               >
                 <CheckCircle2 className="h-4 w-4" />
                 Simulate Success
@@ -735,7 +735,7 @@ export default function DonateForm() {
   return (
     <Suspense fallback={
       <div className="text-center py-20">
-        <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-emerald-500 mx-auto"></div>
+        <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-teal-500 mx-auto"></div>
         <p className="text-sm text-gray-500 mt-4">Loading secure donation form...</p>
       </div>
     }>

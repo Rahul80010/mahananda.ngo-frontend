@@ -1,24 +1,24 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import WhatsAppButton from "../components/WhatsAppButton";
 
-const geistSans = Geist({
+const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
+const jetbrainsMono = JetBrains_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "HelpBank - Premium Donation Crowdfunding NGO Platform",
-  description: "HelpBank connects generous donors with verified campaigns for medical emergencies, child education, animal care, and disaster relief. Secure payments powered by Cashfree.",
-  keywords: ["NGO", "Donation", "Crowdfunding", "Ketto", "Milaap", "GoFundMe", "Medical Grants", "HelpBank", "Charity"],
+  title: "Mahananda Foundation - Empowering Lives & Verified Crowdfunding",
+  description: "Mahananda Foundation connects compassionate donors with verified campaigns for medical emergencies, child education, animal care, and disaster relief.",
+  keywords: ["NGO", "Donation", "Crowdfunding", "Mahananda Foundation", "Social Welfare", "Medical Grants", "Charity"],
 };
 
 export default function RootLayout({
@@ -30,7 +30,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <head>
         <script
@@ -60,7 +60,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body suppressHydrationWarning className="min-h-full flex flex-col bg-white text-gray-900 font-sans">
+      <body suppressHydrationWarning className="min-h-full flex flex-col bg-stone-50 text-slate-900 font-sans">
         <Header />
         <main suppressHydrationWarning className="flex-grow flex flex-col">{children}</main>
         <Footer />

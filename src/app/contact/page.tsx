@@ -72,7 +72,7 @@ export default function Contact() {
 
           <ul className="space-y-6 text-sm">
             <li className="flex items-start gap-4">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-emerald-500 border border-gray-100 shadow-sm shrink-0">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-teal-500 border border-gray-100 shadow-sm shrink-0">
                 <Phone className="h-5 w-5" />
               </div>
               <div>
@@ -81,16 +81,16 @@ export default function Contact() {
               </div>
             </li>
             <li className="flex items-start gap-4">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-emerald-500 border border-gray-100 shadow-sm shrink-0">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-teal-500 border border-gray-100 shadow-sm shrink-0">
                 <Mail className="h-5 w-5" />
               </div>
               <div>
                 <h4 className="font-bold text-gray-900">Email Address</h4>
-                <p className="text-xs text-gray-500 mt-0.5">support@helpbank.in</p>
+                <p className="text-xs text-gray-500 mt-0.5">support@mahanandafoundation.org</p>
               </div>
             </li>
             <li className="flex items-start gap-4">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-emerald-500 border border-gray-100 shadow-sm shrink-0">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-teal-500 border border-gray-100 shadow-sm shrink-0">
                 <MapPin className="h-5 w-5" />
               </div>
               <div>
@@ -106,13 +106,13 @@ export default function Contact() {
         {/* Contact Form Col */}
         <div className="lg:col-span-7">
           {submitted ? (
-            <div className="bg-emerald-50 border border-emerald-100 rounded-3xl p-8 text-center space-y-4 animate-in zoom-in-95 duration-200">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+            <div className="bg-teal-50 border border-teal-100 rounded-3xl p-8 text-center space-y-4 animate-in zoom-in-95 duration-200">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-teal-100 text-teal-600">
                 <CheckCircle2 className="h-6 w-6" />
               </div>
               <h3 className="text-lg font-bold text-gray-900">Message Sent Successfully!</h3>
               <p className="text-xs text-gray-500 max-w-sm mx-auto">
-                Thank you for contacting HelpBank. Our team has received your query and will respond via email within 24 business hours.
+                Thank you for contacting Mahananda Foundation. Our team has received your query and will respond via email within 24 business hours.
               </p>
               <button
                 onClick={() => setSubmitted(false)}
@@ -141,7 +141,7 @@ export default function Contact() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Enter your name"
-                    className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-xs font-semibold text-gray-800 outline-none focus:ring-2 focus:ring-emerald-500/20 focus:bg-white focus:border-emerald-500 transition-all"
+                    className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-xs font-semibold text-gray-800 outline-none focus:ring-2 focus:ring-teal-500/20 focus:bg-white focus:border-teal-500 transition-all"
                   />
                 </div>
 
@@ -154,7 +154,7 @@ export default function Contact() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email address"
-                    className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-xs font-semibold text-gray-800 outline-none focus:ring-2 focus:ring-emerald-500/20 focus:bg-white focus:border-emerald-500 transition-all"
+                    className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-xs font-semibold text-gray-800 outline-none focus:ring-2 focus:ring-teal-500/20 focus:bg-white focus:border-teal-500 transition-all"
                   />
                 </div>
               </div>
@@ -169,7 +169,7 @@ export default function Contact() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="Enter phone number"
-                    className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-xs font-semibold text-gray-800 outline-none focus:ring-2 focus:ring-emerald-500/20 focus:bg-white focus:border-emerald-500 transition-all"
+                    className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-xs font-semibold text-gray-800 outline-none focus:ring-2 focus:ring-teal-500/20 focus:bg-white focus:border-teal-500 transition-all"
                   />
                 </div>
 
@@ -182,7 +182,7 @@ export default function Contact() {
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     placeholder="Enter your city"
-                    className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-xs font-semibold text-gray-800 outline-none focus:ring-2 focus:ring-emerald-500/20 focus:bg-white focus:border-emerald-500 transition-all"
+                    className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-xs font-semibold text-gray-800 outline-none focus:ring-2 focus:ring-teal-500/20 focus:bg-white focus:border-teal-500 transition-all"
                   />
                 </div>
               </div>
@@ -196,7 +196,7 @@ export default function Contact() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Please describe your query here..."
-                  className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-xs font-semibold text-gray-800 outline-none focus:ring-2 focus:ring-emerald-500/20 focus:bg-white focus:border-emerald-500 transition-all resize-none"
+                  className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-xs font-semibold text-gray-800 outline-none focus:ring-2 focus:ring-teal-500/20 focus:bg-white focus:border-teal-500 transition-all resize-none"
                 />
               </div>
 
@@ -204,7 +204,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={sending}
-                className="w-full rounded-xl bg-emerald-500 py-3.5 text-center text-sm font-bold text-white shadow-md hover:bg-emerald-600 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full rounded-xl bg-teal-500 py-3.5 text-center text-sm font-bold text-white shadow-md hover:bg-teal-600 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {sending ? 'Sending...' : 'Submit Inquiry'}
               </button>

@@ -69,7 +69,7 @@ export default function LegalDocuments() {
       <div className="mb-6">
         <Link 
           href="/" 
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-500 hover:text-emerald-500 transition-colors"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-500 hover:text-teal-500 transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Home
@@ -78,13 +78,13 @@ export default function LegalDocuments() {
 
       {/* Header */}
       <div className="space-y-4 mb-12 text-center md:text-left">
-        <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-600">
+        <div className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-100 px-3 py-1 text-xs font-semibold text-teal-600">
           <ShieldCheck className="h-4 w-4" />
           Government Registered NGO
         </div>
         <h1 className="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight">Legal & Regulatory Documents</h1>
         <p className="text-sm sm:text-base text-gray-500 max-w-3xl leading-relaxed">
-          Mahananda Social Welfare Foundation (operating HelpBank) is a fully compliant Section 8 Corporate NGO. 
+          Mahananda Social Welfare Foundation (operating Mahananda Foundation) is a fully compliant Section 8 Corporate NGO. 
           To maintain absolute transparency with our donors and volunteer partners, our legal certificates 
           and certificates are publicly available for anyone to review and verify our authenticity.
         </p>

@@ -143,7 +143,7 @@ const CATEGORIES = [
   { name: 'Emergency', icon: AlertTriangle, color: 'bg-amber-50 text-amber-600 border-amber-100 hover:bg-amber-100/50' },
   { name: 'Child Care', icon: Baby, color: 'bg-purple-50 text-purple-600 border-purple-100 hover:bg-purple-100/50' },
   { name: 'Animal Care', icon: PawPrint, color: 'bg-orange-50 text-orange-600 border-orange-100 hover:bg-orange-100/50' },
-  { name: 'Disaster Relief', icon: ShieldAlert, color: 'bg-emerald-50 text-emerald-600 border-emerald-100 hover:bg-emerald-100/50' },
+  { name: 'Disaster Relief', icon: ShieldAlert, color: 'bg-teal-50 text-teal-600 border-teal-100 hover:bg-teal-100/50' },
 ];
 
 export default function Home() {
@@ -160,8 +160,8 @@ export default function Home() {
 
   const [cmsHomepage, setCmsHomepage] = useState({
     heroTitle: "Empower Lives, Inspire Hope",
-    heroSubtitle: "HelpBank connects you with individuals and communities who need your support. Start making an impact today through secure, direct crowdfunding.",
-    aboutSummary: "HelpBank is a transparent, modern NGO platform designed to bridge the gap between kind donors and critical needs. 100% of your contributions reach campaigns directly, backed by verified medical and emergency documents.",
+    heroSubtitle: "Mahananda Foundation connects you with individuals and communities who need your support. Start making an impact today through secure, direct crowdfunding.",
+    aboutSummary: "Mahananda Foundation is a transparent, modern NGO platform designed to bridge the gap between kind donors and critical needs. 100% of your contributions reach campaigns directly, backed by verified medical and emergency documents.",
   });
 
   const [cmsTestimonials, setCmsTestimonials] = useState([
@@ -169,14 +169,14 @@ export default function Home() {
       id: "1",
       name: "Dr. Ananya Rao",
       role: "Medical Volunteer",
-      quote: "HelpBank has revolutionized how we secure funding for urgent surgeries. The speed of document validation and payment routing is unmatched.",
+      quote: "Mahananda Foundation has revolutionized how we secure funding for urgent surgeries. The speed of document validation and payment routing is unmatched.",
       avatar: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=150&auto=format&fit=crop&q=80"
     },
     {
       id: "2",
       name: "Rohan Mehta",
       role: "Education Donor",
-      quote: "Contributing to child education is straightforward on HelpBank. I get clear updates and a digital receipt immediately. It's incredibly transparent.",
+      quote: "Contributing to child education is straightforward on Mahananda Foundation. I get clear updates and a digital receipt immediately. It's incredibly transparent.",
       avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&auto=format&fit=crop&q=80"
     }
   ]);
@@ -262,16 +262,16 @@ export default function Home() {
                 alt={slide.title}
                 className="h-full w-full object-cover object-center"
               />
-              {/* Dark Gradient Overlays for High Text Contrast */}
-              <div className="absolute inset-0 bg-gradient-to-r from-gray-950/95 via-gray-950/80 to-gray-900/40 lg:to-transparent" />
-              <div className="absolute inset-0 bg-gradient-to-t from-gray-950/80 via-transparent to-black/30" />
+              {/* Deep Teal & Slate Gradient Overlays for High Text Contrast */}
+              <div className="absolute inset-0 bg-gradient-to-r from-teal-950/95 via-slate-950/80 to-slate-900/35 lg:to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-black/30" />
 
               {/* Slide Content */}
               <div className="relative z-20 mx-auto max-w-7xl h-full px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
                 <div className="max-w-2xl space-y-6">
                   {/* Tag badge */}
-                  <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/25 border border-emerald-400/30 px-3.5 py-1 text-xs font-bold text-emerald-300 backdrop-blur-md">
-                    <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
+                  <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/20 border border-amber-400/35 px-4 py-1.5 text-xs font-bold text-amber-300 backdrop-blur-md">
+                    <Sparkles className="h-3.5 w-3.5 text-amber-400" />
                     <span>{slide.tag}</span>
                   </div>
 
@@ -281,7 +281,7 @@ export default function Home() {
                   </h1>
 
                   {/* Subtitle */}
-                  <p className="text-sm sm:text-base lg:text-lg text-gray-200 leading-relaxed max-w-xl drop-shadow-sm font-medium">
+                  <p className="text-sm sm:text-base lg:text-lg text-slate-200 leading-relaxed max-w-xl drop-shadow-sm font-medium">
                     {slide.subtitle}
                   </p>
 
@@ -289,24 +289,24 @@ export default function Home() {
                   <div className="flex flex-wrap items-center gap-4 pt-2">
                     <Link
                       href={slide.primaryCtaLink}
-                      className="inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-500/30 hover:bg-emerald-600 hover:shadow-xl hover:shadow-emerald-500/40 transition-all duration-200 hover:-translate-y-0.5"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-amber-500 px-7 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-amber-500/25 hover:bg-amber-400 hover:shadow-xl hover:shadow-amber-500/35 transition-all duration-200 hover:-translate-y-0.5"
                     >
                       <span>{slide.primaryCtaText}</span>
                       <ArrowRight className="h-4 w-4" />
                     </Link>
                     <Link
                       href={slide.secondaryCtaLink}
-                      className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md px-5 py-3.5 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 backdrop-blur-md px-6 py-3.5 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5"
                     >
-                      <HeartHandshake className="h-4 w-4 text-emerald-400" />
+                      <HeartHandshake className="h-4 w-4 text-amber-400" />
                       <span>{slide.secondaryCtaText}</span>
                     </Link>
                   </div>
 
                   {/* Impact Stat Badge */}
                   <div className="pt-2">
-                    <div className="inline-flex items-center gap-2.5 rounded-xl bg-black/50 border border-white/10 px-3.5 py-2 text-xs font-semibold text-gray-200 backdrop-blur-md">
-                      <Heart className="h-4 w-4 text-emerald-400 fill-emerald-400 shrink-0" />
+                    <div className="inline-flex items-center gap-2.5 rounded-full bg-teal-950/70 border border-teal-400/25 px-4 py-2 text-xs font-semibold text-teal-100 backdrop-blur-md">
+                      <Heart className="h-4 w-4 text-amber-400 fill-amber-400 shrink-0" />
                       <span>{slide.statBadge}</span>
                     </div>
                   </div>
@@ -320,7 +320,7 @@ export default function Home() {
         <button
           onClick={() => setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)}
           aria-label="Previous slide"
-          className="absolute left-4 top-1/2 -translate-y-1/2 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-black/40 border border-white/20 text-white backdrop-blur-md hover:bg-emerald-500 hover:border-emerald-500 transition-all shadow-lg hover:scale-105"
+          className="absolute left-4 top-1/2 -translate-y-1/2 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-black/40 border border-white/20 text-white backdrop-blur-md hover:bg-teal-500 hover:border-teal-500 transition-all shadow-lg hover:scale-105"
         >
           <ChevronLeft className="h-6 w-6" />
         </button>
@@ -328,7 +328,7 @@ export default function Home() {
         <button
           onClick={() => setCurrentSlide((prev) => (prev + 1) % heroSlides.length)}
           aria-label="Next slide"
-          className="absolute right-4 top-1/2 -translate-y-1/2 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-black/40 border border-white/20 text-white backdrop-blur-md hover:bg-emerald-500 hover:border-emerald-500 transition-all shadow-lg hover:scale-105"
+          className="absolute right-4 top-1/2 -translate-y-1/2 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-black/40 border border-white/20 text-white backdrop-blur-md hover:bg-teal-500 hover:border-teal-500 transition-all shadow-lg hover:scale-105"
         >
           <ChevronRight className="h-6 w-6" />
         </button>
@@ -342,7 +342,7 @@ export default function Home() {
               aria-label={`Go to slide ${idx + 1}`}
               className={`h-2.5 transition-all duration-300 rounded-full ${
                 idx === currentSlide
-                  ? 'w-8 bg-emerald-400'
+                  ? 'w-8 bg-teal-400'
                   : 'w-2.5 bg-white/50 hover:bg-white'
               }`}
             />
@@ -356,10 +356,10 @@ export default function Home() {
       <section className="relative z-20 -mt-7 mx-auto max-w-4xl px-4 sm:px-6 w-full">
         <form 
           onSubmit={handleSearchSubmit}
-          className="flex items-center bg-white border border-gray-200/80 rounded-2xl p-2 shadow-xl shadow-gray-200/50 focus-within:ring-2 focus-within:ring-emerald-500/20 focus-within:border-emerald-500 transition-all"
+          className="flex items-center bg-white border border-gray-200/80 rounded-2xl p-2 shadow-xl shadow-gray-200/50 focus-within:ring-2 focus-within:ring-teal-500/20 focus-within:border-teal-500 transition-all"
         >
           <div className="flex items-center flex-grow pl-3 text-gray-400">
-            <Search className="h-5 w-5 mr-3 shrink-0 text-emerald-500" />
+            <Search className="h-5 w-5 mr-3 shrink-0 text-teal-500" />
             <input
               type="text"
               value={searchQuery}
@@ -370,7 +370,7 @@ export default function Home() {
           </div>
           <button
             type="submit"
-            className="rounded-xl bg-emerald-500 px-6 py-3 text-sm font-bold text-white shadow-md hover:bg-emerald-600 transition-all shrink-0"
+            className="rounded-xl bg-teal-500 px-6 py-3 text-sm font-bold text-white shadow-md hover:bg-teal-600 transition-all shrink-0"
           >
             Search Campaigns
           </button>
@@ -408,7 +408,7 @@ export default function Home() {
           FEATURED CAMPAIGN SECTION
           ═══════════════════════════════════════════════ */}
       {featuredCampaign && (
-        <section className="bg-emerald-500/5 py-20 border-y border-emerald-500/10">
+        <section className="bg-teal-500/5 py-20 border-y border-teal-500/10">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
               <div className="lg:col-span-6">
@@ -422,7 +422,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="lg:col-span-6 space-y-6">
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-teal-100 px-3 py-1 text-xs font-semibold text-teal-700">
                   Featured Campaign
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-black text-gray-900 leading-tight">
@@ -436,11 +436,11 @@ export default function Home() {
                 <div className="space-y-2">
                   <div className="flex justify-between text-sm">
                     <span className="font-bold text-gray-900">₹{featuredCampaign.raisedAmount.toLocaleString('en-IN')} <span className="font-normal text-gray-500">raised of ₹{featuredCampaign.targetAmount.toLocaleString('en-IN')}</span></span>
-                    <span className="font-bold text-emerald-600">{featuredCampaign.progress}%</span>
+                    <span className="font-bold text-teal-600">{featuredCampaign.progress}%</span>
                   </div>
                   <div className="w-full h-3 bg-gray-200 rounded-full overflow-hidden">
                     <div 
-                      className="h-full bg-emerald-500 rounded-full transition-all duration-500" 
+                      className="h-full bg-teal-500 rounded-full transition-all duration-500" 
                       style={{ width: `${featuredCampaign.progress}%` }}
                     />
                   </div>
@@ -449,7 +449,7 @@ export default function Home() {
                 <div className="flex gap-4 pt-2">
                   <Link
                     href={`/donate/${featuredCampaign.slug}`}
-                    className="flex-grow sm:flex-grow-0 inline-flex items-center justify-center rounded-xl bg-emerald-500 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-emerald-600 transition-all hover:-translate-y-0.5"
+                    className="flex-grow sm:flex-grow-0 inline-flex items-center justify-center rounded-xl bg-teal-500 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-teal-600 transition-all hover:-translate-y-0.5"
                   >
                     Donate Now
                   </Link>
@@ -477,7 +477,7 @@ export default function Home() {
           </div>
           <Link
             href="/campaigns"
-            className="inline-flex items-center gap-1 text-sm font-bold text-emerald-600 hover:text-emerald-700 group shrink-0"
+            className="inline-flex items-center gap-1 text-sm font-bold text-teal-600 hover:text-teal-700 group shrink-0"
           >
             View All Campaigns
             <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
@@ -511,14 +511,14 @@ export default function Home() {
                     alt={camp.name}
                     className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute top-4 left-4 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-bold text-emerald-600 shadow-sm border border-gray-100/50">
+                  <div className="absolute top-4 left-4 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-bold text-teal-600 shadow-sm border border-gray-100/50">
                     {camp.category}
                   </div>
                 </div>
 
                 {/* Info Content */}
                 <div className="p-6 flex-grow flex flex-col space-y-4">
-                  <h3 className="text-lg font-bold text-gray-900 line-clamp-1 leading-snug group-hover:text-emerald-600 transition-colors">
+                  <h3 className="text-lg font-bold text-gray-900 line-clamp-1 leading-snug group-hover:text-teal-600 transition-colors">
                     {camp.name}
                   </h3>
                   <p className="text-sm text-gray-500 line-clamp-2 leading-relaxed flex-grow">
@@ -529,11 +529,11 @@ export default function Home() {
                   <div className="space-y-1.5 pt-2">
                     <div className="flex justify-between text-xs">
                       <span className="font-bold text-gray-900">₹{camp.raisedAmount.toLocaleString('en-IN')} <span className="font-normal text-gray-400">raised</span></span>
-                      <span className="font-bold text-emerald-600">{camp.progress}%</span>
+                      <span className="font-bold text-teal-600">{camp.progress}%</span>
                     </div>
                     <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
                       <div 
-                        className="h-full bg-emerald-500 rounded-full transition-all duration-300" 
+                        className="h-full bg-teal-500 rounded-full transition-all duration-300" 
                         style={{ width: `${camp.progress}%` }}
                       />
                     </div>
@@ -548,7 +548,7 @@ export default function Home() {
                 <div className="px-6 pb-6 pt-0 grid grid-cols-2 gap-4">
                   <Link
                     href={`/donate/${camp.slug}`}
-                    className="inline-flex items-center justify-center rounded-xl bg-emerald-500 py-2.5 text-center text-xs font-bold text-white shadow-sm hover:bg-emerald-600 transition-all"
+                    className="inline-flex items-center justify-center rounded-xl bg-teal-500 py-2.5 text-center text-xs font-bold text-white shadow-sm hover:bg-teal-600 transition-all"
                   >
                     Donate
                   </Link>
@@ -572,13 +572,13 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             <div className="lg:col-span-5 space-y-6">
-              <h2 className="text-2xl sm:text-3xl font-black text-gray-900">Why You Can Trust HelpBank</h2>
+              <h2 className="text-2xl sm:text-3xl font-black text-gray-900">Why You Can Trust Mahananda Foundation</h2>
               <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
                 {cmsHomepage.aboutSummary}
               </p>
               <div className="space-y-4 pt-2">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600 shrink-0">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-100 text-teal-600 shrink-0">
                     <ShieldCheck className="h-5 w-5" />
                   </div>
                   <div>
@@ -587,7 +587,7 @@ export default function Home() {
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600 shrink-0">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-100 text-teal-600 shrink-0">
                     <Users className="h-5 w-5" />
                   </div>
                   <div>

@@ -167,7 +167,7 @@ function CampaignsListContent() {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       {/* Back button */}
       <div className="mb-6">
-        <Link href="/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-500 hover:text-emerald-500 transition-colors">
+        <Link href="/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-500 hover:text-teal-500 transition-colors">
           <ArrowLeft className="h-4 w-4" />
           Back to Home
         </Link>
@@ -185,7 +185,7 @@ function CampaignsListContent() {
       <div className="flex flex-col gap-6 mb-12">
         {/* Search Input */}
         <div className="flex flex-col md:flex-row gap-4 items-center">
-          <div className="relative w-full md:max-w-md flex items-center bg-white border border-gray-200 rounded-2xl px-4 py-3 shadow-sm focus-within:ring-2 focus-within:ring-emerald-500/20 focus-within:border-emerald-500 transition-all duration-200">
+          <div className="relative w-full md:max-w-md flex items-center bg-white border border-gray-200 rounded-2xl px-4 py-3 shadow-sm focus-within:ring-2 focus-within:ring-teal-500/20 focus-within:border-teal-500 transition-all duration-200">
             <Search className="h-5 w-5 text-gray-400 mr-2 shrink-0" />
             <input
               type="text"
@@ -196,7 +196,7 @@ function CampaignsListContent() {
             />
           </div>
           <div className="flex items-center gap-2 text-sm text-gray-400 font-medium">
-            <SlidersHorizontal className="h-4 w-4 text-emerald-500" />
+            <SlidersHorizontal className="h-4 w-4 text-teal-500" />
             <span>Showing {filteredCampaigns.length} campaigns</span>
           </div>
         </div>
@@ -209,7 +209,7 @@ function CampaignsListContent() {
               onClick={() => handleCategorySelect(cat)}
               className={`px-5 py-2.5 rounded-full text-xs font-bold border transition-all duration-200 shrink-0 ${
                 selectedCategory === cat
-                  ? 'bg-emerald-500 text-white border-emerald-500 shadow-md shadow-emerald-500/10'
+                  ? 'bg-teal-500 text-white border-teal-500 shadow-md shadow-teal-500/10'
                   : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50 hover:border-gray-300'
               }`}
             >
@@ -234,7 +234,7 @@ function CampaignsListContent() {
         </div>
       ) : filteredCampaigns.length === 0 ? (
         <div className="text-center py-20 bg-gray-50 border border-dashed border-gray-200 rounded-3xl space-y-4">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-500">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-teal-50 text-teal-500">
             <Heart className="h-8 w-8" />
           </div>
           <h3 className="text-lg font-bold text-gray-900">No campaigns found</h3>
@@ -243,7 +243,7 @@ function CampaignsListContent() {
           </p>
           <button
             onClick={() => { setSelectedCategory('All'); setSearchQuery(''); router.push('/campaigns'); }}
-            className="rounded-xl bg-emerald-500 px-5 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-emerald-600 transition-all"
+            className="rounded-xl bg-teal-500 px-5 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-teal-600 transition-all"
           >
             Clear Filters
           </button>
@@ -263,14 +263,14 @@ function CampaignsListContent() {
                   alt={camp.name}
                   className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute top-4 left-4 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-bold text-emerald-600 shadow-sm border border-gray-100/50">
+                <div className="absolute top-4 left-4 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-bold text-teal-600 shadow-sm border border-gray-100/50">
                   {camp.category}
                 </div>
               </div>
 
               {/* Info Content */}
               <div className="p-6 flex-grow flex flex-col space-y-4">
-                <h3 className="text-lg font-bold text-gray-900 line-clamp-1 leading-snug group-hover:text-emerald-600 transition-colors">
+                <h3 className="text-lg font-bold text-gray-900 line-clamp-1 leading-snug group-hover:text-teal-600 transition-colors">
                   {camp.name}
                 </h3>
                 <p className="text-sm text-gray-500 line-clamp-2 leading-relaxed flex-grow">
@@ -281,11 +281,11 @@ function CampaignsListContent() {
                 <div className="space-y-1.5 pt-2">
                   <div className="flex justify-between text-xs">
                     <span className="font-bold text-gray-900">₹{camp.raisedAmount.toLocaleString('en-IN')} <span className="font-normal text-gray-400">raised</span></span>
-                    <span className="font-bold text-emerald-600">{camp.progress}%</span>
+                    <span className="font-bold text-teal-600">{camp.progress}%</span>
                   </div>
                   <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
                     <div 
-                      className="h-full bg-emerald-500 rounded-full transition-all duration-300" 
+                      className="h-full bg-teal-500 rounded-full transition-all duration-300" 
                       style={{ width: `${camp.progress}%` }}
                     />
                   </div>
@@ -300,7 +300,7 @@ function CampaignsListContent() {
               <div className="px-6 pb-6 pt-0 grid grid-cols-2 gap-4">
                 <Link
                   href={`/donate/${camp.slug}`}
-                  className="inline-flex items-center justify-center rounded-xl bg-emerald-500 py-2.5 text-center text-xs font-bold text-white shadow-sm hover:bg-emerald-600 transition-all"
+                  className="inline-flex items-center justify-center rounded-xl bg-teal-500 py-2.5 text-center text-xs font-bold text-white shadow-sm hover:bg-teal-600 transition-all"
                 >
                   Donate
                 </Link>
@@ -323,7 +323,7 @@ export default function Campaigns() {
   return (
     <Suspense fallback={
       <div className="text-center py-20">
-        <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-emerald-500 mx-auto"></div>
+        <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-teal-500 mx-auto"></div>
         <p className="text-sm text-gray-500 mt-4">Loading campaigns...</p>
       </div>
     }>

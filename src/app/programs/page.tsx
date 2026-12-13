@@ -125,7 +125,7 @@ const PROGRAMS: Program[] = [
     ],
     process: [
       'Submit a simple shop-ownership proof photo and local recommendation letter.',
-      'On-site verification check by HelpBank local volunteer teams.',
+      'On-site verification check by Mahananda Foundation local volunteer teams.',
       'Disbursement of inventory kit directly from wholesale merchants.'
     ]
   },
@@ -206,7 +206,7 @@ const PROGRAMS: Program[] = [
     ],
     process: [
       'Nomination by local residents, volunteers, or ward councilors.',
-      'Home verification visit by HelpBank welfare officer.',
+      'Home verification visit by Mahananda Foundation welfare officer.',
       'Onboarding on monthly ration distribution cycles.'
     ]
   },
@@ -283,7 +283,7 @@ const PROGRAMS: Program[] = [
     benefits: [
       '100% tuition sponsorship directly disbursed to school.',
       'Annual stationery package (school bag, books, writing set).',
-      'Free access to local HelpBank digital learning computer lab.'
+      'Free access to local Mahananda Foundation digital learning computer lab.'
     ],
     process: [
       'School recommendation letter and fee structure submission.',
@@ -299,9 +299,9 @@ export default function Programs() {
   return (
     <div className="w-full pb-20 bg-slate-50/50">
       {/* Header Banner */}
-      <section className="bg-emerald-500/5 py-20 border-b border-emerald-500/10">
+      <section className="bg-teal-500/5 py-20 border-b border-teal-500/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-100 px-3.5 py-1 text-xs font-bold text-emerald-600">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-100 px-3.5 py-1 text-xs font-bold text-teal-600">
             <HeartHandshake className="h-4 w-4" />
             Active Social Initiatives
           </span>
@@ -323,14 +323,14 @@ export default function Programs() {
                 className="group bg-white border border-gray-100 rounded-3xl p-6 shadow-sm hover:shadow-xl hover:border-gray-200/60 transition-all duration-300 flex flex-col justify-between"
               >
                 <div className="space-y-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-500 group-hover:scale-105 transition-transform duration-200">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-50 text-teal-500 group-hover:scale-105 transition-transform duration-200">
                     <Icon className="h-6 w-6" />
                   </div>
                   <div className="space-y-1.5">
-                    <h3 className="text-base font-bold text-gray-900 leading-snug group-hover:text-emerald-500 transition-colors">
+                    <h3 className="text-base font-bold text-gray-900 leading-snug group-hover:text-teal-500 transition-colors">
                       {prog.title}
                     </h3>
-                    <p className="text-xs text-emerald-600 font-bold tracking-tight">
+                    <p className="text-xs text-teal-600 font-bold tracking-tight">
                       {prog.tagline}
                     </p>
                   </div>
@@ -342,7 +342,7 @@ export default function Programs() {
                 <div className="pt-6">
                   <button
                     onClick={() => setSelectedProgram(prog)}
-                    className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-gray-100 bg-gray-50 py-2.5 text-center text-xs font-bold text-gray-700 hover:bg-emerald-500 hover:text-white hover:border-emerald-500 transition-all"
+                    className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-gray-100 bg-gray-50 py-2.5 text-center text-xs font-bold text-gray-700 hover:bg-teal-500 hover:text-white hover:border-teal-500 transition-all"
                   >
                     Read Program Blueprint
                     <ChevronRight className="h-4 w-4" />
@@ -368,11 +368,11 @@ export default function Programs() {
 
             {/* Header info */}
             <div className="flex items-start gap-4 pr-8">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-500 shrink-0">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-50 text-teal-500 shrink-0">
                 <selectedProgram.icon className="h-6 w-6" />
               </div>
               <div>
-                <span className="text-[10px] uppercase font-bold text-emerald-500 tracking-wider">Mahandana Foundation Blueprint</span>
+                <span className="text-[10px] uppercase font-bold text-teal-500 tracking-wider">Mahandana Foundation Blueprint</span>
                 <h2 className="text-lg sm:text-xl font-bold text-gray-900 leading-tight">{selectedProgram.title}</h2>
                 <p className="text-xs text-gray-400 mt-0.5">{selectedProgram.tagline}</p>
               </div>
@@ -393,7 +393,7 @@ export default function Programs() {
                 <ul className="space-y-1.5">
                   {selectedProgram.objectives.map((obj, idx) => (
                     <li key={idx} className="flex items-start gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="h-4 w-4 text-teal-500 shrink-0 mt-0.5" />
                       <span>{obj}</span>
                     </li>
                   ))}
@@ -406,7 +406,7 @@ export default function Programs() {
                 <ul className="space-y-1.5">
                   {selectedProgram.eligibility.map((el, idx) => (
                     <li key={idx} className="flex items-start gap-2">
-                      <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0 mt-2" />
+                      <div className="h-1.5 w-1.5 rounded-full bg-teal-500 shrink-0 mt-2" />
                       <span>{el}</span>
                     </li>
                   ))}
@@ -419,7 +419,7 @@ export default function Programs() {
                 <ul className="space-y-1.5">
                   {selectedProgram.benefits.map((ben, idx) => (
                     <li key={idx} className="flex items-start gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="h-4 w-4 text-teal-500 shrink-0 mt-0.5" />
                       <span>{ben}</span>
                     </li>
                   ))}
@@ -432,7 +432,7 @@ export default function Programs() {
                 <ol className="space-y-2 list-decimal list-inside pl-1">
                   {selectedProgram.process.map((step, idx) => (
                     <span key={idx} className="block text-gray-600 pl-4 relative">
-                      <span className="absolute left-0 top-0 font-bold text-emerald-500">{idx+1}.</span>
+                      <span className="absolute left-0 top-0 font-bold text-teal-500">{idx+1}.</span>
                       {step}
                     </span>
                   ))}
@@ -453,7 +453,7 @@ export default function Programs() {
               <Link
                 href="/donate/general"
                 onClick={() => setSelectedProgram(null)}
-                className="flex-grow inline-flex items-center justify-center rounded-xl bg-emerald-500 py-3 text-center text-xs font-bold text-white shadow-md hover:bg-emerald-600 transition-all"
+                className="flex-grow inline-flex items-center justify-center rounded-xl bg-teal-500 py-3 text-center text-xs font-bold text-white shadow-md hover:bg-teal-600 transition-all"
               >
                 Sponsor this Program
               </Link>

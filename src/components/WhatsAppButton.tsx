@@ -7,10 +7,10 @@ const WHATSAPP_NUMBER = '919823716001';
 const FORMATTED_PHONE = '+91 98237 16001';
 
 const QUICK_MESSAGES = [
-  { label: '🏥 Medical / Emergency Help', text: 'Hello HelpBank, I need urgent medical or emergency assistance.' },
+  { label: '🏥 Medical / Emergency Help', text: 'Hello Mahananda Foundation, I need urgent medical or emergency assistance.' },
   { label: '💝 Help with Donation / 80G', text: 'Hello, I want to donate or have questions regarding 80G tax receipt.' },
-  { label: '📋 Start a Campaign', text: 'Hello HelpBank Team, I want to create a fundraising campaign for someone in need.' },
-  { label: '🤝 CSR & Corporate Partnership', text: 'Hello, I want to discuss a CSR or organizational partnership with HelpBank.' },
+  { label: '📋 Start a Campaign', text: 'Hello Mahananda Foundation Team, I want to create a fundraising campaign for someone in need.' },
+  { label: '🤝 CSR & Corporate Partnership', text: 'Hello, I want to discuss a CSR or organizational partnership with Mahananda Foundation.' },
 ];
 
 export default function WhatsAppButton() {
@@ -54,7 +54,7 @@ export default function WhatsAppButton() {
   }, []);
 
   const openWhatsApp = (msg?: string) => {
-    const messageToSend = msg || customMessage.trim() || 'Hello HelpBank Team, I would like to get more information.';
+    const messageToSend = msg || customMessage.trim() || 'Hello Mahananda Foundation Team, I would like to get more information.';
     const encoded = encodeURIComponent(messageToSend);
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
     window.open(url, '_blank', 'noopener,noreferrer');
@@ -71,22 +71,22 @@ export default function WhatsAppButton() {
           style={{ maxHeight: 'calc(100vh - 120px)' }}
         >
           {/* Header */}
-          <div className="bg-gradient-to-r from-emerald-600 to-teal-700 p-4 text-white flex items-center justify-between shadow-md">
+          <div className="bg-gradient-to-r from-teal-600 to-teal-700 p-4 text-white flex items-center justify-between shadow-md">
             <div className="flex items-center gap-3">
               <div className="relative">
                 <div className="h-10 w-10 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white font-bold text-lg shadow-inner">
                   HB
                 </div>
                 {/* Active indicator dot */}
-                <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-emerald-400 border-2 border-emerald-700 animate-pulse" />
+                <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-teal-400 border-2 border-teal-700 animate-pulse" />
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <h3 className="font-bold text-sm tracking-tight">HelpBank Support</h3>
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-300" />
+                  <h3 className="font-bold text-sm tracking-tight">Mahananda Foundation Support</h3>
+                  <CheckCircle2 className="h-3.5 w-3.5 text-teal-300" />
                 </div>
-                <p className="text-[11px] text-emerald-100 flex items-center gap-1 font-medium">
-                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-300 animate-ping" />
+                <p className="text-[11px] text-teal-100 flex items-center gap-1 font-medium">
+                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-teal-300 animate-ping" />
                   Online • Typically replies in 5 mins
                 </p>
               </div>
@@ -102,22 +102,22 @@ export default function WhatsAppButton() {
           </div>
 
           {/* Chat Body */}
-          <div className="p-4 bg-gradient-to-b from-emerald-50/40 via-white to-gray-50/50 space-y-3.5 overflow-y-auto max-h-[360px]">
+          <div className="p-4 bg-gradient-to-b from-teal-50/40 via-white to-gray-50/50 space-y-3.5 overflow-y-auto max-h-[360px]">
             {/* System welcome bubble */}
-            <div className="rounded-2xl rounded-tl-sm bg-white p-3.5 shadow-sm border border-emerald-100/70 text-xs text-gray-700 space-y-2">
-              <div className="flex items-center gap-1.5 font-bold text-emerald-800 text-[11px] uppercase tracking-wider">
-                <Sparkles className="h-3 w-3 text-emerald-600" />
-                <span>HelpBank Official NGO Desk</span>
+            <div className="rounded-2xl rounded-tl-sm bg-white p-3.5 shadow-sm border border-teal-100/70 text-xs text-gray-700 space-y-2">
+              <div className="flex items-center gap-1.5 font-bold text-teal-800 text-[11px] uppercase tracking-wider">
+                <Sparkles className="h-3 w-3 text-teal-600" />
+                <span>Mahananda Foundation Official NGO Desk</span>
               </div>
               <p className="leading-relaxed">
-                Namaste! 🙏 Welcome to HelpBank.
+                Namaste! 🙏 Welcome to Mahananda Foundation.
               </p>
               <p className="leading-relaxed text-gray-600">
                 How can we assist you today? Click an option below or type a message to start chatting directly on WhatsApp with our support desk.
               </p>
               <div className="pt-1 flex items-center justify-between text-[10px] text-gray-400 border-t border-gray-100">
                 <span className="flex items-center gap-1">
-                  <Phone className="h-3 w-3 text-emerald-600" />
+                  <Phone className="h-3 w-3 text-teal-600" />
                   {FORMATTED_PHONE}
                 </span>
                 <span>Verified</span>
@@ -134,12 +134,12 @@ export default function WhatsAppButton() {
                   <button
                     key={idx}
                     onClick={() => openWhatsApp(item.text)}
-                    className="text-left text-xs bg-white hover:bg-emerald-50 hover:border-emerald-300 border border-gray-200/80 rounded-xl px-3 py-2 text-gray-700 transition-all flex items-center justify-between group shadow-2xs hover:shadow-sm"
+                    className="text-left text-xs bg-white hover:bg-teal-50 hover:border-teal-300 border border-gray-200/80 rounded-xl px-3 py-2 text-gray-700 transition-all flex items-center justify-between group shadow-2xs hover:shadow-sm"
                   >
-                    <span className="font-medium text-gray-800 group-hover:text-emerald-800">
+                    <span className="font-medium text-gray-800 group-hover:text-teal-800">
                       {item.label}
                     </span>
-                    <ChevronRight className="h-3.5 w-3.5 text-gray-400 group-hover:text-emerald-600 group-hover:translate-x-0.5 transition-all shrink-0 ml-2" />
+                    <ChevronRight className="h-3.5 w-3.5 text-gray-400 group-hover:text-teal-600 group-hover:translate-x-0.5 transition-all shrink-0 ml-2" />
                   </button>
                 ))}
               </div>
@@ -159,11 +159,11 @@ export default function WhatsAppButton() {
                     openWhatsApp();
                   }
                 }}
-                className="flex-grow rounded-xl bg-gray-50 border border-gray-200 px-3 py-2 text-xs text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition-all"
+                className="flex-grow rounded-xl bg-gray-50 border border-gray-200 px-3 py-2 text-xs text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-500 transition-all"
               />
               <button
                 onClick={() => openWhatsApp()}
-                className="h-9 w-9 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shrink-0 shadow-sm transition-transform active:scale-95"
+                className="h-9 w-9 rounded-xl bg-teal-600 hover:bg-teal-700 text-white flex items-center justify-center shrink-0 shadow-sm transition-transform active:scale-95"
                 title="Send via WhatsApp"
                 aria-label="Send WhatsApp message"
               >
@@ -189,17 +189,17 @@ export default function WhatsAppButton() {
         {!isOpen && showTeaser && (
           <div className="hidden sm:flex items-center gap-2 bg-white border border-gray-100 shadow-xl rounded-full pl-3 pr-2 py-1.5 text-xs animate-in fade-in slide-in-from-right-4 duration-300">
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-500"></span>
             </span>
             <button
               onClick={() => {
                 setIsOpen(true);
                 setShowTeaser(false);
               }}
-              className="font-medium text-gray-800 hover:text-emerald-700 transition-colors"
+              className="font-medium text-gray-800 hover:text-teal-700 transition-colors"
             >
-              Need help? <span className="font-bold text-emerald-700">Chat on WhatsApp</span>
+              Need help? <span className="font-bold text-teal-700">Chat on WhatsApp</span>
             </button>
             <button
               onClick={() => setShowTeaser(false)}
@@ -220,7 +220,7 @@ export default function WhatsAppButton() {
           className={`group relative flex h-14 w-14 items-center justify-center rounded-full shadow-2xl transition-all duration-300 active:scale-95 ${
             isOpen
               ? 'bg-gray-800 text-white rotate-90 hover:bg-gray-900'
-              : 'bg-[#25D366] hover:bg-[#20ba5a] text-white hover:scale-105 shadow-emerald-500/40'
+              : 'bg-[#25D366] hover:bg-[#20ba5a] text-white hover:scale-105 shadow-teal-500/40'
           }`}
           aria-label={isOpen ? 'Close WhatsApp chat' : 'Open WhatsApp chat'}
           title="Chat on WhatsApp (+91 98237 16001)"
@@ -237,8 +237,8 @@ export default function WhatsAppButton() {
               <WhatsAppSvg className="h-7 w-7 fill-white transition-transform group-hover:scale-110" />
               {/* Green online badge */}
               <span className="absolute top-0 right-0 flex h-3.5 w-3.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75" />
-                <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-400 border-2 border-white" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-300 opacity-75" />
+                <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-teal-400 border-2 border-white" />
               </span>
             </>
           )}

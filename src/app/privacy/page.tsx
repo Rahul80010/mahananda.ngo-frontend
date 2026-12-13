@@ -7,7 +7,7 @@ export default function Privacy() {
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8 flex-grow space-y-8">
       {/* Back link */}
       <div>
-        <Link href="/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-500 hover:text-emerald-500 transition-colors">
+        <Link href="/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-500 hover:text-teal-500 transition-colors">
           <ArrowLeft className="h-4 w-4" />
           Back to Home
         </Link>
@@ -15,7 +15,7 @@ export default function Privacy() {
 
       <div className="space-y-6">
         <h1 className="text-3xl font-black text-gray-900 tracking-tight flex items-center gap-2">
-          <ShieldCheck className="h-7 w-7 text-emerald-500" />
+          <ShieldCheck className="h-7 w-7 text-teal-500" />
           Privacy Policy
         </h1>
         <p className="text-xs text-gray-400">Last updated: June 2026</p>
@@ -40,14 +40,14 @@ export default function Privacy() {
           <section className="space-y-3">
             <h3 className="text-sm sm:text-base font-bold text-gray-900">3. Payment Security</h3>
             <p>
-              We prioritize the safety of your financial data. All card details and banking requests are handled directly by Cashfree (our PCI-DSS compliant payment gateway). HelpBank does not store or process card numbers, banking credentials, or CVVs on its servers.
+              We prioritize the safety of your financial data. All card details and banking requests are handled directly by Cashfree (our PCI-DSS compliant payment gateway). Mahananda Foundation does not store or process card numbers, banking credentials, or CVVs on its servers.
             </p>
           </section>
 
           <section className="space-y-3">
             <h3 className="text-sm sm:text-base font-bold text-gray-900">4. Contact Information</h3>
             <p>
-              For any questions regarding your data privacy, account logs, or request for data deletion, please reach out to us at support@helpbank.in.
+              For any questions regarding your data privacy, account logs, or request for data deletion, please reach out to us at support@mahanandafoundation.org.
             </p>
           </section>
         </div>

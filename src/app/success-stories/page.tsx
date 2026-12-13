@@ -56,9 +56,9 @@ export default function SuccessStories() {
   return (
     <div className="w-full pb-20 bg-slate-50/50">
       {/* Header Banner */}
-      <section className="bg-emerald-500/5 py-20 border-b border-emerald-500/10">
+      <section className="bg-teal-500/5 py-20 border-b border-teal-500/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-100 px-3.5 py-1 text-xs font-bold text-emerald-600">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-100 px-3.5 py-1 text-xs font-bold text-teal-600">
             <Trophy className="h-4 w-4" />
             Impact Stories
           </span>
@@ -86,14 +86,14 @@ export default function SuccessStories() {
                     alt={story.name}
                     className="h-full w-full object-cover"
                   />
-                  <div className="absolute top-4 left-4 rounded-lg bg-emerald-500 px-2.5 py-1 text-[10px] font-bold text-white shadow-sm">
+                  <div className="absolute top-4 left-4 rounded-lg bg-teal-500 px-2.5 py-1 text-[10px] font-bold text-white shadow-sm">
                     {story.category}
                   </div>
                 </div>
                 {/* Metric badge */}
-                <div className="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 flex items-center justify-between text-xs">
+                <div className="bg-teal-50 border border-teal-100 rounded-2xl p-4 flex items-center justify-between text-xs">
                   <span className="font-bold text-gray-600">{story.metrics.label}:</span>
-                  <span className="font-black text-emerald-600 text-sm">{story.metrics.value}</span>
+                  <span className="font-black text-teal-600 text-sm">{story.metrics.value}</span>
                 </div>
               </div>
 
@@ -101,7 +101,7 @@ export default function SuccessStories() {
               <div className="lg:col-span-7 space-y-6">
                 <div className="space-y-1.5">
                   <h2 className="text-xl font-bold text-gray-900">{story.name}</h2>
-                  <p className="text-xs text-emerald-600 font-bold uppercase tracking-wide">{story.tagline}</p>
+                  <p className="text-xs text-teal-600 font-bold uppercase tracking-wide">{story.tagline}</p>
                 </div>
 
                 {/* Before / After box */}
@@ -113,7 +113,7 @@ export default function SuccessStories() {
                     <p className="text-gray-500">{story.before}</p>
                   </div>
                   <div className="space-y-2">
-                    <span className="inline-flex rounded bg-emerald-50 text-emerald-600 font-bold px-1.5 py-0.5 text-[9px] uppercase tracking-wide border border-emerald-100">
+                    <span className="inline-flex rounded bg-teal-50 text-teal-600 font-bold px-1.5 py-0.5 text-[9px] uppercase tracking-wide border border-teal-100">
                       After Recovery
                     </span>
                     <p className="text-gray-500">{story.after}</p>
@@ -140,7 +140,7 @@ export default function SuccessStories() {
         <div className="flex justify-center gap-4">
           <Link
             href="/donate/general"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-6 py-3 text-xs font-bold text-white shadow-md hover:bg-emerald-600 transition-all"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-teal-500 px-6 py-3 text-xs font-bold text-white shadow-md hover:bg-teal-600 transition-all"
           >
             Sponsor a Family
             <ArrowUpRight className="h-4 w-4" />

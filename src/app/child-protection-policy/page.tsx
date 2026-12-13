@@ -8,7 +8,7 @@ export default function ChildProtectionPolicy() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8 space-y-8 bg-white border border-gray-100 rounded-3xl my-10 shadow-sm leading-relaxed text-sm text-gray-600">
       <div className="text-center space-y-2 border-b border-gray-100 pb-6">
-        <span className="inline-flex items-center gap-1 text-[10px] uppercase font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100">
+        <span className="inline-flex items-center gap-1 text-[10px] uppercase font-bold text-teal-600 bg-teal-50 px-2 py-0.5 rounded border border-teal-100">
           <ShieldCheck className="h-3 w-3" />
           Safety & Ethics Code
         </span>
@@ -38,14 +38,14 @@ export default function ChildProtectionPolicy() {
       <div className="space-y-4">
         <h3 className="font-bold text-gray-900">3. Field Volunteer Audits</h3>
         <p>
-          All HelpBank block managers, field volunteers, and study center tutors undergo mandatory background screening checks. We strictly restrict unaccompanied adults from visiting children in study centers without the presence of parent committees or government school teachers.
+          All Mahananda Foundation block managers, field volunteers, and study center tutors undergo mandatory background screening checks. We strictly restrict unaccompanied adults from visiting children in study centers without the presence of parent committees or government school teachers.
         </p>
       </div>
 
       <div className="space-y-4">
         <h3 className="font-bold text-gray-900">4. Reporting Violations</h3>
         <p>
-          If you observe any volunteer, trustee, or partner breaching child safety rules or exploiting resources, please email our Child Safeguarding Lead at **support@helpbank.in** immediately. All complaints are treated with absolute confidentiality.
+          If you observe any volunteer, trustee, or partner breaching child safety rules or exploiting resources, please email our Child Safeguarding Lead at **support@mahanandafoundation.org** immediately. All complaints are treated with absolute confidentiality.
         </p>
       </div>
 
@@ -53,9 +53,9 @@ export default function ChildProtectionPolicy() {
 
       <div className="flex justify-between items-center text-xs text-gray-400">
         <span>Last Updated: July 2026</span>
-        <Link href="/" className="font-bold text-emerald-600 hover:underline flex items-center gap-1">
+        <Link href="/" className="font-bold text-teal-600 hover:underline flex items-center gap-1">
           <HeartHandshake className="h-4 w-4" />
-          Back to HelpBank
+          Back to Mahananda Foundation
         </Link>
       </div>
     </div>

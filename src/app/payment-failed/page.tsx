@@ -34,7 +34,7 @@ export default function PaymentFailed() {
         <div className="flex flex-col gap-3 pt-2">
           <Link
             href="/campaigns"
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500 py-3 text-sm font-semibold text-white shadow-md hover:bg-emerald-600 transition-all"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-teal-500 py-3 text-sm font-semibold text-white shadow-md hover:bg-teal-600 transition-all"
           >
             <ArrowLeft className="h-4 w-4" />
             Try Again
@@ -44,7 +44,7 @@ export default function PaymentFailed() {
             href="/contact"
             className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-gray-100 bg-white py-3 text-sm font-semibold text-gray-700 shadow-sm hover:bg-gray-50 transition-all"
           >
-            <LifeBuoy className="h-4 w-4 text-emerald-500" />
+            <LifeBuoy className="h-4 w-4 text-teal-500" />
             Contact Support
           </Link>
         </div>

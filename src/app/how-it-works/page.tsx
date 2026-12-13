@@ -23,7 +23,7 @@ export default function HowItWorks() {
     {
       num: '02',
       title: 'Verification Process',
-      desc: 'HelpBank block validation officers verify all details on-site. We directly contact hospitals, local village bodies, or credit offices to certify documents.',
+      desc: 'Mahananda Foundation block validation officers verify all details on-site. We directly contact hospitals, local village bodies, or credit offices to certify documents.',
       icon: ClipboardCheck,
       bullets: [
         'Validate bank accounts and KYC credentials.',
@@ -69,13 +69,13 @@ export default function HowItWorks() {
   return (
     <div className="w-full pb-20 bg-slate-50/50">
       {/* Header Banner */}
-      <section className="bg-emerald-500/5 py-20 border-b border-emerald-500/10">
+      <section className="bg-teal-500/5 py-20 border-b border-teal-500/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-100 px-3.5 py-1 text-xs font-bold text-emerald-600">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-100 px-3.5 py-1 text-xs font-bold text-teal-600">
             <HeartHandshake className="h-4 w-4" />
             Welfare Lifecycle
           </span>
-          <h1 className="text-3xl sm:text-5xl font-black text-gray-900 tracking-tight">How HelpBank Works</h1>
+          <h1 className="text-3xl sm:text-5xl font-black text-gray-900 tracking-tight">How Mahananda Foundation Works</h1>
           <p className="text-sm sm:text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
             Our systematic, transparent 5-step framework ensures that every donation and CSR fund reaches verified distressed families, leading to permanent social rehabilitation.
           </p>
@@ -84,21 +84,21 @@ export default function HowItWorks() {
 
       {/* Steps Timeline Section */}
       <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8 space-y-12">
-        <div className="relative border-l border-emerald-150 ml-4 sm:ml-8 space-y-16">
+        <div className="relative border-l border-teal-150 ml-4 sm:ml-8 space-y-16">
           {steps.map((step) => {
             const Icon = step.icon;
             return (
               <div key={step.num} className="relative pl-10 sm:pl-16 group">
                 
                 {/* Timeline dot step circle */}
-                <div className="absolute -left-5 top-0 flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500 text-white font-black text-xs border-4 border-slate-50 shadow-md group-hover:scale-105 transition-transform duration-250">
+                <div className="absolute -left-5 top-0 flex h-10 w-10 items-center justify-center rounded-full bg-teal-500 text-white font-black text-xs border-4 border-slate-50 shadow-md group-hover:scale-105 transition-transform duration-250">
                   {step.num}
                 </div>
 
                 {/* Content Card */}
                 <div className="bg-white border border-gray-100 rounded-3xl p-6 sm:p-8 shadow-sm space-y-4 hover:shadow-md transition-shadow">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-500 shrink-0">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-500 shrink-0">
                       <Icon className="h-5 w-5" />
                     </div>
                     <h3 className="text-base sm:text-lg font-bold text-gray-900">{step.title}</h3>
@@ -114,7 +114,7 @@ export default function HowItWorks() {
                   <ul className="space-y-2 text-xs">
                     {step.bullets.map((bullet, idx) => (
                       <li key={idx} className="flex items-start gap-2 text-gray-400 font-medium">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="h-4 w-4 text-teal-500 shrink-0 mt-0.5" />
                         <span className="text-gray-500">{bullet}</span>
                       </li>
                     ))}
@@ -136,7 +136,7 @@ export default function HowItWorks() {
         <div className="flex flex-col sm:flex-row justify-center gap-4">
           <Link
             href="/donate/general"
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500 px-6 py-3 text-xs font-bold text-white shadow-md hover:bg-emerald-600 transition-all"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-teal-500 px-6 py-3 text-xs font-bold text-white shadow-md hover:bg-teal-600 transition-all"
           >
             Become a Donor
             <ArrowRight className="h-4 w-4" />

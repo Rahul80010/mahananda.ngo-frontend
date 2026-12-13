@@ -158,13 +158,13 @@ export default function ApplyForHelpPage() {
   if (submittedData) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8 flex-grow">
-        <div className="bg-white border border-emerald-100 rounded-3xl p-8 sm:p-12 shadow-xl shadow-emerald-500/5 text-center space-y-6">
-          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-emerald-50 text-emerald-500 border border-emerald-200">
+        <div className="bg-white border border-teal-100 rounded-3xl p-8 sm:p-12 shadow-xl shadow-teal-500/5 text-center space-y-6">
+          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-teal-50 text-teal-500 border border-teal-200">
             <CheckCircle2 className="h-10 w-10" />
           </div>
 
           <div className="space-y-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-100 px-3 py-1 text-xs font-bold text-teal-800">
               <Sparkles className="h-3.5 w-3.5" />
               Application Received Successfully
             </span>
@@ -172,7 +172,7 @@ export default function ApplyForHelpPage() {
               Your Application Has Been Submitted!
             </h1>
             <p className="text-sm text-gray-600 max-w-lg mx-auto leading-relaxed">
-              Thank you for reaching out to HelpBank. Your request has been forwarded to our verification officers for review.
+              Thank you for reaching out to Mahananda Foundation. Your request has been forwarded to our verification officers for review.
             </p>
           </div>
 
@@ -187,7 +187,7 @@ export default function ApplyForHelpPage() {
             </div>
             <div className="flex justify-between">
               <span className="text-gray-400">Category:</span>
-              <span className="font-semibold text-emerald-600">{category}</span>
+              <span className="font-semibold text-teal-600">{category}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-gray-400">Requested Amount:</span>
@@ -204,17 +204,17 @@ export default function ApplyForHelpPage() {
           <div className="border-t border-gray-100 pt-6 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
               <div className="bg-gray-50 rounded-2xl p-4 border border-gray-100">
-                <ShieldCheck className="h-5 w-5 text-emerald-500 mb-2" />
+                <ShieldCheck className="h-5 w-5 text-teal-500 mb-2" />
                 <h4 className="text-xs font-bold text-gray-900">1. Verification</h4>
                 <p className="text-[11px] text-gray-500 mt-1">Our review board verifies the uploaded bills and estimates within 24-48 hours.</p>
               </div>
               <div className="bg-gray-50 rounded-2xl p-4 border border-gray-100">
-                <Phone className="h-5 w-5 text-emerald-500 mb-2" />
+                <Phone className="h-5 w-5 text-teal-500 mb-2" />
                 <h4 className="text-xs font-bold text-gray-900">2. Phone Interview</h4>
                 <p className="text-[11px] text-gray-500 mt-1">A verification coordinator will connect with you via phone or WhatsApp.</p>
               </div>
               <div className="bg-gray-50 rounded-2xl p-4 border border-gray-100">
-                <Building className="h-5 w-5 text-emerald-500 mb-2" />
+                <Building className="h-5 w-5 text-teal-500 mb-2" />
                 <h4 className="text-xs font-bold text-gray-900">3. Campaign Launch</h4>
                 <p className="text-[11px] text-gray-500 mt-1">Once verified, a dedicated fundraising campaign is published for public donations.</p>
               </div>
@@ -223,7 +223,7 @@ export default function ApplyForHelpPage() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
               <Link
                 href="/"
-                className="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-emerald-500 px-6 py-3 text-xs font-bold text-white shadow-md hover:bg-emerald-600 transition-all"
+                className="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-teal-500 px-6 py-3 text-xs font-bold text-white shadow-md hover:bg-teal-600 transition-all"
               >
                 Go to Homepage
               </Link>
@@ -246,7 +246,7 @@ export default function ApplyForHelpPage() {
       <div className="mb-6">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-emerald-600 transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-teal-600 transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Home
@@ -254,30 +254,30 @@ export default function ApplyForHelpPage() {
       </div>
 
       {/* Banner / Title Header */}
-      <div className="bg-gradient-to-br from-emerald-50 via-teal-50/40 to-white border border-emerald-100 rounded-3xl p-6 sm:p-10 mb-8 shadow-sm">
+      <div className="bg-gradient-to-br from-teal-50 via-teal-50/40 to-white border border-teal-100 rounded-3xl p-6 sm:p-10 mb-8 shadow-sm">
         <div className="max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100/80 px-3 py-1 text-xs font-bold text-emerald-800">
-            <HeartHandshake className="h-4 w-4 text-emerald-600" />
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-teal-100/80 px-3 py-1 text-xs font-bold text-teal-800">
+            <HeartHandshake className="h-4 w-4 text-teal-600" />
             100% Free Beneficiary Registration
           </div>
           <h1 className="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight leading-tight">
             Apply for Financial Assistance
           </h1>
           <p className="text-sm text-gray-600 leading-relaxed pt-1">
-            If you, a family member, or someone in your community is facing critical medical expenses, urgent tuition requirements, or an emergency crisis, please submit your request below. HelpBank validates documents and launches verified fundraising campaigns.
+            If you, a family member, or someone in your community is facing critical medical expenses, urgent tuition requirements, or an emergency crisis, please submit your request below. Mahananda Foundation validates documents and launches verified fundraising campaigns.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
             <div className="flex items-center gap-2.5 text-xs font-semibold text-gray-700">
-              <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
+              <ShieldCheck className="h-4 w-4 text-teal-600 shrink-0" />
               <span>Zero Platform Fee for Patients</span>
             </div>
             <div className="flex items-center gap-2.5 text-xs font-semibold text-gray-700">
-              <Clock className="h-4 w-4 text-emerald-600 shrink-0" />
+              <Clock className="h-4 w-4 text-teal-600 shrink-0" />
               <span>Review within 24-48 Hours</span>
             </div>
             <div className="flex items-center gap-2.5 text-xs font-semibold text-gray-700">
-              <Building className="h-4 w-4 text-emerald-600 shrink-0" />
+              <Building className="h-4 w-4 text-teal-600 shrink-0" />
               <span>Direct Hospital / Institution Payout</span>
             </div>
           </div>
@@ -297,7 +297,7 @@ export default function ApplyForHelpPage() {
         <div className="space-y-4">
           <div className="border-b border-gray-100 pb-3">
             <h2 className="text-base font-bold text-gray-900 flex items-center gap-2">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 text-xs font-black">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-teal-100 text-teal-700 text-xs font-black">
                 1
               </span>
               Applicant & Contact Information
@@ -315,7 +315,7 @@ export default function ApplyForHelpPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Enter your full name"
-                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-xs font-semibold text-gray-900 outline-none focus:ring-2 focus:ring-emerald-500/20 focus:bg-white focus:border-emerald-500 transition-all"
+                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-xs font-semibold text-gray-900 outline-none focus:ring-2 focus:ring-teal-500/20 focus:bg-white focus:border-teal-500 transition-all"
                 required
               />
             </div>
@@ -327,7 +327,7 @@ export default function ApplyForHelpPage() {
               <select
                 value={beneficiaryRelation}
                 onChange={(e) => setBeneficiaryRelation(e.target.value)}
-                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-xs font-semibold text-gray-900 outline-none focus:ring-2 focus:ring-emerald-500/20 focus:bg-white focus:border-emerald-500 transition-all cursor-pointer"
+                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-xs font-semibold text-gray-900 outline-none focus:ring-2 focus:ring-teal-500/20 focus:bg-white focus:border-teal-500 transition-all cursor-pointer"
               >
                 {RELATIONS.map(rel => (
                   <option key={rel} value={rel}>{rel}</option>
@@ -346,7 +346,7 @@ export default function ApplyForHelpPage() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="Enter mobile number"
-                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-xs font-semibold text-gray-900 outline-none focus:ring-2 focus:ring-emerald-500/20 focus:bg-white focus:border-emerald-500 transition-all"
+                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-xs font-semibold text-gray-900 outline-none focus:ring-2 focus:ring-teal-500/20 focus:bg-white focus:border-teal-500 transition-all"
                 required
               />
             </div>
@@ -360,7 +360,7 @@ export default function ApplyForHelpPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter email address"
-                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-xs font-semibold text-gray-900 outline-none focus:ring-2 focus:ring-emerald-500/20 focus:bg-white focus:border-emerald-500 transition-all"
+                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-xs font-semibold text-gray-900 outline-none focus:ring-2 focus:ring-teal-500/20 focus:bg-white focus:border-teal-500 transition-all"
                 required
               />
             </div>
@@ -374,7 +374,7 @@ export default function ApplyForHelpPage() {
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 placeholder="Enter city, state"
-                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-xs font-semibold text-gray-900 outline-none focus:ring-2 focus:ring-emerald-500/20 focus:bg-white focus:border-emerald-500 transition-all"
+                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-xs font-semibold text-gray-900 outline-none focus:ring-2 focus:ring-teal-500/20 focus:bg-white focus:border-teal-500 transition-all"
                 required
               />
             </div>
@@ -385,7 +385,7 @@ export default function ApplyForHelpPage() {
         <div className="space-y-4">
           <div className="border-b border-gray-100 pb-3">
             <h2 className="text-base font-bold text-gray-900 flex items-center gap-2">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 text-xs font-black">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-teal-100 text-teal-700 text-xs font-black">
                 2
               </span>
               Cause Details & Financial Requirement
@@ -401,7 +401,7 @@ export default function ApplyForHelpPage() {
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-xs font-semibold text-gray-900 outline-none focus:ring-2 focus:ring-emerald-500/20 focus:bg-white focus:border-emerald-500 transition-all cursor-pointer"
+                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-xs font-semibold text-gray-900 outline-none focus:ring-2 focus:ring-teal-500/20 focus:bg-white focus:border-teal-500 transition-all cursor-pointer"
               >
                 {CATEGORIES.map(cat => (
                   <option key={cat.value} value={cat.value}>{cat.label}</option>
@@ -413,7 +413,7 @@ export default function ApplyForHelpPage() {
               <label className="text-xs font-bold text-gray-600 uppercase tracking-wider">
                 Total Required Amount (INR) <span className="text-red-500">*</span>
               </label>
-              <div className="relative flex items-center bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 focus-within:ring-2 focus-within:ring-emerald-500/20 focus-within:bg-white focus-within:border-emerald-500 transition-all">
+              <div className="relative flex items-center bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 focus-within:ring-2 focus-within:ring-teal-500/20 focus-within:bg-white focus-within:border-teal-500 transition-all">
                 <span className="text-sm font-bold text-gray-400 mr-2">₹</span>
                 <input
                   type="number"
@@ -438,7 +438,7 @@ export default function ApplyForHelpPage() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Brief title describing the need"
-              className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-xs font-semibold text-gray-900 outline-none focus:ring-2 focus:ring-emerald-500/20 focus:bg-white focus:border-emerald-500 transition-all"
+              className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-xs font-semibold text-gray-900 outline-none focus:ring-2 focus:ring-teal-500/20 focus:bg-white focus:border-teal-500 transition-all"
               required
             />
           </div>
@@ -452,7 +452,7 @@ export default function ApplyForHelpPage() {
               value={story}
               onChange={(e) => setStory(e.target.value)}
               placeholder="Describe the medical situation, educational background, hospital or institution details, family financial condition, and why financial support is required..."
-              className="w-full bg-gray-50 border border-gray-200 rounded-xl p-4 text-xs font-medium text-gray-900 outline-none focus:ring-2 focus:ring-emerald-500/20 focus:bg-white focus:border-emerald-500 transition-all"
+              className="w-full bg-gray-50 border border-gray-200 rounded-xl p-4 text-xs font-medium text-gray-900 outline-none focus:ring-2 focus:ring-teal-500/20 focus:bg-white focus:border-teal-500 transition-all"
               required
             />
             <p className="text-[11px] text-gray-400">Clear information accelerates document validation and campaign approval.</p>
@@ -463,7 +463,7 @@ export default function ApplyForHelpPage() {
         <div className="space-y-4">
           <div className="border-b border-gray-100 pb-3">
             <h2 className="text-base font-bold text-gray-900 flex items-center gap-2">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 text-xs font-black">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-teal-100 text-teal-700 text-xs font-black">
                 3
               </span>
               Proof & Supporting Documents
@@ -477,8 +477,8 @@ export default function ApplyForHelpPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Documents Uploader */}
-            <div className="border-2 border-dashed border-gray-200 hover:border-emerald-400 rounded-2xl p-6 text-center space-y-3 transition-colors bg-gray-50/50">
-              <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+            <div className="border-2 border-dashed border-gray-200 hover:border-teal-400 rounded-2xl p-6 text-center space-y-3 transition-colors bg-gray-50/50">
+              <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-600">
                 <FileText className="h-5 w-5" />
               </div>
               <div>
@@ -486,7 +486,7 @@ export default function ApplyForHelpPage() {
                 <p className="text-[10px] text-gray-400 mt-0.5">Hospital bills, doctor prescriptions, institution fee slips</p>
               </div>
               <label className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-gray-200 px-4 py-2 text-xs font-bold text-gray-700 hover:bg-gray-50 shadow-sm cursor-pointer transition-all">
-                <UploadCloud className="h-4 w-4 text-emerald-500" />
+                <UploadCloud className="h-4 w-4 text-teal-500" />
                 <span>{uploading ? 'Uploading...' : 'Choose Documents'}</span>
                 <input
                   type="file"
@@ -500,8 +500,8 @@ export default function ApplyForHelpPage() {
             </div>
 
             {/* Photos Uploader */}
-            <div className="border-2 border-dashed border-gray-200 hover:border-emerald-400 rounded-2xl p-6 text-center space-y-3 transition-colors bg-gray-50/50">
-              <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+            <div className="border-2 border-dashed border-gray-200 hover:border-teal-400 rounded-2xl p-6 text-center space-y-3 transition-colors bg-gray-50/50">
+              <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-600">
                 <UploadCloud className="h-5 w-5" />
               </div>
               <div>
@@ -509,7 +509,7 @@ export default function ApplyForHelpPage() {
                 <p className="text-[10px] text-gray-400 mt-0.5">Optional photos to support your campaign banner</p>
               </div>
               <label className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-gray-200 px-4 py-2 text-xs font-bold text-gray-700 hover:bg-gray-50 shadow-sm cursor-pointer transition-all">
-                <UploadCloud className="h-4 w-4 text-emerald-500" />
+                <UploadCloud className="h-4 w-4 text-teal-500" />
                 <span>{uploading ? 'Uploading...' : 'Choose Photos'}</span>
                 <input
                   type="file"
@@ -529,13 +529,13 @@ export default function ApplyForHelpPage() {
               <p className="text-xs font-bold text-gray-700">Attached Documents ({uploadedDocs.length}):</p>
               <div className="flex flex-wrap gap-2">
                 {uploadedDocs.map((doc, idx) => (
-                  <div key={idx} className="flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl px-3 py-1.5 text-xs font-medium">
+                  <div key={idx} className="flex items-center gap-2 bg-teal-50 border border-teal-200 text-teal-800 rounded-xl px-3 py-1.5 text-xs font-medium">
                     <FileText className="h-3.5 w-3.5 shrink-0" />
                     <span className="truncate max-w-[200px]">{doc.name}</span>
                     <button
                       type="button"
                       onClick={() => removeDoc(idx)}
-                      className="text-emerald-700 hover:text-red-600 transition-colors ml-1"
+                      className="text-teal-700 hover:text-red-600 transition-colors ml-1"
                     >
                       <X className="h-3.5 w-3.5" />
                     </button>
@@ -575,11 +575,11 @@ export default function ApplyForHelpPage() {
               type="checkbox"
               checked={consent}
               onChange={(e) => setConsent(e.target.checked)}
-              className="h-4 w-4 mt-0.5 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer shrink-0"
+              className="h-4 w-4 mt-0.5 rounded border-gray-300 text-teal-600 focus:ring-teal-500 cursor-pointer shrink-0"
               required
             />
             <span className="text-xs text-gray-600 leading-relaxed select-none">
-              <strong className="text-gray-900">Declaration & Consent:</strong> I declare that all information, contact details, and uploaded medical or financial documents provided above are genuine, accurate, and truthful. I authorize HelpBank Foundation to verify these records with doctors, hospitals, or academic institutions for crowdfunding approval.
+              <strong className="text-gray-900">Declaration & Consent:</strong> I declare that all information, contact details, and uploaded medical or financial documents provided above are genuine, accurate, and truthful. I authorize Mahananda Foundation Foundation to verify these records with doctors, hospitals, or academic institutions for crowdfunding approval.
             </span>
           </label>
         </div>
@@ -589,7 +589,7 @@ export default function ApplyForHelpPage() {
           <button
             type="submit"
             disabled={submitting || uploading}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-500 py-4 text-center text-sm font-bold text-white shadow-lg shadow-emerald-500/25 hover:bg-emerald-600 hover:shadow-xl hover:shadow-emerald-500/35 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed hover:-translate-y-0.5"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-teal-500 py-4 text-center text-sm font-bold text-white shadow-lg shadow-teal-500/25 hover:bg-teal-600 hover:shadow-xl hover:shadow-teal-500/35 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed hover:-translate-y-0.5"
           >
             {submitting ? (
               <>

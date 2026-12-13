@@ -8,7 +8,7 @@ export default function GrievancePolicy() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8 space-y-8 bg-white border border-gray-100 rounded-3xl my-10 shadow-sm leading-relaxed text-sm text-gray-600">
       <div className="text-center space-y-2 border-b border-gray-100 pb-6">
-        <span className="inline-flex items-center gap-1 text-[10px] uppercase font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100">
+        <span className="inline-flex items-center gap-1 text-[10px] uppercase font-bold text-teal-600 bg-teal-50 px-2 py-0.5 rounded border border-teal-100">
           <ShieldCheck className="h-3 w-3" />
           Consumer & Donor Protection
         </span>
@@ -30,7 +30,7 @@ export default function GrievancePolicy() {
         </p>
         <div className="bg-gray-50 border border-gray-100 rounded-2xl p-5 text-xs space-y-1">
           <p><strong>Name:</strong> Ms. Nupur Sen (Compliance & Audit Lead)</p>
-          <p><strong>Email:</strong> support@helpbank.in</p>
+          <p><strong>Email:</strong> support@mahanandafoundation.org</p>
           <p><strong>Office Address:</strong> Mahandana Social Welfare Foundation, Survey no - 130 /3 Dehugaon, Pune - 412109</p>
         </div>
       </div>
@@ -45,7 +45,7 @@ export default function GrievancePolicy() {
       <div className="space-y-4">
         <h3 className="font-bold text-gray-900">4. Escapes & Escalations</h3>
         <p>
-          If you are not satisfied with the response provided by our Grievance Officer, you may escalate the issue directly to the Board of Trustees by writing to **support@helpbank.in**, citing your original grievance ticket code.
+          If you are not satisfied with the response provided by our Grievance Officer, you may escalate the issue directly to the Board of Trustees by writing to **support@mahanandafoundation.org**, citing your original grievance ticket code.
         </p>
       </div>
 
@@ -53,9 +53,9 @@ export default function GrievancePolicy() {
 
       <div className="flex justify-between items-center text-xs text-gray-400">
         <span>Last Updated: July 2026</span>
-        <Link href="/" className="font-bold text-emerald-600 hover:underline flex items-center gap-1">
+        <Link href="/" className="font-bold text-teal-600 hover:underline flex items-center gap-1">
           <HeartHandshake className="h-4 w-4" />
-          Back to HelpBank
+          Back to Mahananda Foundation
         </Link>
       </div>
     </div>
