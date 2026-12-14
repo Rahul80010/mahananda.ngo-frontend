@@ -473,7 +473,7 @@ export default function TermsAndConditions() {
           <p><strong className="text-gray-900">Operating Organization:</strong> Mahananda Social Welfare Foundation (Programme: Mahananda Foundation)</p>
           <p><strong className="text-gray-900">Registered Office:</strong> Premium Business Hub, Pune, Maharashtra - 411001</p>
           <p><strong className="text-gray-900">Official Support Email:</strong> <a href="mailto:support@mahanandafoundation.org" className="text-teal-600 hover:underline">support@mahanandafoundation.org</a></p>
-          <p><strong className="text-gray-900">Helpline Phone:</strong> <a href="tel:+919823716001" className="text-teal-600 hover:underline">+91 98237 16001</a></p>
+          <p><strong className="text-gray-900">Helpline Phone:</strong> <a href="tel:+918625893909" className="text-teal-600 hover:underline">+91 86258 93909</a></p>
           <p><strong className="text-gray-900">Grievance Desk:</strong> <Link href="/grievance-policy" className="text-teal-600 hover:underline">Grievance Redressal Policy</Link></p>
           <p><strong className="text-gray-900">Working Hours:</strong> Monday to Saturday, 9:30 AM to 6:30 PM IST</p>
         </div>

@@ -300,7 +300,7 @@ export default function RefundPolicy() {
           </div>
           <div className="flex items-center gap-2">
             <Phone className="h-4 w-4 text-teal-600 flex-shrink-0" />
-            <span><strong>Phone:</strong> <a href="tel:+919823716001" className="text-teal-600 hover:underline">+91 98237 16001</a></span>
+            <span><strong>Phone:</strong> <a href="tel:+918625893909" className="text-teal-600 hover:underline">+91 86258 93909</a></span>
           </div>
           <div className="flex items-start gap-2">
             <MapPin className="h-4 w-4 text-teal-600 flex-shrink-0 mt-0.5" />

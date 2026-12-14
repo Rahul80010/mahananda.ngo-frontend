@@ -242,7 +242,7 @@ export default function AboutPage() {
           </p>
           <p className="flex items-center gap-2">
             <Phone className="h-3.5 w-3.5 text-teal-600 shrink-0" />
-            <span>Helpline: <strong>+91 98237 16001</strong></span>
+            <span>Helpline: <strong>+91 86258 93909</strong></span>
           </p>
           <p className="flex items-start gap-2">
             <MapPin className="h-3.5 w-3.5 text-teal-600 shrink-0 mt-0.5" />

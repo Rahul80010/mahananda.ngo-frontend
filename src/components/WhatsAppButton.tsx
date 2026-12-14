@@ -3,8 +3,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { X, Send, Phone, CheckCircle2, ChevronRight, Sparkles } from 'lucide-react';
 
-const WHATSAPP_NUMBER = '919823716001';
-const FORMATTED_PHONE = '+91 98237 16001';
+const WHATSAPP_NUMBER = '918625893909';
+const FORMATTED_PHONE = '+91 86258 93909';
 
 const QUICK_MESSAGES = [
   { label: '🏥 Medical / Emergency Help', text: 'Hello Mahananda Foundation, I need urgent medical or emergency assistance.' },
@@ -223,7 +223,7 @@ export default function WhatsAppButton() {
               : 'bg-[#25D366] hover:bg-[#20ba5a] text-white hover:scale-105 shadow-teal-500/40'
           }`}
           aria-label={isOpen ? 'Close WhatsApp chat' : 'Open WhatsApp chat'}
-          title="Chat on WhatsApp (+91 98237 16001)"
+          title="Chat on WhatsApp (+91 86258 93909)"
         >
           {/* Subtle pulse ring around the button when closed */}
           {!isOpen && (
