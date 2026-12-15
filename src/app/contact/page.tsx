@@ -77,7 +77,7 @@ export default function Contact() {
               </div>
               <div>
                 <h4 className="font-bold text-gray-900">Phone Support</h4>
-                <p className="text-xs text-gray-500 mt-0.5">+91 86258 93909</p>
+                <p className="text-xs text-gray-500 mt-0.5">+91 8625893909</p>
               </div>
             </li>
             <li className="flex items-start gap-4">
