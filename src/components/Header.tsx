@@ -59,12 +59,12 @@ const Header = () => {
           {/* Brand Logo */}
           <div className="flex items-center shrink-0 mr-2 lg:mr-4">
             <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-teal-700 to-teal-900 shadow-sm shadow-teal-900/20 group-hover:scale-105 transition-transform duration-200">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 32 32" fill="none">
-                  <path d="M16 24C16 24 7.5 18.2 7.5 12.2C7.5 9.7 9.5 7.7 12 7.7C13.7 7.7 15.2 8.7 16 10.1C16.8 8.7 18.3 7.7 20 7.7C22.5 7.7 24.5 9.7 24.5 12.2C24.5 18.2 16 24 16 24Z" fill="#ffffff"/>
-                  <circle cx="16" cy="13.5" r="2.4" fill="#f59e0b"/>
-                </svg>
-              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logo.webp"
+                alt="Mahananda Foundation Logo"
+                className="h-10 w-auto object-contain rounded-lg bg-white group-hover:scale-105 transition-transform duration-200"
+              />
               <div className="flex flex-col leading-none">
                 <span className="text-base xl:text-lg font-extrabold text-slate-900 tracking-tight">
                   Mahananda<span className="text-teal-700"> Foundation</span>

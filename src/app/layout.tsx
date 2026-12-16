@@ -19,6 +19,10 @@ export const metadata: Metadata = {
   title: "Mahananda Foundation - Empowering Lives & Verified Crowdfunding",
   description: "Mahananda Foundation connects compassionate donors with verified campaigns for medical emergencies, child education, animal care, and disaster relief.",
   keywords: ["NGO", "Donation", "Crowdfunding", "Mahananda Foundation", "Social Welfare", "Medical Grants", "Charity"],
+  icons: {
+    icon: "/logo.webp",
+    apple: "/logo.webp",
+  },
 };
 
 export default function RootLayout({

@@ -56,12 +56,12 @@ const Footer = () => {
           {/* Column 1: Info */}
           <div className="space-y-6">
             <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-700 group-hover:scale-105 transition-transform duration-200">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 32 32" fill="none">
-                  <path d="M16 24C16 24 7.5 18.2 7.5 12.2C7.5 9.7 9.5 7.7 12 7.7C13.7 7.7 15.2 8.7 16 10.1C16.8 8.7 18.3 7.7 20 7.7C22.5 7.7 24.5 9.7 24.5 12.2C24.5 18.2 16 24 16 24Z" fill="#ffffff"/>
-                  <circle cx="16" cy="13.5" r="2.4" fill="#f59e0b"/>
-                </svg>
-              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logo.webp"
+                alt="Mahananda Foundation Logo"
+                className="h-10 w-auto object-contain rounded-lg bg-white p-1 group-hover:scale-105 transition-transform duration-200"
+              />
               <span className="text-lg font-bold text-white tracking-tight">
                 Mahananda <span className="text-teal-400">Foundation</span>
               </span>
