@@ -390,10 +390,6 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8 w-full">
         <div className="rounded-3xl bg-gradient-to-r from-teal-900 via-teal-800 to-slate-900 p-6 sm:p-8 text-white shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6">
           <div className="space-y-2 max-w-lg text-center lg:text-left">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 border border-amber-300/30 px-3 py-1 text-[11px] font-bold text-amber-300">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              80G Tax Exempt • Instant Razorpay Checkout
-            </span>
             <h2 className="text-xl sm:text-2xl font-black tracking-tight">Make an Instant Contribution Today</h2>
             <p className="text-xs sm:text-sm text-teal-100/90">
               Support urgent medical aid, child education, farmer relief, or family welfare via UPI, QR, Cards, or Netbanking.
