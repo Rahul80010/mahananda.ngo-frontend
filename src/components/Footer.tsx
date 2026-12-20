@@ -153,8 +153,7 @@ const Footer = () => {
             <h5 className="font-bold text-white uppercase tracking-wider">Registration Details</h5>
             <p className="text-slate-400">
               <strong className="text-slate-200">CIN:</strong> U85300PN2019NPL185736<br />
-              <strong className="text-slate-200">PAN Number:</strong> AAMCM8436B<br />
-              <strong className="text-slate-200">Tax Exemption:</strong> 80G &amp; 12A Compliant
+              <strong className="text-slate-200">PAN Number:</strong> AAMCM8436B
             </p>
           </div>
           <div className="space-y-2 rounded-2xl bg-slate-900/70 border border-slate-800 p-5">
@@ -177,7 +176,7 @@ const Footer = () => {
             <h5 className="font-bold text-white uppercase tracking-wider">Foundation Office</h5>
             <p className="text-slate-400">
               <strong className="text-slate-200">Organization:</strong> Mahananda Social Welfare Foundation<br />
-              <strong className="text-slate-200">Office:</strong> Premium Business Hub, Pune, Maharashtra - 411001
+              <strong className="text-slate-200">Office:</strong> Survey no - 130 /3 Dehugaon, Pune - 412109
             </p>
           </div>
         </div>
