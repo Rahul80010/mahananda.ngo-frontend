@@ -49,6 +49,27 @@ const LEGAL_DOCUMENTS: LegalDoc[] = [
     fileName: 'Mahananda-NGO-Darpan.pdf',
   },
   {
+    title: 'Certificate of Incorporation',
+    subtitle: 'CIN: U85300PN2019NPL185736 • Inc. Date: 29 Jul 2019',
+    badge: 'Ministry of Corporate Affairs',
+    docUrl: '/documents/certificate-of-incorporation.pdf',
+    fileName: 'Mahananda-Certificate-of-Incorporation.pdf',
+  },
+  {
+    title: 'Section 8 License',
+    subtitle: 'Licence No: 115239 • RoC Pune (17 Jun 2019)',
+    badge: 'Ministry of Corporate Affairs',
+    docUrl: '/documents/section-8-license.pdf',
+    fileName: 'Mahananda-Section-8-License.pdf',
+  },
+  {
+    title: 'PAN Card (e-PAN)',
+    subtitle: 'PAN: AAMCM8436B • Date of Incorporation: 29/07/2019',
+    badge: 'Income Tax Dept.',
+    docUrl: '/documents/pan-card.pdf',
+    fileName: 'Mahananda-PAN-Card.pdf',
+  },
+  {
     title: 'Maazarojgar Training Program',
     subtitle: 'Skill Development & Self-Employment Initiative',
     badge: 'Program Brochure',
