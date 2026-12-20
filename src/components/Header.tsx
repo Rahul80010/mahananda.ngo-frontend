@@ -57,9 +57,6 @@ const Header = () => {
                 <span className="text-base xl:text-lg font-extrabold text-slate-900 tracking-tight">
                   Mahananda<span className="text-teal-700"> Foundation</span>
                 </span>
-                <span className="text-[10px] font-semibold tracking-wider uppercase text-amber-600">
-                  Social Welfare NGO
-                </span>
               </div>
             </Link>
           </div>
