@@ -14,6 +14,27 @@ interface LegalDoc {
 
 const LEGAL_DOCUMENTS: LegalDoc[] = [
   {
+    title: 'Certificate of Incorporation',
+    subtitle: 'CIN: U85300PN2019NPL185736 • Inc. Date: 29 Jul 2019',
+    badge: 'Ministry of Corporate Affairs',
+    docUrl: '/documents/certificate-of-incorporation.pdf',
+    fileName: 'Mahananda-Certificate-of-Incorporation.pdf',
+  },
+  {
+    title: 'Section 8 License',
+    subtitle: 'Licence No: 115239 • RoC Pune (17 Jun 2019)',
+    badge: 'Ministry of Corporate Affairs',
+    docUrl: '/documents/section-8-license.pdf',
+    fileName: 'Mahananda-Section-8-License.pdf',
+  },
+  {
+    title: 'PAN Card (e-PAN)',
+    subtitle: 'PAN: AAMCM8436B • Date of Incorporation: 29/07/2019',
+    badge: 'Income Tax Dept.',
+    docUrl: '/documents/pan-card.pdf',
+    fileName: 'Mahananda-PAN-Card.pdf',
+  },
+  {
     title: 'CSR-1 Registration Certificate',
     subtitle: 'MCA Approval for CSR Activities (Reg. No: CSR00081385)',
     badge: 'Ministry of Corporate Affairs',
@@ -47,27 +68,6 @@ const LEGAL_DOCUMENTS: LegalDoc[] = [
     badge: 'NITI Aayog',
     docUrl: '/documents/ngo-darpan-certificate.pdf',
     fileName: 'Mahananda-NGO-Darpan.pdf',
-  },
-  {
-    title: 'Certificate of Incorporation',
-    subtitle: 'CIN: U85300PN2019NPL185736 • Inc. Date: 29 Jul 2019',
-    badge: 'Ministry of Corporate Affairs',
-    docUrl: '/documents/certificate-of-incorporation.pdf',
-    fileName: 'Mahananda-Certificate-of-Incorporation.pdf',
-  },
-  {
-    title: 'Section 8 License',
-    subtitle: 'Licence No: 115239 • RoC Pune (17 Jun 2019)',
-    badge: 'Ministry of Corporate Affairs',
-    docUrl: '/documents/section-8-license.pdf',
-    fileName: 'Mahananda-Section-8-License.pdf',
-  },
-  {
-    title: 'PAN Card (e-PAN)',
-    subtitle: 'PAN: AAMCM8436B • Date of Incorporation: 29/07/2019',
-    badge: 'Income Tax Dept.',
-    docUrl: '/documents/pan-card.pdf',
-    fileName: 'Mahananda-PAN-Card.pdf',
   },
   {
     title: 'Maazarojgar Training Program',

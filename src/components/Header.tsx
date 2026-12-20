@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ArrowRight, HeartHandshake, ShieldCheck } from 'lucide-react';
+import { Menu, X, ArrowRight, HeartHandshake } from 'lucide-react';
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -42,19 +42,6 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-stone-200/80 bg-white/95 backdrop-blur-md transition-all duration-200">
-      {/* Top Trust Strip */}
-      <div className="bg-teal-900 text-teal-50 text-[11px] font-medium py-1.5 px-4">
-        <div className="mx-auto max-w-7xl flex items-center justify-center sm:justify-between gap-2">
-          <span className="flex items-center gap-1.5">
-            <ShieldCheck className="h-3.5 w-3.5 text-amber-400 shrink-0" />
-            <span>80G &amp; 12A Certified Section 8 NGO • 100% Verified Campaigns</span>
-          </span>
-          <span className="hidden sm:inline text-teal-200">
-            Mahananda Social Welfare Foundation • Pune, India
-          </span>
-        </div>
-      </div>
-
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between gap-4">
           {/* Brand Logo */}
