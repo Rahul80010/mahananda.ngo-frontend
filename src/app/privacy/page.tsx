@@ -19,7 +19,7 @@ export default function Privacy() {
           Privacy Policy
         </h1>
         <p className="text-xs text-gray-400">Last updated: June 2026</p>
-        
+
         <hr className="border-gray-100" />
 
         <div className="text-xs sm:text-sm leading-relaxed text-gray-600 space-y-6">
@@ -40,7 +40,7 @@ export default function Privacy() {
           <section className="space-y-3">
             <h3 className="text-sm sm:text-base font-bold text-gray-900">3. Payment Security</h3>
             <p>
-              We prioritize the safety of your financial data. All card details and banking requests are handled directly by Cashfree (our PCI-DSS compliant payment gateway). Mahananda Foundation does not store or process card numbers, banking credentials, or CVVs on its servers.
+              We prioritize the safety of your financial data. All card details and banking requests are handled directly by Razorpay (our PCI-DSS compliant payment gateway). Mahananda Foundation does not store or process card numbers, banking credentials, or CVVs on its servers.
             </p>
           </section>
 

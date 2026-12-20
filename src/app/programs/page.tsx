@@ -4,9 +4,23 @@ import React, { useState } from 'react';
 import { 
   ArrowLeft, HeartHandshake, ShieldCheck, CheckCircle2, 
   ChevronRight, Sparkles, X, Milestone, BookOpen, Baby, 
-  Activity, GraduationCap, Briefcase, HelpingHand, Sprout, Heart 
+  Activity, GraduationCap, Briefcase, HelpingHand, Sprout, Heart, CreditCard 
 } from 'lucide-react';
 import Link from 'next/link';
+import QuickDonateModal from '../../components/QuickDonateModal';
+
+const PROGRAM_CAUSE_MAP: Record<string, string> = {
+  'financial-restart': 'Personal / Family Help',
+  'women-empowerment': 'Women & Family Support',
+  'startup-support': 'Business / Startup Support',
+  'covid-recovery': 'Business / Startup Support',
+  'business-revival': 'Business / Startup Support',
+  'farmer-support': 'Farmer Support',
+  'senior-care': 'Medical / Healthcare Support',
+  'family-rehabilitation': 'Personal / Family Help',
+  'youth-startup': 'Business / Startup Support',
+  'education-development': 'Education / Student Support',
+};
 
 interface Program {
   id: string;
@@ -295,6 +309,7 @@ const PROGRAMS: Program[] = [
 
 export default function Programs() {
   const [selectedProgram, setSelectedProgram] = useState<Program | null>(null);
+  const [donateTarget, setDonateTarget] = useState<{ title: string; cause: string } | null>(null);
 
   return (
     <div className="w-full pb-20 bg-slate-50/50">
@@ -339,13 +354,23 @@ export default function Programs() {
                   </p>
                 </div>
 
-                <div className="pt-6">
+                <div className="pt-6 grid grid-cols-2 gap-2.5">
                   <button
                     onClick={() => setSelectedProgram(prog)}
-                    className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-gray-100 bg-gray-50 py-2.5 text-center text-xs font-bold text-gray-700 hover:bg-teal-500 hover:text-white hover:border-teal-500 transition-all"
+                    className="inline-flex items-center justify-center gap-1 rounded-xl border border-gray-100 bg-gray-50 py-2.5 text-center text-xs font-bold text-gray-700 hover:bg-gray-100 transition-all"
                   >
-                    Read Program Blueprint
-                    <ChevronRight className="h-4 w-4" />
+                    Blueprint
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    onClick={() => setDonateTarget({
+                      title: prog.title,
+                      cause: PROGRAM_CAUSE_MAP[prog.id] || 'General Donation',
+                    })}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-teal-500 py-2.5 text-center text-xs font-bold text-white shadow-sm hover:bg-teal-600 transition-all"
+                  >
+                    <CreditCard className="h-3.5 w-3.5" />
+                    Sponsor
                   </button>
                 </div>
               </div>
@@ -450,17 +475,33 @@ export default function Programs() {
               >
                 Inquire Program Details
               </Link>
-              <Link
-                href="/donate/general"
-                onClick={() => setSelectedProgram(null)}
-                className="flex-grow inline-flex items-center justify-center rounded-xl bg-teal-500 py-3 text-center text-xs font-bold text-white shadow-md hover:bg-teal-600 transition-all"
+              <button
+                type="button"
+                onClick={() => {
+                  const prog = selectedProgram;
+                  setSelectedProgram(null);
+                  setDonateTarget({
+                    title: prog.title,
+                    cause: PROGRAM_CAUSE_MAP[prog.id] || 'General Donation',
+                  });
+                }}
+                className="flex-grow inline-flex items-center justify-center gap-1.5 rounded-xl bg-teal-500 py-3 text-center text-xs font-bold text-white shadow-md hover:bg-teal-600 transition-all"
               >
+                <CreditCard className="h-4 w-4" />
                 Sponsor this Program
-              </Link>
+              </button>
             </div>
           </div>
         </div>
       )}
+
+      <QuickDonateModal
+        isOpen={Boolean(donateTarget)}
+        onClose={() => setDonateTarget(null)}
+        defaultAmount="1000"
+        defaultCause={donateTarget?.cause || 'General Donation'}
+        campaignName={donateTarget?.title || 'Mahananda General Welfare Fund'}
+      />
     </div>
   );
 }

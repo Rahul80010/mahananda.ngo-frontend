@@ -6,8 +6,9 @@ import Link from 'next/link';
 import { 
   ArrowLeft, Calendar, FileText, Share2, Heart, 
   Users, CheckCircle2, Copy, MessageCircle, 
-  AlertCircle
+  AlertCircle, CreditCard
 } from 'lucide-react';
+import QuickDonateModal from '../../../components/QuickDonateModal';
 
 const FacebookIcon = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -118,6 +119,7 @@ export default function CampaignDetails() {
   // Donation widget state
   const [donationAmount, setDonationAmount] = useState('1000');
   const [customAmount, setCustomAmount] = useState('');
+  const [quickModalOpen, setQuickModalOpen] = useState(false);
 
   const suggestedAmounts = ['500', '1000', '2500', '5000'];
 
@@ -171,6 +173,30 @@ export default function CampaignDetails() {
       return;
     }
     router.push(`/donate/${campaign?.slug}?amount=${finalAmount}`);
+  };
+
+  const getCampaignCause = (category?: string) => {
+    switch (category) {
+      case 'Medical':
+        return 'Medical / Healthcare Support';
+      case 'Education':
+        return 'Education / Student Support';
+      case 'Animal Care':
+        return 'Animal / Veterinary Support';
+      case 'Child Care':
+        return 'Personal / Family Help';
+      default:
+        return 'General Donation';
+    }
+  };
+
+  const handleInstantDonate = () => {
+    const finalAmount = customAmount ? parseFloat(customAmount) : parseFloat(donationAmount);
+    if (!finalAmount || isNaN(finalAmount) || finalAmount <= 0) {
+      alert('Please enter a valid donation amount');
+      return;
+    }
+    setQuickModalOpen(true);
   };
 
   const copyToClipboard = () => {
@@ -378,13 +404,22 @@ export default function CampaignDetails() {
                 />
               </div>
 
-              {/* Submit Button */}
-              <button
-                onClick={handleProceedToDonate}
-                className="w-full rounded-xl bg-teal-500 py-3.5 text-center text-sm font-bold text-white shadow-md shadow-teal-500/10 hover:bg-teal-600 hover:shadow-lg hover:shadow-teal-500/20 transition-all duration-200"
-              >
-                Donate Now
-              </button>
+              {/* Submit Buttons */}
+              <div className="space-y-2.5">
+                <button
+                  onClick={handleInstantDonate}
+                  className="w-full rounded-xl bg-teal-500 py-3.5 text-center text-sm font-bold text-white shadow-md shadow-teal-500/10 hover:bg-teal-600 hover:shadow-lg hover:shadow-teal-500/20 transition-all duration-200 flex items-center justify-center gap-2"
+                >
+                  <CreditCard className="h-4 w-4" />
+                  Instant Donate via Razorpay
+                </button>
+                <button
+                  onClick={handleProceedToDonate}
+                  className="w-full rounded-xl border border-teal-200 bg-teal-50/50 py-2.5 text-center text-xs font-bold text-teal-700 hover:bg-teal-50 transition-all duration-200"
+                >
+                  Full Checkout (Monthly / Custom Tip / 80G Details)
+                </button>
+              </div>
             </div>
 
             {/* Share Campaign Buttons */}
@@ -474,6 +509,15 @@ export default function CampaignDetails() {
           </div>
         </div>
       </div>
+      <QuickDonateModal
+        isOpen={quickModalOpen}
+        onClose={() => setQuickModalOpen(false)}
+        defaultAmount={customAmount || donationAmount || '1000'}
+        defaultCause={getCampaignCause(campaign.category)}
+        campaignId={campaign._id.startsWith('mock-') ? 'general' : campaign._id}
+        campaignSlug={campaign.slug}
+        campaignName={campaign.name}
+      />
     </div>
   );
 }

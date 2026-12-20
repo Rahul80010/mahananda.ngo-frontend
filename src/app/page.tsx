@@ -7,9 +7,11 @@ import {
   Search, Heart, ArrowRight, Activity, BookOpen, 
   AlertTriangle, Baby, PawPrint, ShieldAlert,
   Sparkles, ShieldCheck, Users, Calendar,
-  ChevronLeft, ChevronRight, HeartHandshake
+  ChevronLeft, ChevronRight, HeartHandshake, CreditCard
 } from 'lucide-react';
 import { fetchCampaigns, fetchCMSContent, Campaign } from '../utils/api';
+import QuickDonateModal from '../components/QuickDonateModal';
+import { CAUSE_OPTIONS } from '../utils/razorpay';
 
 const HERO_SLIDES = [
   {
@@ -152,6 +154,11 @@ export default function Home() {
   const [featuredCampaign, setFeaturedCampaign] = useState<Campaign | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(true);
+
+  // Instant Quick Donate bar state
+  const [quickAmount, setQuickAmount] = useState('1000');
+  const [quickCause, setQuickCause] = useState('General Donation');
+  const [quickModalOpen, setQuickModalOpen] = useState(false);
 
   // Hero Slider states
   const [heroSlides, setHeroSlides] = useState(HERO_SLIDES);
@@ -375,6 +382,78 @@ export default function Home() {
             Search Campaigns
           </button>
         </form>
+      </section>
+
+      {/* ═══════════════════════════════════════════════
+          INSTANT QUICK DONATE BAR (RAZORPAY)
+          ═══════════════════════════════════════════════ */}
+      <section className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8 w-full">
+        <div className="rounded-3xl bg-gradient-to-r from-teal-900 via-teal-800 to-slate-900 p-6 sm:p-8 text-white shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div className="space-y-2 max-w-lg text-center lg:text-left">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 border border-amber-300/30 px-3 py-1 text-[11px] font-bold text-amber-300">
+              <ShieldCheck className="h-3.5 w-3.5" />
+              80G Tax Exempt • Instant Razorpay Checkout
+            </span>
+            <h2 className="text-xl sm:text-2xl font-black tracking-tight">Make an Instant Contribution Today</h2>
+            <p className="text-xs sm:text-sm text-teal-100/90">
+              Support urgent medical aid, child education, farmer relief, or family welfare via UPI, QR, Cards, or Netbanking.
+            </p>
+          </div>
+
+          <div className="w-full lg:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div className="flex items-center gap-1.5 flex-wrap justify-center">
+              {['500', '1000', '2500', '5000'].map((amt) => (
+                <button
+                  key={amt}
+                  type="button"
+                  onClick={() => setQuickAmount(amt)}
+                  className={`px-3.5 py-2.5 rounded-xl text-xs font-bold border transition-all ${
+                    quickAmount === amt
+                      ? 'bg-amber-400 text-slate-950 border-amber-400 shadow-md'
+                      : 'bg-white/10 text-white border-white/20 hover:bg-white/20'
+                  }`}
+                >
+                  ₹{Number(amt).toLocaleString('en-IN')}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex items-center bg-white/10 border border-white/25 rounded-xl px-3 py-2 w-full sm:w-32">
+              <span className="text-xs font-bold text-teal-200 mr-1.5">₹</span>
+              <input
+                type="number"
+                min="1"
+                value={quickAmount}
+                onChange={(e) => setQuickAmount(e.target.value)}
+                aria-label="Custom quick donation amount"
+                className="w-full bg-transparent text-xs font-bold text-white outline-none placeholder-teal-200/70"
+                placeholder="Amount"
+              />
+            </div>
+
+            <select
+              value={quickCause}
+              onChange={(e) => setQuickCause(e.target.value)}
+              aria-label="Select donation cause"
+              className="bg-white/10 border border-white/25 rounded-xl px-3 py-2.5 text-xs font-bold text-white outline-none cursor-pointer"
+            >
+              {CAUSE_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value} className="text-slate-900">
+                  {opt.value}
+                </option>
+              ))}
+            </select>
+
+            <button
+              type="button"
+              onClick={() => setQuickModalOpen(true)}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-xs sm:text-sm font-extrabold text-slate-950 shadow-lg hover:bg-amber-400 transition-all shrink-0"
+            >
+              <CreditCard className="h-4 w-4" />
+              Donate Now
+            </button>
+          </div>
+        </div>
       </section>
 
       {/* ═══════════════════════════════════════════════
@@ -622,6 +701,12 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <QuickDonateModal
+        isOpen={quickModalOpen}
+        onClose={() => setQuickModalOpen(false)}
+        defaultAmount={quickAmount || '1000'}
+        defaultCause={quickCause}
+      />
     </div>
   );
 }

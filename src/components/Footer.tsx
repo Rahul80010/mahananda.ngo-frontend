@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Mail, Phone, MapPin, ArrowUpRight } from 'lucide-react';
+import { Mail, Phone, MapPin, ArrowUpRight, Heart } from 'lucide-react';
 
 const FacebookIcon = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -37,7 +37,14 @@ const Footer = () => {
                 An initiative dedicated to rebuilding lives, fostering empowerment, and creating verifiable social impact.
               </p>
             </div>
-            <div className="flex gap-4">
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/donate"
+                className="inline-flex items-center gap-1.5 rounded-full bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-500 transition-colors shadow-lg shadow-teal-600/20"
+              >
+                <Heart className="h-4 w-4 fill-current" />
+                Donate Now
+              </Link>
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-1.5 rounded-full bg-amber-500 px-5 py-2.5 text-sm font-bold text-slate-950 hover:bg-amber-400 transition-colors shadow-lg shadow-amber-500/10"
@@ -159,6 +166,12 @@ const Footer = () => {
               <strong className="text-slate-200">Branch:</strong> Sadashiv Peth, Pune<br />
               <strong className="text-slate-200">IFSC Code:</strong> SURY0000017
             </p>
+            <Link
+              href="/donate"
+              className="inline-flex items-center gap-1.5 text-[11px] font-bold text-teal-400 hover:text-teal-300 pt-1"
+            >
+              Donate Online via UPI / Cards (Razorpay) →
+            </Link>
           </div>
           <div className="space-y-2 rounded-2xl bg-slate-900/70 border border-slate-800 p-5">
             <h5 className="font-bold text-white uppercase tracking-wider">Foundation Office</h5>

@@ -22,6 +22,7 @@ const Header = () => {
 
   const mobileNavLinks = [
     { name: 'Home', href: '/' },
+    { name: 'Campaigns', href: '/campaigns' },
     { name: 'About Us', href: '/about' },
     { name: 'Programs', href: '/programs' },
     { name: 'How It Works', href: '/how-it-works' },
@@ -107,7 +108,7 @@ const Header = () => {
               <span>Apply for Help</span>
             </Link>
             <Link
-              href="/campaigns"
+              href="/donate"
               className="inline-flex items-center justify-center gap-1.5 rounded-full bg-teal-700 px-4 py-2 text-xs xl:text-sm font-semibold text-white shadow-md shadow-teal-700/20 hover:bg-teal-800 hover:shadow-lg hover:shadow-teal-700/30 transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap"
             >
               <span>Donate Now</span>
@@ -160,7 +161,7 @@ const Header = () => {
                 <span>Apply for Help</span>
               </Link>
               <Link
-                href="/campaigns"
+                href="/donate"
                 onClick={() => setIsOpen(false)}
                 className="flex w-full items-center justify-center gap-1.5 rounded-full bg-teal-700 py-3 text-center text-sm font-bold text-white shadow-md hover:bg-teal-800 transition-all"
               >

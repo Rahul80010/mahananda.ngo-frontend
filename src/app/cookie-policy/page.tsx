@@ -45,7 +45,7 @@ export default function CookiePolicy() {
       <div className="space-y-4">
         <h3 className="font-bold text-gray-900">4. Controlling Cookies</h3>
         <p>
-          You can choose to refuse or delete cookies by adjusting your web browser settings. Please note that disabling cookies may sign you out of the dashboard or block you from launching simulated payments.
+          You can choose to refuse or delete cookies by adjusting your web browser settings. Please note that disabling cookies may sign you out of the dashboard or affect payment gateway checkout sessions.
         </p>
       </div>
 

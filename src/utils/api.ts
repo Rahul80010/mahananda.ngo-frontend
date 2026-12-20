@@ -43,10 +43,14 @@ export interface Donation {
 export interface DonationOrderResponse {
   donationId: string;
   orderId: string;
+  razorpayKeyId?: string | null;
   paymentSessionId: string | null;
   environment: 'sandbox' | 'production';
   amount: number;
+  amountInPaise?: number;
   currency: string;
+  gateway?: 'razorpay' | 'cashfree' | 'mock';
+  campaignName?: string;
   isMock: boolean;
   totalPayableAmount: number;
   commissionRate: number;
@@ -86,9 +90,10 @@ export const fetchCampaignBySlug = async (
   return res.json();
 };
 
-// Create a payment order in Cashfree (or simulator)
+// Create a payment order in Razorpay (or simulator)
 export const createDonationOrder = async (data: {
-  campaignId: string;
+  campaignId?: string;
+  campaignSlug?: string;
   donorName: string;
   email: string;
   phone: string;
@@ -96,6 +101,7 @@ export const createDonationOrder = async (data: {
   anonymous: boolean;
   causeType: string;
   supportHelpbankAmount: number;
+  frequency?: 'one-time' | 'monthly';
   returnOrigin?: string;
 }): Promise<DonationOrderResponse> => {
   const res = await fetch(`${API_BASE_URL}/donations/create-order`, {
@@ -110,11 +116,14 @@ export const createDonationOrder = async (data: {
   return res.json();
 };
 
-// Verify Cashfree payment status on backend
+// Verify Razorpay payment status on backend
 export const verifyDonation = async (data: {
   donationId?: string;
   orderId?: string;
   paymentId?: string;
+  razorpayOrderId?: string;
+  razorpayPaymentId?: string;
+  razorpaySignature?: string;
 }): Promise<{ success: boolean; donation: Donation; campaignName?: string }> => {
   const res = await fetch(`${API_BASE_URL}/donations/verify`, {
     method: 'POST',

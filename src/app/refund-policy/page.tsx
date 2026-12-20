@@ -142,7 +142,7 @@ export default function RefundPolicy() {
       <div className="space-y-3">
         <h3 className="font-bold text-gray-900">8. Payment Gateway and Bank Charges</h3>
         <p>
-          All electronic donations on Mahananda Foundation are routed through secure, RBI-authorized third-party payment aggregators (such as Cashfree, UPI switches, and banking networks).
+          All electronic donations on Mahananda Foundation are routed through secure, RBI-authorized third-party payment aggregators (such as Razorpay, UPI switches, and banking networks).
         </p>
         <p>
           When a refund is approved under discretionary circumstances (other than direct platform technical error), any non-recoverable payment gateway charges, merchant processing fees, or banking surcharges (typically 1.5% to 3%) may be deducted from the total refunded amount as permitted under applicable industry guidelines.

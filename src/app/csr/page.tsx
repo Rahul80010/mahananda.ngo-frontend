@@ -1,10 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  Building2, Handshake, Heart, FileDown, 
-  Send, Users, CheckCircle2, ShieldCheck 
+import {
+  Building2, Handshake, Heart, FileDown,
+  Send, Users, CheckCircle2, ShieldCheck, CreditCard
 } from 'lucide-react';
+import QuickDonateModal from '../../components/QuickDonateModal';
 
 export default function CSR() {
   const [companyName, setCompanyName] = useState('');
@@ -13,6 +14,7 @@ export default function CSR() {
   const [phone, setPhone] = useState('');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [csrDonateOpen, setCsrDonateOpen] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -57,6 +59,16 @@ export default function CSR() {
           <p className="text-sm sm:text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
             Mahandana Social Welfare Foundation partners with major enterprises to implement sustainable, verified, and high-impact social projects complying with Section 135 of the Companies Act, 2013.
           </p>
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={() => setCsrDonateOpen(true)}
+              className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-6 py-3 text-sm font-bold text-white shadow-md hover:bg-teal-700 transition-all"
+            >
+              <CreditCard className="h-4 w-4" />
+              Make a Direct CSR / Grant Contribution
+            </button>
+          </div>
         </div>
       </section>
 
@@ -85,7 +97,7 @@ export default function CSR() {
       {/* Impact reports / Contact form Grid */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
-          
+
           {/* Left Column: Impact reports (5 Cols) */}
           <div className="lg:col-span-5 space-y-8 bg-white border border-gray-100 rounded-3xl p-8 shadow-sm">
             <div className="space-y-2">
@@ -144,7 +156,7 @@ export default function CSR() {
             ) : (
               <form onSubmit={handleSubmit} className="bg-white border border-gray-100 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
                 <h2 className="text-lg font-bold text-gray-900 border-b border-gray-50 pb-4">Corporate CSR Inquiry</h2>
-                
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Company Name */}
                   <div className="space-y-1.5">
@@ -227,6 +239,14 @@ export default function CSR() {
 
         </div>
       </section>
+
+      <QuickDonateModal
+        isOpen={csrDonateOpen}
+        onClose={() => setCsrDonateOpen(false)}
+        defaultAmount="10000"
+        defaultCause="NGO / Social Organization"
+        campaignName="Corporate CSR & Welfare Grant"
+      />
     </div>
   );
 }

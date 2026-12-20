@@ -9,7 +9,9 @@ function PaymentCallbackContent() {
   const router = useRouter();
 
   useEffect(() => {
-    const orderId = searchParams.get('order_id');
+    const orderId = searchParams.get('order_id') || searchParams.get('razorpay_order_id');
+    const paymentId = searchParams.get('razorpay_payment_id') || searchParams.get('payment_id') || undefined;
+    const signature = searchParams.get('razorpay_signature') || undefined;
     const donationId = searchParams.get('donation_id') || undefined;
 
     if (!orderId && !donationId) {
@@ -22,6 +24,10 @@ function PaymentCallbackContent() {
         const result = await verifyDonation({
           donationId,
           orderId: orderId || undefined,
+          paymentId,
+          razorpayOrderId: orderId || undefined,
+          razorpayPaymentId: paymentId,
+          razorpaySignature: signature,
         });
 
         if (result.success && result.donation) {
@@ -44,7 +50,7 @@ function PaymentCallbackContent() {
           router.replace('/payment-failed');
         }
       } catch (error) {
-        console.error('Cashfree callback verification failed:', error);
+        console.error('Payment callback verification failed:', error);
         router.replace('/payment-failed');
       }
     };
@@ -57,7 +63,7 @@ function PaymentCallbackContent() {
       <div className="text-center space-y-4">
         <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-teal-500 mx-auto"></div>
         <h2 className="text-lg font-bold text-gray-900">Verifying your payment...</h2>
-        <p className="text-sm text-gray-500">Please wait while we confirm your transaction with Cashfree.</p>
+        <p className="text-sm text-gray-500">Please wait while we confirm your transaction with Razorpay.</p>
       </div>
     </div>
   );

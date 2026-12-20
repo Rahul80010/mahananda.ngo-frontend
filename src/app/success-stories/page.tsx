@@ -1,8 +1,15 @@
 'use client';
 
-import React from 'react';
-import { Sparkles, Trophy, Users, Heart, ArrowUpRight } from 'lucide-react';
+import React, { useState } from 'react';
+import { Sparkles, Trophy, Users, Heart, ArrowUpRight, CreditCard } from 'lucide-react';
 import Link from 'next/link';
+import QuickDonateModal from '../../components/QuickDonateModal';
+
+const STORY_CAUSE_MAP: Record<string, string> = {
+  'Women Empowerment': 'Women & Family Support',
+  'Farmer Support': 'Farmer Support',
+  'Youth Skill & Startup Funding': 'Business / Startup Support',
+};
 
 interface Story {
   id: string;
@@ -53,6 +60,7 @@ const STORIES: Story[] = [
 ];
 
 export default function SuccessStories() {
+  const [sponsorStory, setSponsorStory] = useState<Story | null>(null);
   return (
     <div className="w-full pb-20 bg-slate-50/50">
       {/* Header Banner */}
@@ -73,7 +81,7 @@ export default function SuccessStories() {
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 space-y-16">
         <div className="grid grid-cols-1 gap-12">
           {STORIES.map((story) => (
-            <div 
+            <div
               key={story.id}
               className="bg-white border border-gray-100 rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-lg transition-shadow grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
             >
@@ -125,6 +133,17 @@ export default function SuccessStories() {
                   <h4 className="font-bold text-gray-900 uppercase tracking-wider text-[10px]">Mahandana Support Provided:</h4>
                   <p className="leading-relaxed text-gray-600">{story.impactCreated}</p>
                 </div>
+
+                <div className="pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setSponsorStory(story)}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-teal-50 border border-teal-200 px-4 py-2 text-xs font-bold text-teal-700 hover:bg-teal-500 hover:text-white hover:border-teal-500 transition-all"
+                  >
+                    <CreditCard className="h-3.5 w-3.5" />
+                    Sponsor a Similar Cause
+                  </button>
+                </div>
               </div>
             </div>
           ))}
@@ -147,6 +166,14 @@ export default function SuccessStories() {
           </Link>
         </div>
       </section>
+
+      <QuickDonateModal
+        isOpen={Boolean(sponsorStory)}
+        onClose={() => setSponsorStory(null)}
+        defaultAmount="1000"
+        defaultCause={sponsorStory ? (STORY_CAUSE_MAP[sponsorStory.category] || 'General Donation') : 'General Donation'}
+        campaignName={sponsorStory ? `Sponsor ${sponsorStory.category}` : 'Mahananda General Welfare Fund'}
+      />
     </div>
   );
 }

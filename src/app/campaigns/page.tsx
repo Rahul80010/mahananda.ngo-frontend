@@ -3,8 +3,9 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Search, Heart, SlidersHorizontal, ArrowLeft } from 'lucide-react';
+import { Search, Heart, SlidersHorizontal, ArrowLeft, CreditCard } from 'lucide-react';
 import { fetchCampaigns, Campaign } from '../../utils/api';
+import QuickDonateModal from '../../components/QuickDonateModal';
 
 const MOCK_CAMPAIGNS: Campaign[] = [
   {
@@ -92,6 +93,7 @@ function CampaignsListContent() {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(true);
+  const [quickDonateOpen, setQuickDonateOpen] = useState(false);
 
   // Initialize filters from URL query parameters
   useEffect(() => {
@@ -174,11 +176,21 @@ function CampaignsListContent() {
       </div>
 
       {/* Header Title */}
-      <div className="space-y-4 mb-10 text-center md:text-left">
-        <h1 className="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight">Support Verified Campaigns</h1>
-        <p className="text-sm sm:text-base text-gray-500 max-w-2xl">
-          Browse through urgent healthcare cases, emergency disaster reliefs, animal treatments, and education funds. Make a difference with a secure donation.
-        </p>
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10 text-center md:text-left">
+        <div className="space-y-4">
+          <h1 className="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight">Support Verified Campaigns</h1>
+          <p className="text-sm sm:text-base text-gray-500 max-w-2xl">
+            Browse through urgent healthcare cases, emergency disaster reliefs, animal treatments, and education funds. Make a difference with a secure Razorpay donation.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setQuickDonateOpen(true)}
+          className="inline-flex items-center justify-center gap-2 rounded-2xl bg-teal-600 px-6 py-3.5 text-sm font-bold text-white shadow-md hover:bg-teal-700 transition-all shrink-0 self-center md:self-auto"
+        >
+          <CreditCard className="h-4 w-4" />
+          Donate to General Welfare Fund
+        </button>
       </div>
 
       {/* Search and Category Filter Section */}
@@ -315,6 +327,12 @@ function CampaignsListContent() {
           ))}
         </div>
       )}
+      <QuickDonateModal
+        isOpen={quickDonateOpen}
+        onClose={() => setQuickDonateOpen(false)}
+        defaultAmount="1000"
+        defaultCause="General Donation"
+      />
     </div>
   );
 }
