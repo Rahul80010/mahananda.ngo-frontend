@@ -49,27 +49,6 @@ const LEGAL_DOCUMENTS: LegalDoc[] = [
     fileName: 'Mahananda-NGO-Darpan.pdf',
   },
   {
-    title: 'Terms and Conditions',
-    subtitle: 'Official Foundation Governance & Operational Terms',
-    badge: 'Policy Document',
-    docUrl: '/documents/terms-and-conditions.pdf',
-    fileName: 'Mahananda-Terms-and-Conditions.pdf',
-  },
-  {
-    title: 'Privacy Policy',
-    subtitle: 'Beneficiary, Donor & Volunteer Data Protection',
-    badge: 'Policy Document',
-    docUrl: '/documents/privacy-policy.pdf',
-    fileName: 'Mahananda-Privacy-Policy.pdf',
-  },
-  {
-    title: 'Refund Policy',
-    subtitle: 'Donation & Program Fee Refund Guidelines',
-    badge: 'Policy Document',
-    docUrl: '/documents/refund-policy.pdf',
-    fileName: 'Mahananda-Refund-Policy.pdf',
-  },
-  {
     title: 'Maazarojgar Training Program',
     subtitle: 'Skill Development & Self-Employment Initiative',
     badge: 'Program Brochure',
